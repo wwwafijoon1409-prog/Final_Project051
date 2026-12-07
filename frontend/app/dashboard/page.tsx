@@ -1,21 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 
-type User = {
-  id: number;
-  name: string;
-  email: string;
-};
-
-type NutritionValues = {
-  calories: number;
-  protein: number;
-  carbohydrates: number;
-  fat: number;
-};
-
+type User = { id: number; name: string; email: string };
+type NutritionValues = { calories: number; protein: number; carbohydrates: number; fat: number };
 type DailySummary = {
   date: string;
   meal_count: number;
@@ -23,54 +13,67 @@ type DailySummary = {
   targets: NutritionValues | null;
   remaining: NutritionValues | null;
 };
+type MealItem = { id: number; calories: number; food?: { name: string } };
+type Meal = { id: number; meal_type: string; meal_date: string; items: MealItem[] };
 
 const API_URL = "http://127.0.0.1:8000/api";
-
-const numberFormat = new Intl.NumberFormat("fa-IR", {
-  maximumFractionDigits: 2,
-});
-
-function formatNumber(value: number) {
-  return numberFormat.format(value);
-}
-
-function getToday() {
+const formatNumber = (value: number) => new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 }).format(value);
+const getToday = () => {
   const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
+const getProgress = (consumed: number, target: number | null | undefined) =>
+  target && target > 0 ? Math.min((consumed / target) * 100, 100) : 0;
 
-  return year + "-" + month + "-" + day;
+const mealLabels: Record<string, string> = {
+  breakfast: "صبحانه",
+  morning_snack: "میان‌وعده صبح",
+  lunch: "ناهار",
+  afternoon_snack: "میان‌وعده عصر",
+  dinner: "شام",
+  other: "میان‌وعده",
+};
+
+function getWeekDays(selectedDate: string) {
+  const selected = new Date(`${selectedDate}T12:00:00`);
+  return Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(selected);
+    date.setDate(selected.getDate() - 3 + index);
+    const isoDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    return {
+      value: isoDate,
+      day: new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" }).format(date),
+      weekday: new Intl.DateTimeFormat("fa-IR", { weekday: "short" }).format(date),
+      month: new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" }).format(date),
+    };
+  });
 }
 
-function getProgress(consumed: number, target: number | null) {
-  if (!target || target <= 0) return 0;
-
-  return Math.min((consumed / target) * 100, 100);
+function getMealCalories(meal: Meal) {
+  return meal.items?.reduce((total, item) => total + Number(item.calories || 0), 0) ?? 0;
 }
 
 export default function DashboardPage() {
   const router = useRouter();
-
   const [user, setUser] = useState<User | null>(null);
   const [summary, setSummary] = useState<DailySummary | null>(null);
+  const [meals, setMeals] = useState<Meal[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
   const [loading, setLoading] = useState(true);
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // بررسی ورود کاربر
   useEffect(() => {
     const token = localStorage.getItem("smart_diet_token");
     const savedUser = localStorage.getItem("smart_diet_user");
-
     if (!token || !savedUser) {
       router.replace("/auth/login");
       return;
     }
-
     try {
-      setUser(JSON.parse(savedUser));
+      // Auth state is read client-side after hydration to avoid a localStorage hydration mismatch.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setUser(JSON.parse(savedUser) as User);
       setSelectedDate(getToday());
       setLoading(false);
     } catch {
@@ -80,512 +83,188 @@ export default function DashboardPage() {
     }
   }, [router]);
 
-  // دریافت خلاصه تغذیه از بک‌اند
   useEffect(() => {
     if (loading || !selectedDate) return;
-
-    async function fetchDailySummary() {
+    let cancelled = false;
+    async function fetchDashboardData() {
       const token = localStorage.getItem("smart_diet_token");
-
       if (!token) {
         router.replace("/auth/login");
         return;
       }
-
       setSummaryLoading(true);
       setError("");
-
       try {
-        const response = await fetch(
-          API_URL + "/daily-summary?date=" + selectedDate,
-          {
-            method: "GET",
-            headers: {
-              Accept: "application/json",
-              Authorization: "Bearer " + token,
-            },
-          }
-        );
-
-        if (response.status === 401) {
+        const [summaryResponse, mealsResponse] = await Promise.all([
+          fetch(`${API_URL}/daily-summary?date=${selectedDate}`, {
+            headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+          }),
+          fetch(`${API_URL}/meals`, {
+            headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+          }),
+        ]);
+        if (summaryResponse.status === 401 || mealsResponse.status === 401) {
           localStorage.removeItem("smart_diet_token");
           localStorage.removeItem("smart_diet_user");
           router.replace("/auth/login");
           return;
         }
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          throw new Error("دریافت اطلاعات تغذیه ناموفق بود.");
+        const summaryResult = await summaryResponse.json();
+        if (!summaryResponse.ok || !summaryResult.success) throw new Error("دریافت خلاصهٔ امروز ناموفق بود.");
+        const mealsResult = mealsResponse.ok ? await mealsResponse.json() : { data: [] };
+        const mealData = Array.isArray(mealsResult.data) ? mealsResult.data : mealsResult.data?.data ?? [];
+        if (!cancelled) {
+          setSummary(summaryResult.data);
+          setMeals(mealData.filter((meal: Meal) => meal.meal_date?.slice(0, 10) === selectedDate));
         }
-
-        setSummary(result.data);
       } catch {
-        setError(
-          "ارتباط با سرور برقرار نشد. مطمئن شو بک‌اند Laravel در حال اجراست."
-        );
-        setSummary(null);
+        if (!cancelled) {
+          setError("دریافت اطلاعات امروز انجام نشد. اتصال سرور را بررسی کن.");
+          setSummary(null);
+          setMeals([]);
+        }
       } finally {
-        setSummaryLoading(false);
+        if (!cancelled) setSummaryLoading(false);
       }
     }
-
-    fetchDailySummary();
+    fetchDashboardData();
+    return () => { cancelled = true; };
   }, [selectedDate, loading, router]);
 
-  // خروج از حساب کاربری
-  async function handleLogout() {
-    const token = localStorage.getItem("smart_diet_token");
-
-    try {
-      if (token) {
-        await fetch(API_URL + "/logout", {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-            Authorization: "Bearer " + token,
-          },
-        });
-      }
-    } catch {
-      console.error("خطا در ارتباط با سرور");
-    } finally {
-      localStorage.removeItem("smart_diet_token");
-      localStorage.removeItem("smart_diet_user");
-      router.replace("/auth/login");
-    }
-  }
-
-  if (loading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-background">
-        <p className="text-muted">در حال بارگذاری داشبورد...</p>
-      </main>
-    );
-  }
-
+  const weekDays = useMemo(() => selectedDate ? getWeekDays(selectedDate) : [], [selectedDate]);
   const consumed = summary?.consumed;
   const targets = summary?.targets;
   const remaining = summary?.remaining;
+  const calorieProgress = getProgress(consumed?.calories ?? 0, targets?.calories);
+  const monthName = weekDays[3]?.month ?? "امروز";
+  const macroItems = [
+    { label: "کربوهیدرات", value: consumed?.carbohydrates ?? 0, target: targets?.carbohydrates, unit: "گرم", color: "carb", icon: "◈" },
+    { label: "پروتئین", value: consumed?.protein ?? 0, target: targets?.protein, unit: "گرم", color: "protein", icon: "✳" },
+    { label: "چربی", value: consumed?.fat ?? 0, target: targets?.fat, unit: "گرم", color: "fat", icon: "◉" },
+  ];
 
-  const calorieProgress = getProgress(
-    consumed?.calories ?? 0,
-    targets?.calories ?? null
-  );
+  if (loading) {
+    return <main className="nutrition-dashboard dashboard-loading" dir="rtl"><span className="loading-leaf">✳</span><p>داشبوردت را آماده می‌کنیم…</p></main>;
+  }
 
   return (
-    <main className="min-h-screen bg-background" dir="rtl">
-      {/* Header */}
-      <header className="bg-surface border-b border-border">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-primary">
-              Smart Diet
-            </h1>
+    <main className="nutrition-dashboard" dir="rtl">
+      <section className="dashboard-welcome">
+        <div><h1>سلام {user?.name || "دوست من"} <span aria-hidden="true">🌱</span></h1><p>از همین امروز، سبک‌تر و سالم‌تر زندگی کن.</p></div>
+        <span className="welcome-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${selectedDate}T12:00:00`))}</span>
+      </section>
+      <div className="overview-grid">
+        <div className="overview-primary">
+          <div className="overview-feature-grid">
+            <article className="challenge-card">
+              <div className="challenge-copy">
+                <span className="eyebrow-pill">چالش این هفته</span>
+                <h1>۵ روز برای حالِ بهتر</h1>
+                <p>با انتخاب‌های کوچک، حال خوبت را هر روز بساز.</p>
+                <Link className="challenge-link" href="/dashboard/meals/new">شروع یک روز سالم <span aria-hidden="true">←</span></Link>
+              </div>
+              <div className="challenge-art" aria-hidden="true">
+                <span className="art-orbit orbit-a" />
+                <span className="art-orbit orbit-b" />
+                <span className="art-spark spark-a">✦</span>
+                <span className="art-spark spark-b">✳</span>
+                <span className="salad-plate"><span>🥗</span></span>
+                <span className="dumbbell">━●━━●━</span>
+              </div>
+            </article>
 
-            <p className="text-sm text-muted mt-1">
-              مدیریت هوشمند تغذیه
-            </p>
+            <article className="activity-card">
+              <div className="activity-heading">
+                <div><span className="activity-kicker">خلاصهٔ امروز</span><h2>فعالیت روزانه</h2></div>
+                <span className="activity-icon" aria-hidden="true">⌁</span>
+              </div>
+              <p className="activity-calories">{formatNumber(consumed?.calories ?? 0)} <span>کیلوکالری مصرف‌شده</span></p>
+              <div className="activity-chart" aria-label="نمای گرافیکی روند روزانه">
+                <svg viewBox="0 0 380 132" role="img" aria-hidden="true">
+                  <path d="M2 91 C34 103 43 55 77 61 S126 100 160 72 205 21 238 46 270 105 308 75 345 36 378 49" />
+                  <path d="M2 66 C42 48 56 102 94 91 S142 36 176 53 219 101 251 84 298 43 326 62 356 99 378 89" />
+                  <path d="M2 104 C30 83 56 78 83 82 S127 101 156 95 201 70 230 76 277 113 310 95 350 71 378 79" />
+                  <circle cx="288" cy="71" r="8" />
+                </svg>
+                <span className="chart-time">امروز · {selectedDate ? new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit" }).format(new Date()) : ""}</span>
+              </div>
+            </article>
           </div>
 
-          <button
-            onClick={handleLogout}
-            className="rounded-xl border border-border px-4 py-2 text-sm hover:bg-surface-muted transition"
-          >
-            خروج از حساب
-          </button>
+          {error && <div className="dashboard-alert" role="alert">{error}</div>}
+
+          <div className="overview-lower-grid">
+            <section className="recap-section">
+              <div className="section-heading"><h2>مرور روزانه</h2><span className="section-subtitle">مواد مغذی امروز</span></div>
+              <div className="recap-card">
+                {macroItems.map((item) => {
+                  const progress = getProgress(item.value, item.target);
+                  return (
+                    <div className="macro-row" key={item.label}>
+                      <div className={`macro-icon ${item.color}`} aria-hidden="true">{item.icon}</div>
+                      <div className="macro-info">
+                        <div className="macro-label-line"><span>{item.label}</span><strong>{formatNumber(progress)}٪</strong></div>
+                        <div className="macro-track"><span className={item.color} style={{ width: `${progress}%` }} /></div>
+                        <small>{formatNumber(item.value)} {item.unit}{item.target ? ` از ${formatNumber(item.target)} ${item.unit}` : " مصرف‌شده"}</small>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <section className="daily-calories-section">
+              <div className="section-heading"><h2>وعده‌های امروز</h2><Link href="/dashboard/meals/history">همهٔ وعده‌ها <span aria-hidden="true">←</span></Link></div>
+              <div className="meal-list-card">
+                {summaryLoading ? <div className="meals-empty">در حال به‌روزرسانی اطلاعات…</div> : meals.length ? meals.slice(0, 3).map((meal, index) => {
+                  const calories = getMealCalories(meal);
+                  const foodNames = meal.items?.map((item) => item.food?.name).filter(Boolean).slice(0, 2).join("، ");
+                  return (
+                    <Link href="/dashboard/meals/history" className={`meal-summary-row meal-tone-${index % 3}`} key={meal.id}>
+                      <span className="meal-emoji" aria-hidden="true">{["🥣", "🥗", "🍲"][index % 3]}</span>
+                      <span className="meal-summary-copy"><strong>{mealLabels[meal.meal_type] || "وعدهٔ غذایی"}</strong><small>{foodNames || "وعدهٔ ثبت‌شدهٔ امروز"}</small></span>
+                      <span className="meal-kcal">{formatNumber(calories)} <small>کیلوکالری</small></span>
+                      <span className="meal-arrow" aria-hidden="true">←</span>
+                    </Link>
+                  );
+                }) : (
+                  <div className="meals-empty"><span aria-hidden="true">🍽️</span><strong>هنوز وعده‌ای ثبت نکرده‌ای</strong><small>با ثبت اولین وعده، این بخش کامل می‌شود.</small><Link href="/dashboard/meals/new">ثبت وعدهٔ جدید <span aria-hidden="true">←</span></Link></div>
+                )}
+                <div className="meal-list-footer">
+                  <span>باقی‌ماندهٔ امروز</span><i><b style={{ width: `${Math.max(8, 100 - calorieProgress)}%` }} /></i>
+                  <strong>{formatNumber(remaining?.calories ?? Math.max(0, (targets?.calories ?? 0) - (consumed?.calories ?? 0)))} <small>کیلوکالری</small></strong>
+                  <Link className="add-meal-button" href="/dashboard/meals/new" aria-label="افزودن وعده">＋</Link>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
-      </header>
 
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* Welcome */}
-        <section className="mb-8">
-          <p className="text-muted mb-2">خوش آمدی 👋</p>
-
-          <h2 className="text-3xl font-bold">
-            {user?.name || "کاربر عزیز"}
-          </h2>
-
-          <p className="text-muted mt-2" dir="ltr">
-            {user?.email}
-          </p>
-        </section>
-
-        {/* Date selector */}
-        <section className="bg-surface border border-border rounded-2xl p-5 mb-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h3 className="font-bold text-lg">
-                خلاصه تغذیه روزانه
-              </h3>
-
-              <p className="text-muted text-sm mt-1">
-                اطلاعات تغذیه را برای تاریخ دلخواه بررسی کن.
-              </p>
+        <aside className="overview-aside">
+          <section className="calendar-card">
+            <div className="calendar-heading"><h2>{monthName}</h2><div><button type="button" onClick={() => setSelectedDate((date) => { const next = new Date(`${date}T12:00:00`); next.setDate(next.getDate() - 7); return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}-${String(next.getDate()).padStart(2, "0")}`; })} aria-label="هفتهٔ قبل">‹</button><button type="button" onClick={() => setSelectedDate((date) => { const next = new Date(`${date}T12:00:00`); next.setDate(next.getDate() + 7); return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}-${String(next.getDate()).padStart(2, "0")}`; })} aria-label="هفتهٔ بعد">›</button></div></div>
+            <div className="calendar-week" role="group" aria-label="انتخاب روز">
+              {weekDays.map((day) => <button key={day.value} type="button" className={day.value === selectedDate ? "selected" : ""} onClick={() => setSelectedDate(day.value)}><small>{day.weekday}</small><strong>{day.day}</strong>{day.value === getToday() && <i />}</button>)}
             </div>
+            <label className="calendar-date-picker">انتخاب تاریخ <input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} aria-label="انتخاب تاریخ گزارش" /></label>
+          </section>
 
-            <div className="flex items-center gap-3">
-              <label htmlFor="summary-date" className="text-sm">
-                تاریخ:
-              </label>
-
-              <input
-                id="summary-date"
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-                className="bg-background border border-border rounded-xl px-3 py-2 outline-none focus:border-primary"
-              />
+          <section className="budget-card">
+            <div className="budget-heading"><h2>بودجهٔ کالری</h2><span>امروز</span></div>
+            <div className="calorie-gauge" style={{ "--progress": `${calorieProgress}%` } as CSSProperties}>
+              <div className="gauge-inner"><span className="gauge-value">{formatNumber(consumed?.calories ?? 0)}</span><small>کیلوکالری</small><span className="gauge-caption">مصرف‌شده</span></div>
+              <span className="gauge-dot" aria-hidden="true" />
             </div>
-          </div>
-        </section>
+            <div className="budget-footer"><span>هدف روزانه</span><strong>{targets ? formatNumber(targets.calories) : "ثبت نشده"} <small>کیلوکالری</small></strong></div>
+            <div className="budget-progress"><span style={{ width: `${calorieProgress}%` }} /></div>
+            <p className="budget-note">{targets ? `${formatNumber(remaining?.calories ?? 0)} کیلوکالری تا هدف روزانه` : "برای دیدن بودجه، هدفت را ثبت کن."}</p>
+          </section>
 
-        {/* Error */}
-        {error && (
-          <div className="mb-6 rounded-2xl border border-[var(--danger)] bg-surface text-[var(--danger)] p-4">
-            {error}
-          </div>
-        )}
-
-        {/* Loading summary */}
-        {summaryLoading && (
-          <div className="bg-surface border border-border rounded-2xl p-6 text-center mb-6">
-            <p className="text-muted">
-              در حال دریافت اطلاعات تغذیه...
-            </p>
-          </div>
-        )}
-
-        {/* Calorie summary */}
-        {!summaryLoading && summary && (
-          <>
-            <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-              {/* Consumed calories */}
-              <div className="bg-surface border border-border rounded-2xl p-6">
-                <div className="text-3xl mb-3">🔥</div>
-
-                <p className="text-muted text-sm mb-2">
-                  کالری مصرف‌شده
-                </p>
-
-                <h3 className="text-3xl font-bold text-primary">
-                  {formatNumber(consumed?.calories ?? 0)}
-                </h3>
-
-                <p className="text-muted text-sm mt-2">
-                  کیلوکالری
-                </p>
-              </div>
-
-              {/* Daily target */}
-              <div className="bg-surface border border-border rounded-2xl p-6">
-                <div className="text-3xl mb-3">🎯</div>
-
-                <p className="text-muted text-sm mb-2">
-                  هدف کالری روزانه
-                </p>
-
-                <h3 className="text-3xl font-bold">
-                  {targets
-                    ? formatNumber(targets.calories)
-                    : "ثبت نشده"}
-                </h3>
-
-                <p className="text-muted text-sm mt-2">
-                  کیلوکالری
-                </p>
-              </div>
-
-              {/* Remaining calories */}
-              <div className="bg-surface border border-border rounded-2xl p-6">
-                <div className="text-3xl mb-3">🌱</div>
-
-                <p className="text-muted text-sm mb-2">
-                  کالری باقی‌مانده
-                </p>
-
-                <h3 className="text-3xl font-bold">
-                  {remaining
-                    ? formatNumber(remaining.calories)
-                    : "نامشخص"}
-                </h3>
-
-                <p className="text-muted text-sm mt-2">
-                  کیلوکالری
-                </p>
-              </div>
-            </section>
-
-            {/* Calorie progress */}
-            <section className="bg-surface border border-border rounded-2xl p-6 mb-6">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-lg">
-                  پیشرفت کالری روزانه
-                </h3>
-
-                <span className="font-bold text-primary">
-                  {targets
-                    ? formatNumber(calorieProgress) + "٪"
-                    : "بدون هدف"}
-                </span>
-              </div>
-
-              <div className="w-full h-4 rounded-full bg-surface-muted overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-primary transition-all duration-500"
-                  style={{
-                    width: calorieProgress + "%",
-                  }}
-                />
-              </div>
-
-              <div className="flex justify-between text-sm text-muted mt-3">
-                <span>
-                  مصرف: {formatNumber(consumed?.calories ?? 0)}
-                </span>
-
-                <span>
-                  هدف:{" "}
-                  {targets
-                    ? formatNumber(targets.calories)
-                    : "ثبت نشده"}
-                </span>
-              </div>
-            </section>
-
-            {/* Macronutrients */}
-            <section className="mb-6">
-              <h3 className="text-xl font-bold mb-5">
-                مواد مغذی مصرف‌شده
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {/* Protein */}
-                <div className="bg-surface border border-border rounded-2xl p-6">
-                  <div className="flex justify-between items-center mb-3">
-                    <h4 className="font-bold">پروتئین</h4>
-                    <span className="text-xl">🥚</span>
-                  </div>
-
-                  <p className="text-2xl font-bold">
-                    {formatNumber(consumed?.protein ?? 0)}
-                    <span className="text-sm text-muted mr-2">
-                      گرم
-                    </span>
-                  </p>
-
-                  {targets && (
-                    <p className="text-sm text-muted mt-2">
-                      هدف: {formatNumber(targets.protein)} گرم
-                    </p>
-                  )}
-
-                  <div className="w-full h-2 rounded-full bg-surface-muted mt-4 overflow-hidden">
-                    <div
-                      className="h-full bg-blue-500 rounded-full"
-                      style={{
-                        width:
-                          getProgress(
-                            consumed?.protein ?? 0,
-                            targets?.protein ?? null
-                          ) + "%",
-                      }}
-                    />
-                  </div>
-
-                  {remaining && (
-                    <p className="text-sm text-muted mt-3">
-                      باقی‌مانده: {formatNumber(remaining.protein)} گرم
-                    </p>
-                  )}
-                </div>
-
-                {/* Carbohydrates */}
-                <div className="bg-surface border border-border rounded-2xl p-6">
-                  <div className="flex justify-between items-center mb-3">
-                    <h4 className="font-bold">کربوهیدرات</h4>
-                    <span className="text-xl">🍚</span>
-                  </div>
-
-                  <p className="text-2xl font-bold">
-                    {formatNumber(consumed?.carbohydrates ?? 0)}
-                    <span className="text-sm text-muted mr-2">
-                      گرم
-                    </span>
-                  </p>
-
-                  {targets && (
-                    <p className="text-sm text-muted mt-2">
-                      هدف: {formatNumber(targets.carbohydrates)} گرم
-                    </p>
-                  )}
-
-                  <div className="w-full h-2 rounded-full bg-surface-muted mt-4 overflow-hidden">
-                    <div
-                      className="h-full bg-amber-500 rounded-full"
-                      style={{
-                        width:
-                          getProgress(
-                            consumed?.carbohydrates ?? 0,
-                            targets?.carbohydrates ?? null
-                          ) + "%",
-                      }}
-                    />
-                  </div>
-
-                  {remaining && (
-                    <p className="text-sm text-muted mt-3">
-                      باقی‌مانده:{" "}
-                      {formatNumber(remaining.carbohydrates)} گرم
-                    </p>
-                  )}
-                </div>
-
-                {/* Fat */}
-                <div className="bg-surface border border-border rounded-2xl p-6">
-                  <div className="flex justify-between items-center mb-3">
-                    <h4 className="font-bold">چربی</h4>
-                    <span className="text-xl">🥑</span>
-                  </div>
-
-                  <p className="text-2xl font-bold">
-                    {formatNumber(consumed?.fat ?? 0)}
-                    <span className="text-sm text-muted mr-2">
-                      گرم
-                    </span>
-                  </p>
-
-                  {targets && (
-                    <p className="text-sm text-muted mt-2">
-                      هدف: {formatNumber(targets.fat)} گرم
-                    </p>
-                  )}
-
-                  <div className="w-full h-2 rounded-full bg-surface-muted mt-4 overflow-hidden">
-                    <div
-                      className="h-full bg-green-500 rounded-full"
-                      style={{
-                        width:
-                          getProgress(
-                            consumed?.fat ?? 0,
-                            targets?.fat ?? null
-                          ) + "%",
-                      }}
-                    />
-                  </div>
-
-                  {remaining && (
-                    <p className="text-sm text-muted mt-3">
-                      باقی‌مانده: {formatNumber(remaining.fat)} گرم
-                    </p>
-                  )}
-                </div>
-              </div>
-            </section>
-
-            {/* Meal count */}
-            <section className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
-              <div className="bg-surface border border-border rounded-2xl p-6">
-                <div className="text-3xl mb-3">🍽️</div>
-
-                <p className="text-muted text-sm mb-2">
-                  وعده‌های ثبت‌شده
-                </p>
-
-                <h3 className="text-3xl font-bold">
-                  {formatNumber(summary.meal_count)}
-                </h3>
-              </div>
-
-              <div className="bg-surface border border-border rounded-2xl p-6">
-                <div className="text-3xl mb-3">📅</div>
-
-                <p className="text-muted text-sm mb-2">
-                  تاریخ گزارش
-                </p>
-
-                <h3 className="text-lg font-bold" dir="ltr">
-                  {summary.date}
-                </h3>
-              </div>
-            </section>
-          </>
-        )}
-
-        {/* Welcome banner */}
-        
-        <section className="rounded-3xl bg-surface-muted border border-border p-8 mb-8">
-          <h3 className="text-2xl font-bold text-primary mb-3">
-            به مسیر سلامتی خوش آمدی!
-          </h3>
-
-          <p className="text-muted leading-8">
-            از اینجا می‌توانی وعده‌های غذایی، کالری مصرفی و روند
-            تغذیه خودت را مدیریت کنی. اطلاعات این داشبورد از
-            پایگاه داده و API پروژه دریافت می‌شوند.
-          </p>
-        </section>
-
-        {/* Feature cards */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
-          {/* ثبت وعده غذایی */}
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard/meals/new")}
-            className="w-full text-right bg-surface border border-border rounded-2xl p-6 transition hover:border-primary hover:shadow-lg hover:-translate-y-1 cursor-pointer"
-          >
-            <div className="text-3xl mb-4">🍽️</div>
-
-            <h3 className="font-bold text-lg mb-2">
-              ثبت وعده‌های غذایی
-            </h3>
-
-            <p className="text-muted text-sm leading-7">
-              ثبت و مدیریت وعده‌های غذایی روزانه
-            </p>
-
-            <div className="mt-4 text-primary font-semibold text-sm">
-              ثبت وعده جدید ←
-            </div>
-          </button>
-
-          {/* Calorie calculation */}
-          <div className="bg-surface border border-border rounded-2xl p-6">
-            <div className="text-3xl mb-4">🔥</div>
-
-            <h3 className="font-bold text-lg mb-2">
-              محاسبه کالری
-            </h3>
-
-            <p className="text-muted text-sm leading-7">
-              بررسی کالری و مواد مغذی مصرف‌شده
-            </p>
-          </div>
-
-          {/* Nutrition report */}
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard/reports")}
-            className="w-full text-right bg-surface border border-border rounded-2xl p-6 transition hover:border-primary hover:shadow-lg hover:-translate-y-1 cursor-pointer"
-          >
-            <div className="text-3xl mb-4">📊</div>
-
-            <h3 className="font-bold text-lg mb-2">
-              گزارش تغذیه
-            </h3>
-
-            <p className="text-muted text-sm leading-7">
-              مشاهده روند و تاریخچه تغذیه
-            </p>
-
-            <div className="mt-4 text-primary font-semibold text-sm">
-              مشاهده گزارش ←
-            </div>
-          </button>
-
-        </section>
+          <section className="water-card">
+            <div className="water-copy"><span className="water-kicker">یادآوری سلامتی</span><h2>آب کافی<br />بنوش 🌊</h2><p>هر لیوان، یک قدم برای حال بهتر</p><span className="water-tip">نوشیدن آب را فراموش نکن</span></div>
+            <div className="water-art" aria-hidden="true"><span className="water-glass">◡</span><span className="water-drop">💧</span><span className="water-sparkle">✦</span></div>
+          </section>
+        </aside>
       </div>
     </main>
   );

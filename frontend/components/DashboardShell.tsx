@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -18,6 +18,7 @@ const links = [
 export default function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [query, setQuery] = useState("");
   function logout() {
     localStorage.removeItem("smart_diet_token");
     localStorage.removeItem("smart_diet_user");
@@ -37,7 +38,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
 
         <div className="sidebar-caption">فضای شخصی</div>
         <nav className="dashboard-nav" aria-label="ناوبری داشبورد">
-          {links.map((link) => {
+          {links.filter((link) => link.label.includes(query.trim())).map((link) => {
             const active = link.exact
               ? pathname === link.href
               : pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -46,6 +47,9 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                 key={link.href}
                 href={link.href}
                 className={`dashboard-nav-link${active ? " is-active" : ""}`}
+                aria-label={link.label}
+                title={link.label}
+                data-label={link.label}
                 aria-current={active ? "page" : undefined}
               >
                 <span className="nav-icon" aria-hidden="true">{link.icon}</span>
@@ -70,11 +74,16 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div className="topbar-heading">
-            <span className="topbar-eyebrow">امروز، یک قدم سبزتر</span>
-            <span className="topbar-title">سلام دوست من 👋</span>
+            <span className="topbar-eyebrow">سبزینه · همراه سبک زندگی سالم</span>
+            <span className="topbar-title">امروز را با یک انتخاب خوب شروع کن 🌱</span>
           </div>
           <div className="topbar-actions">
-            <span className="today-chip">✦ <span>مسیر سلامتی تو</span></span>
+            <label className="topbar-search">
+              <span aria-hidden="true">⌕</span>
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جستجو در بخش‌ها" aria-label="جستجو در بخش‌های داشبورد" />
+              <span className="search-filter" aria-hidden="true">☷</span>
+            </label>
+            <span className="notification-chip" aria-label="اعلان‌ها" title="اعلان‌ها">♧<i /></span>
             <ThemeToggle />
           </div>
         </header>
