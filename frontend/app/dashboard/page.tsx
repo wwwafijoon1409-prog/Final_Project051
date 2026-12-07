@@ -183,7 +183,7 @@ export default function DashboardPage() {
                 <h1>۵ روز برای<br />حالِ بهتر 🔥</h1>
               </div>
               <div className="challenge-art" aria-hidden="true">
-                <Image src="/challenge-banner-reference.png" alt="" fill priority sizes="(max-width: 650px) 100vw, 50vw" className="challenge-photo" />
+                <Image src="/challenge-banner-reference.png" alt="" width={510} height={350} priority sizes="(max-width: 650px) 100vw, 50vw" className="challenge-photo" />
               </div>
               <Link href="/dashboard/meals/new" className="challenge-arrow" aria-label="شروع چالش پنج روزه" title="شروع چالش">
                 <span className="sr-only">شروع چالش</span>

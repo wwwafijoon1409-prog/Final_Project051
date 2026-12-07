@@ -218,14 +218,14 @@ a { color: inherit; text-decoration: none; }
 .overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 19px; direction: ltr; }
 .overview-primary, .overview-aside { min-width: 0; direction: rtl; }
 .overview-aside { display: flex; flex-direction: column; gap: 16px; }
-.overview-feature-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(270px, .95fr); gap: 15px; margin-bottom: 25px; direction: ltr; overflow: visible; }
-.challenge-card, .activity-card { min-width: 0; min-height: 288px; overflow: hidden; border-radius: 27px; position: relative; }
-.challenge-card { z-index: 2; isolation: isolate; aspect-ratio: 510 / 327; background: #cbe8bf; }
-.activity-card { z-index: 0; }
+.overview-feature-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(270px, .95fr); gap: 15px; margin-bottom: 25px; direction: ltr; overflow: visible; align-items: start; }
+.challenge-card, .activity-card { min-width: 0; min-height: 0; overflow: hidden; border-radius: 27px; position: relative; }
+.challenge-card { z-index: 2; isolation: isolate; overflow: visible; aspect-ratio: 510 / 327; background: #cbe8bf; }
+.activity-card { z-index: 0; aspect-ratio: 380 / 315; }
 .challenge-copy { position: absolute; z-index: 2; top: 33%; right: 8%; width: 43%; text-align: right; direction: rtl; }
 .challenge-copy h1 { margin: 0; color: #222b34; font-size: clamp(21px, 2.2vw, 31px); font-weight: 800; line-height: 1.45; }
-.challenge-art { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; overflow: hidden; }
-.challenge-photo { width: 100%; height: 100%; object-fit: fill; }
+.challenge-art { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; border-radius: inherit; overflow: visible; }
+.challenge-photo { display: block; width: 100%; height: auto; object-fit: fill; }
 .challenge-arrow { position: absolute; z-index: 6; right: 0; bottom: 0; width: 18%; height: 28%; display: block; background: transparent; border: 0; border-radius: 50%; }
 .challenge-arrow:focus-visible { outline: 2px solid #515d39; outline-offset: 2px; }
 .activity-card { padding: 24px 23px 17px; color: #f8faf8; background: #252c36; }
@@ -329,7 +329,7 @@ a { color: inherit; text-decoration: none; }
   .overview-grid { grid-template-columns: minmax(0, 1fr) 275px; gap: 14px; }
   .overview-feature-grid { grid-template-columns: minmax(0, 1.1fr) minmax(235px, .9fr); gap: 12px; }
   .nutrition-dashboard { padding-inline: 22px; }
-  .challenge-card, .activity-card { min-height: 260px; }
+  .challenge-card, .activity-card { min-height: 0; }
   .calorie-gauge { width: 180px; height: 180px; }
 }
 @media (max-width: 900px) {
@@ -358,7 +358,7 @@ a { color: inherit; text-decoration: none; }
   .notification-chip { width: 39px; height: 39px; border-radius: 12px; font-size: 19px; }.notification-chip i { top: 7px; right: 8px; }
   .theme-switch { width: 39px; height: 39px; justify-content: center; padding: 0; border-radius: 12px; }.theme-switch-label { display: none; }
   .nutrition-dashboard { padding: 0 14px 20px; }.dashboard-welcome { align-items: flex-start; flex-direction: column; gap: 8px; margin: 3px 0 17px; }.dashboard-welcome h1 { font-size: 23px; }.dashboard-welcome p { font-size: 11px; }.welcome-date { padding: 6px 9px; font-size: 9px; }
-  .overview-feature-grid { grid-template-columns: 1fr; gap: 11px; margin-bottom: 17px; }.challenge-card, .activity-card { min-height: 225px; border-radius: 22px; }.challenge-copy { top: 31%; right: 7%; width: 45%; }.challenge-copy h1 { font-size: 21px; }.activity-card { min-height: 220px; }
+  .overview-feature-grid { grid-template-columns: 1fr; gap: 11px; margin-bottom: 17px; }.challenge-card, .activity-card { min-height: 0; border-radius: 22px; }.challenge-copy { top: 31%; right: 7%; width: 45%; }.challenge-copy h1 { font-size: 21px; }
   .overview-aside { grid-template-columns: 1fr; gap: 11px; }.water-card { grid-column: auto; }.overview-lower-grid { grid-template-columns: 1fr; gap: 17px; }.section-heading h2 { font-size: 17px; }.recap-card { min-height: 250px; padding: 15px; }.macro-row { gap: 9px; }.macro-icon { width: 42px; height: 42px; flex-basis: 42px; }.meal-list-card { padding: 9px; }.meal-summary-row { gap: 8px; padding: 9px; }.meal-summary-copy strong { font-size: 11px; }.meal-kcal { font-size: 10px; }.calendar-card, .budget-card { border-radius: 20px; }
   .dashboard-page-content > main { min-height: 0; padding-left: 14px !important; padding-right: 14px !important; }
 }
