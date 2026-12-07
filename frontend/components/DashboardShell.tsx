@@ -29,7 +29,7 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
     case "activity":
       return <svg viewBox="0 0 24 24" {...common}><path d="M12 3.5a8.5 8.5 0 1 1-8.2 10.7M12 7a5 5 0 1 1-4.8 6.4M12 10.5a1.5 1.5 0 1 1-1.4 1.9" /><path d="M4 3.8v4h4" /></svg>;
     case "dumbbell":
-      return <svg viewBox="0 0 24 24" {...common}><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12" /><path d="M2.5 10.5h1M2.5 13.5h1M20.5 10.5h1M20.5 13.5h1" /></svg>;
+      return <svg viewBox="0 0 24 24" {...common}><path d="M4.5 9v6M7.5 7v10M16.5 7v10M19.5 9v6M7.5 12h9" /></svg>;
     case "messages":
       return <svg viewBox="0 0 24 24" {...common}><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h10A3.5 3.5 0 0 1 21 5.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4.1A3.5 3.5 0 0 1 4 11.5z" /><path d="M8 8h.01M12 8h.01M16 8h.01M8.5 18.5a3 3 0 0 0 3 3H15l2.5 1v-3" /></svg>;
     case "chart":
@@ -83,7 +83,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <div className="sidebar-spacer" />
         <div className="sidebar-user">
           <button className="logout-icon" onClick={logout} aria-label="خروج از حساب" title="خروج از حساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10" /><path d="M13 8l4 4-4 4M17 12H8" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10" /><path d="m11 8-4 4 4 4M7 12h10" /></svg>
           </button>
         </div>
       </aside>
