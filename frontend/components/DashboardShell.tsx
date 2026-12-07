@@ -30,7 +30,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
     <div className="dashboard-shell" dir="rtl">
       <aside className="dashboard-sidebar">
         <Link href="/dashboard" className="dashboard-brand" aria-label="Smart Diet، داشبورد">
-          <Image src="/smart-diet-logo.png" alt="Smart Diet" width={970} height={240} priority className="dashboard-brand-image" />
+          <Image src="/smart-diet-logo.png" alt="Smart Diet" width={665} height={589} priority className="dashboard-brand-image" />
         </Link>
 
         <div className="sidebar-caption">فضای شخصی</div>
