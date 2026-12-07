@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 
@@ -187,11 +188,13 @@ export default function DashboardPage() {
               <div className="challenge-art" aria-hidden="true">
                 <span className="art-orbit orbit-a" />
                 <span className="art-orbit orbit-b" />
+                <Image src="/dashboard-salad.png" alt="" width={550} height={410} priority className="challenge-photo" />
                 <span className="art-spark spark-a">✦</span>
                 <span className="art-spark spark-b">✳</span>
-                <span className="salad-plate"><span>🥗</span></span>
-                <span className="dumbbell">━●━━●━</span>
               </div>
+              <Link href="/dashboard/meals/new" className="challenge-arrow" aria-label="شروع چالش پنج روزه" title="شروع چالش">
+                <span aria-hidden="true">←</span>
+              </Link>
             </article>
 
             <article className="activity-card">
