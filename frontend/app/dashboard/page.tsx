@@ -180,19 +180,16 @@ export default function DashboardPage() {
           <div className="overview-feature-grid">
             <article className="challenge-card">
               <div className="challenge-copy">
-                <span className="eyebrow-pill">چالش این هفته</span>
-                <h1>۵ روز برای حالِ بهتر</h1>
-                <p>با انتخاب‌های کوچک، حال خوبت را هر روز بساز.</p>
+                <h1>۵ روز برای<br />حالِ بهتر 🔥</h1>
+                <div className="challenge-friends" aria-label="بیش از پنج هزار نفر در چالش">
+                  <span>👩🏻</span><span>👩🏼</span><span>👨🏻</span><b>۵هزار+</b>
+                </div>
               </div>
               <div className="challenge-art" aria-hidden="true">
-                <span className="art-orbit orbit-a" />
-                <span className="art-orbit orbit-b" />
-                <Image src="/dashboard-salad.png" alt="" width={550} height={410} priority className="challenge-photo" />
-                <span className="art-spark spark-a">✦</span>
-                <span className="art-spark spark-b">✳</span>
+                <Image src="/challenge-banner-reference.png" alt="" fill priority sizes="(max-width: 650px) 100vw, 50vw" className="challenge-photo" />
               </div>
               <Link href="/dashboard/meals/new" className="challenge-arrow" aria-label="شروع چالش پنج روزه" title="شروع چالش">
-                <span aria-hidden="true">→</span>
+                <span className="sr-only">شروع چالش</span>
               </Link>
             </article>
 
