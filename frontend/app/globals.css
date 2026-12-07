@@ -220,14 +220,13 @@ a { color: inherit; text-decoration: none; }
 .overview-aside { display: flex; flex-direction: column; gap: 16px; }
 .overview-feature-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(270px, .95fr); gap: 15px; margin-bottom: 25px; direction: ltr; overflow: visible; align-items: start; }
 .challenge-card, .activity-card { min-width: 0; min-height: 0; overflow: hidden; border-radius: 27px; position: relative; }
-.challenge-card { z-index: 2; isolation: isolate; overflow: visible; aspect-ratio: 510 / 327; background: #cbe8bf; }
+.challenge-card { z-index: 2; isolation: isolate; overflow: visible; aspect-ratio: 1162 / 710; background: #cbe8bf; }
 .activity-card { z-index: 0; aspect-ratio: 380 / 315; }
 .challenge-copy { position: absolute; z-index: 2; top: 33%; right: 8%; width: 43%; text-align: right; direction: rtl; }
 .challenge-copy h1 { margin: 0; color: #222b34; font-size: clamp(21px, 2.2vw, 31px); font-weight: 800; line-height: 1.45; }
 .challenge-art { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; border-radius: inherit; overflow: visible; }
 .challenge-photo { display: block; width: 100%; height: auto; object-fit: fill; }
-.challenge-arrow { position: absolute; z-index: 6; left: 78.82%; top: 64.83%; width: 22.75%; height: 35.48%; display: block; overflow: visible; background: transparent; border: 0; }
-.challenge-arrow-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.challenge-arrow { position: absolute; z-index: 6; left: 81.8%; top: 71.5%; width: 18.2%; height: 28.5%; display: block; overflow: visible; background: transparent; border: 0; }
 .challenge-arrow:focus-visible { outline: 2px solid #515d39; outline-offset: 2px; }
 .activity-card { padding: 24px 23px 17px; color: #f8faf8; background: #252c36; }
 .activity-heading { display: flex; align-items: flex-start; justify-content: space-between; }
