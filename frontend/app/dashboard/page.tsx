@@ -269,7 +269,7 @@ export default function DashboardPage() {
           <section className="budget-card">
             <div className="budget-heading"><h2>بودجهٔ کالری</h2><span>امروز</span></div>
             <div className="calorie-gauge" style={{ "--progress": `${calorieProgress}%` } as CSSProperties}>
-              <div className="gauge-inner"><span className="gauge-value">{formatNumber(consumed?.calories ?? 0)}</span><small>کیلوکالری</small><span className="gauge-caption">مصرف‌شده</span></div>
+              <div className="gauge-inner"><span className="gauge-measure"><span className="gauge-value">{formatNumber(consumed?.calories ?? 0)}</span><small>کیلوکالری</small></span><span className="gauge-caption">مصرف‌شده</span></div>
               <span className="gauge-dot" aria-hidden="true" />
             </div>
             <div className="budget-footer"><span>هدف روزانه</span><strong>{targets ? formatNumber(targets.calories) : "ثبت نشده"} <small>کیلوکالری</small></strong></div>

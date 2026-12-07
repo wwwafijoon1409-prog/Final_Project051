@@ -133,7 +133,7 @@ a { color: inherit; text-decoration: none; }
 }
 .dashboard-nav-link:hover { color: #fff; background: rgba(255, 255, 255, .08); transform: translateY(-1px); }
 .dashboard-nav-link.is-active { color: #202832; background: linear-gradient(135deg, #d5f36f, #bce4a4); box-shadow: 0 0 18px rgba(206, 238, 103, .4); }
-.dashboard-nav-link.is-home-active { border: 1px solid rgba(139, 230, 212, .88); border-radius: 28% 23% 27% 25% / 24% 28% 22% 29%; background: linear-gradient(140deg, #d8f66e 0%, #d4ef8d 52%, #a9e6d0 100%); box-shadow: 0 0 0 1px rgba(139, 230, 212, .42), 0 0 13px rgba(120, 235, 199, .38); }
+.dashboard-nav-link.is-home-active { border: 1px solid rgba(139, 230, 212, .88); border-radius: 28% 23% 27% 25% / 24% 28% 22% 29%; background: linear-gradient(45deg, #a9e6d0 0%, #cce991 48%, #e1f46d 100%); box-shadow: 0 0 0 1px rgba(139, 230, 212, .48), 0 0 13px rgba(120, 235, 199, .38); }
 .dashboard-nav-link.is-home-active .nav-icon { width: 30px; height: 30px; }
 .nav-icon { width: 28px; height: 28px; display: grid; place-items: center; line-height: 1; }
 .nav-icon svg { display: block; width: 100%; height: 100%; }
@@ -311,15 +311,16 @@ a { color: inherit; text-decoration: none; }
 .budget-card { padding: 18px 19px 16px; text-align: center; }
 .budget-heading { display: flex; align-items: center; justify-content: space-between; }
 .budget-heading h2 { margin: 0; font-size: 18px; font-weight: 600; }.budget-heading > span { color: #9ba2a1; font-size: 10px; }
-.calorie-gauge { width: 202px; height: 202px; position: relative; margin: 15px auto 12px; display: grid; place-items: center; border-radius: 50%; background: transparent; }
+.calorie-gauge { width: min(100%, 260px); height: auto; aspect-ratio: 1; position: relative; margin: 15px auto 12px; display: grid; place-items: center; border-radius: 50%; background: transparent; }
 .calorie-gauge::before, .calorie-gauge::after { content: ""; position: absolute; border-radius: 50%; }
-.calorie-gauge::before { inset: 0; z-index: 0; background: conic-gradient(from -34deg, #c2df7c 0deg 286deg, #edf0e9 286deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 17px), #000 calc(100% - 16px)); mask: radial-gradient(farthest-side, transparent calc(100% - 17px), #000 calc(100% - 16px)); }
-.calorie-gauge::after { inset: 11%; z-index: 0; background: conic-gradient(from -44deg, #d9eaa6 0deg 276deg, #eff3e9 276deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px)); mask: radial-gradient(farthest-side, transparent calc(100% - 13px), #000 calc(100% - 12px)); }
-.gauge-inner { position: absolute; inset: 29%; z-index: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; background: #deedce; border: 1px solid #d6e5c8; border-radius: 50%; box-shadow: 0 0 0 10px #e8f0d9, 0 0 0 20px #f5f7ee; }
+.calorie-gauge::before { inset: 0; z-index: 0; background: conic-gradient(from -40deg, #e3ee8d 0deg, #c9e3a5 145deg, #9fd8c5 280deg, transparent 280deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px)); mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px)); }
+.calorie-gauge::after { inset: 11%; z-index: 0; background: conic-gradient(from -42deg, #dfeaa9 0deg, #c4dfa9 145deg, #a6d9c5 278deg, transparent 278deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px)); mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px)); }
+.gauge-inner { position: absolute; inset: 27%; z-index: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; background: #deedce; border: 1px solid #d6e5c8; border-radius: 50%; box-shadow: 0 0 0 10px #e8f0d9, 0 0 0 20px #f5f7ee; }
 [data-theme="dark"] .gauge-inner { background: #354344; border-color: #566c5b; box-shadow: 0 0 0 10px #414c41, 0 0 0 20px #303a35; }
-.gauge-value { color: #303a3d; font-size: 19px; font-weight: 700; }.gauge-inner small { color: #8c9695; font-size: 9px; }.gauge-caption { margin-top: 5px; color: #798583; font-size: 10px; }
+.gauge-measure { display: flex; align-items: baseline; justify-content: center; gap: 4px; white-space: nowrap; }
+.gauge-value { color: #303a3d; font-size: 19px; font-weight: 700; }.gauge-inner small { color: #8c9695; font-size: 9px; }.gauge-caption { margin-top: 0; color: #798583; font-size: 10px; }
 [data-theme="dark"] .gauge-value { color: #f0f3ef; }
-.gauge-dot { position: absolute; top: 46%; right: 1%; z-index: 2; width: 19px; height: 19px; border: 5px solid #fff; background: #28313b; border-radius: 50%; box-shadow: 0 2px 7px #aaa; }
+.gauge-dot { position: absolute; top: calc(50% - 15px); right: -2.5%; z-index: 2; width: 30px; height: 30px; border: 8px solid #fff; background: #28313b; border-radius: 50%; box-shadow: 0 2px 7px rgba(40, 49, 59, .18); }
 .budget-footer { display: flex; align-items: center; justify-content: space-between; color: #929b99; font-size: 10px; }.budget-footer strong { color: #586368; font-size: 11px; }.budget-footer small { color: #919a98; font-size: 9px; font-weight: 400; }
 .budget-progress { height: 5px; overflow: hidden; margin-top: 9px; background: #edf0eb; border-radius: 10px; }.budget-progress span { display: block; height: 100%; background: linear-gradient(90deg, #bddb72, #95d6c2); border-radius: inherit; }
 .budget-note { margin: 8px 0 0; color: #8f9996; font-size: 9px; }
@@ -347,7 +348,7 @@ a { color: inherit; text-decoration: none; }
   .overview-feature-grid { grid-template-columns: minmax(0, 1.1fr) minmax(235px, .9fr); gap: 12px; }
   .nutrition-dashboard { padding-inline: 22px; }
   .challenge-card, .activity-card { min-height: 0; }
-  .calorie-gauge { width: 180px; height: 180px; }
+  .calorie-gauge { width: min(100%, 220px); height: auto; }
 }
 @media (max-width: 900px) {
   .dashboard-shell { padding: 12px; }
