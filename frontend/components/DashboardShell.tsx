@@ -23,7 +23,7 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
 
   switch (name) {
     case "home":
-      return <svg viewBox="0 0 24 24" {...common}><path d="m3.5 10.5 8.5-7 8.5 7" /><path d="M5.5 9.5V20h13V9.5M9.5 20v-5.5h5V20" /></svg>;
+      return <svg viewBox="0 0 24 24" {...common}><path d="m2.8 10.8 8.25-7a1.5 1.5 0 0 1 1.9 0l8.25 7" /><path d="M5 9.4v9.1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.4M9.5 20.5v-5a2.5 2.5 0 0 1 5 0v5" /></svg>;
     case "calendar":
       return <svg viewBox="0 0 24 24" {...common}><rect x="4" y="5.5" width="16" height="15" rx="2.5" /><path d="M8 3.5v4M16 3.5v4M4 9.5h16M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01" /></svg>;
     case "activity":
@@ -66,7 +66,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`dashboard-nav-link${active ? " is-active" : ""}`}
+                className={`dashboard-nav-link${active ? " is-active" : ""}${link.exact && active ? " is-home-active" : ""}`}
                 aria-label={link.label}
                 title={link.label}
                 data-label={link.label}
