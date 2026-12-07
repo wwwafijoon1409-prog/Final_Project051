@@ -186,7 +186,7 @@ export default function DashboardPage() {
                 <Image src="/challenge-banner-reference.png" alt="" fill priority sizes="(max-width: 650px) 100vw, 50vw" className="challenge-photo" />
               </div>
               <Link href="/dashboard/meals/new" className="challenge-arrow" aria-label="شروع چالش پنج روزه" title="شروع چالش">
-                <span aria-hidden="true">→</span><span className="sr-only">شروع چالش</span>
+                <span className="sr-only">شروع چالش</span>
               </Link>
             </article>
 
