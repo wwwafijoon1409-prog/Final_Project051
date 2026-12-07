@@ -71,7 +71,7 @@ export default function DashboardPage() {
       // Initialize this client-only preview from the explicit URL flag.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPreviewMode(true);
-      setUser({ id: 0, name: "زهرا", email: "" });
+      setUser({ id: 0, name: "Afsoon", email: "" });
       setSelectedDate(previewDate);
       setSummary({
         date: previewDate,
