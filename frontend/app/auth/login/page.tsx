@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -149,6 +150,13 @@ export default function LoginPage() {
           </button>
 
         </form>
+
+        <Link
+          href="/dashboard?preview=1"
+          className="mt-4 block w-full rounded-xl border border-[#d7e9aa] bg-[#f2f8df] px-4 py-3 text-center text-sm font-bold text-[#3d5427] transition hover:bg-[#e9f4ce]"
+        >
+          مشاهدهٔ پیش‌نمایش داشبورد
+        </Link>
 
         {/* پایین صفحه */}
         <p className="mt-6 text-center text-xs text-muted">

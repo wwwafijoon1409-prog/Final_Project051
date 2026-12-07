@@ -60,10 +60,32 @@ export default function DashboardPage() {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
   const [loading, setLoading] = useState(true);
+  const [previewMode, setPreviewMode] = useState(false);
   const [summaryLoading, setSummaryLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+      const previewDate = getToday();
+      // Initialize this client-only preview from the explicit URL flag.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPreviewMode(true);
+      setUser({ id: 0, name: "زهرا", email: "" });
+      setSelectedDate(previewDate);
+      setSummary({
+        date: previewDate,
+        meal_count: 2,
+        consumed: { calories: 480, carbohydrates: 54, protein: 16.2, fat: 11.2 },
+        targets: { calories: 1115, carbohydrates: 220, protein: 80, fat: 60 },
+        remaining: { calories: 635, carbohydrates: 166, protein: 63.8, fat: 48.8 },
+      });
+      setMeals([
+        { id: 1, meal_type: "breakfast", meal_date: previewDate, items: [{ id: 1, calories: 240, food: { name: "غلات کامل و شیر" } }] },
+        { id: 2, meal_type: "lunch", meal_date: previewDate, items: [{ id: 2, calories: 240, food: { name: "سالاد سبزیجات" } }] },
+      ]);
+      setLoading(false);
+      return;
+    }
     const token = localStorage.getItem("smart_diet_token");
     const savedUser = localStorage.getItem("smart_diet_user");
     if (!token || !savedUser) {
@@ -72,7 +94,6 @@ export default function DashboardPage() {
     }
     try {
       // Auth state is read client-side after hydration to avoid a localStorage hydration mismatch.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setUser(JSON.parse(savedUser) as User);
       setSelectedDate(getToday());
       setLoading(false);
@@ -84,7 +105,7 @@ export default function DashboardPage() {
   }, [router]);
 
   useEffect(() => {
-    if (loading || !selectedDate) return;
+    if (loading || !selectedDate || previewMode) return;
     let cancelled = false;
     async function fetchDashboardData() {
       const token = localStorage.getItem("smart_diet_token");
@@ -129,7 +150,7 @@ export default function DashboardPage() {
     }
     fetchDashboardData();
     return () => { cancelled = true; };
-  }, [selectedDate, loading, router]);
+  }, [selectedDate, loading, previewMode, router]);
 
   const weekDays = useMemo(() => selectedDate ? getWeekDays(selectedDate) : [], [selectedDate]);
   const consumed = summary?.consumed;
@@ -151,7 +172,7 @@ export default function DashboardPage() {
     <main className="nutrition-dashboard" dir="rtl">
       <section className="dashboard-welcome">
         <div><h1>سلام {user?.name || "دوست من"} <span aria-hidden="true">🌱</span></h1><p>از همین امروز، سبک‌تر و سالم‌تر زندگی کن.</p></div>
-        <span className="welcome-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${selectedDate}T12:00:00`))}</span>
+        <div className="welcome-meta">{previewMode && <span className="preview-badge">پیش‌نمایش · دادهٔ نمونه</span>}<span className="welcome-date">{new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${selectedDate}T12:00:00`))}</span></div>
       </section>
       <div className="overview-grid">
         <div className="overview-primary">
