@@ -7,14 +7,37 @@ import { useState, type ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { href: "/dashboard", label: "نمای کلی", icon: "⌂", exact: true },
-  { href: "/dashboard/meals/new", label: "ثبت وعده", icon: "＋" },
-  { href: "/dashboard/meals/history", label: "تاریخچه وعده‌ها", icon: "◷" },
-  { href: "/dashboard/goals", label: "اهداف تغذیه", icon: "◎" },
-  { href: "/dashboard/weight", label: "وزن و اندازه‌گیری", icon: "↗" },
-  { href: "/dashboard/reports", label: "گزارش‌ها", icon: "▥" },
-  { href: "/dashboard/profile", label: "پروفایل من", icon: "♙" },
+  { href: "/dashboard", label: "نمای کلی", icon: "home", exact: true },
+  { href: "/dashboard/meals/new", label: "ثبت وعده", icon: "calendar" },
+  { href: "/dashboard/meals/history", label: "تاریخچه وعده‌ها", icon: "activity" },
+  { href: "/dashboard/goals", label: "اهداف تغذیه", icon: "dumbbell" },
+  { href: "/dashboard/weight", label: "وزن و اندازه‌گیری", icon: "messages" },
+  { href: "/dashboard/reports", label: "گزارش‌ها", icon: "chart" },
+  { href: "/dashboard/profile", label: "پروفایل من", icon: "hexagon" },
 ];
+
+type SidebarIconName = (typeof links)[number]["icon"];
+
+function SidebarIcon({ name }: { name: SidebarIconName }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+
+  switch (name) {
+    case "home":
+      return <svg viewBox="0 0 24 24" {...common}><path d="m3.5 10.5 8.5-7 8.5 7" /><path d="M5.5 9.5V20h13V9.5M9.5 20v-5.5h5V20" /></svg>;
+    case "calendar":
+      return <svg viewBox="0 0 24 24" {...common}><rect x="4" y="5.5" width="16" height="15" rx="2.5" /><path d="M8 3.5v4M16 3.5v4M4 9.5h16M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01M16 16.5h.01" /></svg>;
+    case "activity":
+      return <svg viewBox="0 0 24 24" {...common}><path d="M12 3.5a8.5 8.5 0 1 1-8.2 10.7M12 7a5 5 0 1 1-4.8 6.4M12 10.5a1.5 1.5 0 1 1-1.4 1.9" /><path d="M4 3.8v4h4" /></svg>;
+    case "dumbbell":
+      return <svg viewBox="0 0 24 24" {...common}><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12" /><path d="M2.5 10.5h1M2.5 13.5h1M20.5 10.5h1M20.5 13.5h1" /></svg>;
+    case "messages":
+      return <svg viewBox="0 0 24 24" {...common}><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h10A3.5 3.5 0 0 1 21 5.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4.1A3.5 3.5 0 0 1 4 11.5z" /><path d="M8 8h.01M12 8h.01M16 8h.01M8.5 18.5a3 3 0 0 0 3 3H15l2.5 1v-3" /></svg>;
+    case "chart":
+      return <svg viewBox="0 0 24 24" {...common}><path d="M4 19.5h16M5.5 17V12M10 17V7M14.5 17v-4M19 17V4.5" /></svg>;
+    case "hexagon":
+      return <svg viewBox="0 0 24 24" {...common}><path d="m12 2.8 8.2 4.7v9.1L12 21.2l-8.2-4.6V7.5z" /><circle cx="12" cy="12" r="3" /></svg>;
+  }
+}
 
 export default function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -49,7 +72,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                 data-label={link.label}
                 aria-current={active ? "page" : undefined}
               >
-                <span className="nav-icon" aria-hidden="true">{link.icon}</span>
+                <span className="nav-icon" aria-hidden="true"><SidebarIcon name={link.icon} /></span>
                 <span>{link.label}</span>
                 {active && <span className="nav-indicator" aria-hidden="true" />}
               </Link>
@@ -59,12 +82,9 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
 
         <div className="sidebar-spacer" />
         <div className="sidebar-user">
-          <span className="user-avatar" aria-hidden="true">س</span>
-          <span className="user-meta">
-            <strong>کاربر عزیز</strong>
-            <small>حساب کاربری</small>
-          </span>
-          <button className="logout-icon" onClick={logout} aria-label="خروج از حساب" title="خروج از حساب">↪</button>
+          <button className="logout-icon" onClick={logout} aria-label="خروج از حساب" title="خروج از حساب">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10" /><path d="M13 8l4 4-4 4M17 12H8" /></svg>
+          </button>
         </div>
       </aside>
 
