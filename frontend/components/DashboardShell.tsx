@@ -29,7 +29,7 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
     case "activity":
       return <svg viewBox="0 0 24 24" {...common}><path d="M12 3.5a8.5 8.5 0 1 1-8.2 10.7M12 7a5 5 0 1 1-4.8 6.4M12 10.5a1.5 1.5 0 1 1-1.4 1.9" /><path d="M4 3.8v4h4" /></svg>;
     case "dumbbell":
-      return <svg viewBox="0 0 24 24" {...common}><rect x="3.5" y="9" width="3" height="6" rx="1.3" /><rect x="7" y="6.5" width="3" height="11" rx="1.2" /><path d="M10 12h4" /><rect x="14" y="6.5" width="3" height="11" rx="1.2" /><rect x="17.5" y="9" width="3" height="6" rx="1.3" /></svg>;
+      return <svg viewBox="0 0 24 24" {...common}><rect x="2.5" y="9" width="2" height="6" rx="1" /><rect x="6" y="4.5" width="4" height="15" rx="1.8" /><path d="M10 12h4" /><rect x="14" y="4.5" width="4" height="15" rx="1.8" /><rect x="19.5" y="9" width="2" height="6" rx="1" /></svg>;
     case "messages":
       return <svg viewBox="0 0 24 24" {...common}><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h10A3.5 3.5 0 0 1 21 5.5v6a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4.1A3.5 3.5 0 0 1 4 11.5z" /><path d="M8 8h.01M12 8h.01M16 8h.01M8.5 18.5a3 3 0 0 0 3 3H15l2.5 1v-3" /></svg>;
     case "chart":
