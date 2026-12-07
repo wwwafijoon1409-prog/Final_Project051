@@ -28,22 +28,31 @@
 # =====================================
 
 /frontend/node_modules/
+/frontend/.pnp
+/frontend/.pnp.js
 /frontend/.next/
 /frontend/out/
 /frontend/build/
 /frontend/coverage/
 /frontend/.vercel/
 /frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*
 
 /frontend/.env
 /frontend/.env.*
 !/frontend/.env.example
+
+# TypeScript
+/frontend/*.tsbuildinfo
+/frontend/next-env.d.ts
 
 # =====================================
 # General
 # =====================================
 
 *.log
+*.pem
 .DS_Store
 Thumbs.db
 desktop.ini
