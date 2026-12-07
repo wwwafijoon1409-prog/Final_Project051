@@ -183,7 +183,6 @@ export default function DashboardPage() {
                 <span className="eyebrow-pill">چالش این هفته</span>
                 <h1>۵ روز برای حالِ بهتر</h1>
                 <p>با انتخاب‌های کوچک، حال خوبت را هر روز بساز.</p>
-                <Link className="challenge-link" href="/dashboard/meals/new">شروع یک روز سالم <span aria-hidden="true">←</span></Link>
               </div>
               <div className="challenge-art" aria-hidden="true">
                 <span className="art-orbit orbit-a" />
@@ -193,7 +192,7 @@ export default function DashboardPage() {
                 <span className="art-spark spark-b">✳</span>
               </div>
               <Link href="/dashboard/meals/new" className="challenge-arrow" aria-label="شروع چالش پنج روزه" title="شروع چالش">
-                <span aria-hidden="true">←</span>
+                <span aria-hidden="true">→</span>
               </Link>
             </article>
 
