@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
@@ -28,12 +29,8 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="dashboard-shell" dir="rtl">
       <aside className="dashboard-sidebar">
-        <Link href="/dashboard" className="dashboard-brand" aria-label="اسمارت دایت، داشبورد">
-          <span className="brand-mark">س</span>
-          <span>
-            <strong>سبزینه</strong>
-            <small>همراه سبک زندگی سالم</small>
-          </span>
+        <Link href="/dashboard" className="dashboard-brand" aria-label="Smart Diet، داشبورد">
+          <Image src="/smart-diet-logo.png" alt="Smart Diet" width={970} height={240} priority className="dashboard-brand-image" />
         </Link>
 
         <div className="sidebar-caption">فضای شخصی</div>
@@ -74,7 +71,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div className="topbar-heading">
-            <span className="topbar-eyebrow">سبزینه · همراه سبک زندگی سالم</span>
+            <span className="topbar-eyebrow">Smart Diet · همراه سبک زندگی سالم</span>
             <span className="topbar-title">امروز را با یک انتخاب خوب شروع کن 🌱</span>
           </div>
           <div className="topbar-actions">
