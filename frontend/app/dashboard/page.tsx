@@ -241,7 +241,7 @@ export default function DashboardPage() {
                       <span className="meal-emoji" aria-hidden="true">{["🥣", "🥗", "🍲"][index % 3]}</span>
                       <span className="meal-summary-copy"><strong>{mealLabels[meal.meal_type] || "وعدهٔ غذایی"}</strong><small>{foodNames || "وعدهٔ ثبت‌شدهٔ امروز"}</small></span>
                       <span className="meal-kcal">{formatNumber(calories)} <small>کیلوکالری</small></span>
-                      <span className="meal-arrow" aria-hidden="true">←</span>
+                      <span className="meal-arrow" aria-hidden="true">→</span>
                     </Link>
                   );
                 }) : (
