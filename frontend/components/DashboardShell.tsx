@@ -75,7 +75,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <div className="sidebar-spacer" />
         <div className="sidebar-user">
           <button className="logout-icon" onClick={logout} aria-label="خروج از حساب" title="خروج از حساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3h8a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9"/><path d="M17 12H4"/><path d="m9 7-5 5 5 5"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3h7a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H9"/><path d="M16 12H4"/><path d="m9 7-5 5 5 5"/></svg>
           </button>
         </div>
       </aside>
