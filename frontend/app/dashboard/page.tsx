@@ -277,8 +277,7 @@ export default function DashboardPage() {
           </section>
 
           <section className="water-card">
-            <div className="water-copy"><span className="water-kicker">یادآوری سلامتی</span><h2>آب کافی<br />بنوش 🌊</h2><p>هر لیوان، یک قدم برای حال بهتر</p><span className="water-tip">نوشیدن آب را فراموش نکن</span></div>
-            <div className="water-art" aria-hidden="true"><span className="water-glass">◡</span><span className="water-drop">💧</span><span className="water-sparkle">✦</span></div>
+            <Image src="/water-reminder-reference.png" alt="Drink 10 Cups Water — 80%" width={405} height={193} unoptimized className="water-reference-image" />
           </section>
         </aside>
       </div>
