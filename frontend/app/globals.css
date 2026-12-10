@@ -316,6 +316,10 @@ a { color: inherit; text-decoration: none; }
   outline-color: #d5f36f;
   filter: drop-shadow(0 0 5px rgba(111, 255, 204, .62));
 }
+.dashboard-shell .logout-icon, .dashboard-shell .logout-icon:hover, .dashboard-shell .logout-icon:focus-visible {
+  outline: none;
+  filter: none;
+}
 
 /* Subtle neon accents for dashboard inputs and control frames. */
 .topbar-search, .welcome-date, .theme-switch {
