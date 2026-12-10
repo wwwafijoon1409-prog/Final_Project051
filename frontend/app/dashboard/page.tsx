@@ -277,7 +277,7 @@ export default function DashboardPage() {
           </section>
 
           <section className="water-card">
-            <Image src="/water-reminder-reference.png" alt="Drink 10 Cups Water — 80%" width={405} height={193} unoptimized className="water-reference-image" />
+            <Image src="/water-reminder-photo.png" alt="Drink 10 Cups Water — 80%" width={405} height={193} unoptimized className="water-reference-image" />
           </section>
         </aside>
       </div>
