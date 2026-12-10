@@ -315,7 +315,15 @@ a { color: inherit; text-decoration: none; }
 .dashboard-shell button:focus-visible, .dashboard-shell .add-meal-button:focus-visible {
   outline-color: #d5f36f;
   filter: drop-shadow(0 0 5px rgba(111, 255, 204, .62));
+  transform: translateY(-1px);
 }
+.calendar-heading button, .calendar-week button, .meals-empty a {
+  transition: color .18s ease, background-color .18s ease, box-shadow .18s ease, filter .18s ease, transform .18s ease;
+}
+.calendar-heading button:hover { color: #fff; background: #252c36; border-radius: 8px; }
+.calendar-week button:not(.selected):hover { color: #252c36; background: rgba(212, 242, 108, .55); box-shadow: 0 4px 10px rgba(37, 44, 54, .1); }
+.calendar-week button.selected:hover { box-shadow: 0 8px 16px rgba(35, 42, 52, .22); }
+.meals-empty a:hover { background: #c7e65b; box-shadow: 0 5px 12px rgba(95, 120, 40, .2); }
 .dashboard-shell .logout-icon, .dashboard-shell .logout-icon:hover, .dashboard-shell .logout-icon:focus-visible,
 .dashboard-shell .theme-switch, .dashboard-shell .theme-switch:hover, .dashboard-shell .theme-switch:focus-visible {
   outline: none;
