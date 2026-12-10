@@ -75,7 +75,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <div className="sidebar-spacer" />
         <div className="sidebar-user">
           <button className="logout-icon" onClick={logout} aria-label="خروج از حساب" title="خروج از حساب">
-            <Image src="/sidebar-icons/logout-reference.png" width={24} height={26} alt="" aria-hidden="true" />
+            <Image src="/sidebar-icons/logout-reference.png" width={28} height={30} alt="" aria-hidden="true" />
           </button>
         </div>
       </aside>
