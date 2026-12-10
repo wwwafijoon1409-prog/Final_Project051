@@ -134,10 +134,7 @@ a { color: inherit; text-decoration: none; }
 }
 .dashboard-nav-link:hover { color: #fff; background: rgba(255, 255, 255, .08); transform: translateY(-1px); }
 .dashboard-nav-link.is-active { color: #202832; background: transparent; box-shadow: none; }
-.dashboard-nav-link.is-active:not(.is-home-active)::before,
-.dashboard-nav-link.is-active:not(.is-home-active)::after { content: ""; position: absolute; top: 50%; left: 50%; background: linear-gradient(135deg, #61efbf, #c9ee73 58%, #e8f75d); -webkit-mask: url("/sidebar-icons/home-active.png") center / 100% 100% no-repeat; mask: url("/sidebar-icons/home-active.png") center / 100% 100% no-repeat; pointer-events: none; }
-.dashboard-nav-link.is-active:not(.is-home-active)::before { width: 66px; height: 68px; transform: translate(-50%, -50%); }
-.dashboard-nav-link.is-active:not(.is-home-active)::after { width: 62px; height: 64px; transform: translate(-50%, -50%); background: linear-gradient(135deg, #edf8c9, #cfe8a8); }
+.dashboard-nav-link.is-active:not(.is-home-active)::before { content: ""; width: 66px; height: 68px; position: absolute; top: 50%; left: 50%; z-index: 0; transform: translate(-50%, -50%); background: url("/sidebar-icons/active-icon-frame.png") center / 100% 100% no-repeat; pointer-events: none; }
 .dashboard-nav-link.is-active:not(.is-home-active) .nav-icon { position: relative; z-index: 1; filter: brightness(0) saturate(100%) opacity(.78); }
 .dashboard-nav-link.is-home-active { border: 0; background: transparent; box-shadow: none; }
 .dashboard-nav-link.is-home-active::before { content: ""; width: 66px; height: 68px; position: absolute; top: 50%; left: 50%; z-index: 0; transform: translate(-50%, -50%); background: url("/sidebar-icons/home-active.png") center / 100% 100% no-repeat; pointer-events: none; }
@@ -404,7 +401,6 @@ a { color: inherit; text-decoration: none; }
   .dashboard-nav-link { width: 54px; height: 54px; }
   .dashboard-nav-link.is-home-active::before { width: 60px; height: 62px; }
   .dashboard-nav-link.is-active:not(.is-home-active)::before { width: 60px; height: 62px; }
-  .dashboard-nav-link.is-active:not(.is-home-active)::after { width: 56px; height: 58px; }
   .dashboard-brand-image { max-width: 66px; }
   .overview-grid { grid-template-columns: 1fr; }
   .overview-aside { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
