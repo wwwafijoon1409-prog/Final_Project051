@@ -282,13 +282,13 @@ a { color: inherit; text-decoration: none; }
 .meal-arrow { font-size: 19px; text-align: center; }
 .meals-empty { min-height: 210px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 9px; color: #83908e; text-align: center; font-size: 11px; }
 .meals-empty > span { font-size: 36px; }.meals-empty strong { color: #3c474c; font-size: 13px; }.meals-empty small { font-size: 10px; }.meals-empty a { margin-top: 5px; padding: 9px 13px; color: #28313a; background: var(--lime); border-radius: 11px; font-weight: 700; }
-.meal-list-footer { min-height: 55px; display: grid; grid-template-columns: minmax(0, 1fr) 62px 118px 45px; align-items: center; gap: 8px; padding: 7px 13px 0 6px; color: #9ba2a1; font-size: 10px; direction: ltr; }
-.meal-list-footer .meal-remaining-label { display: block; justify-self: end; width: max-content; max-width: 100%; font-size: 16px; font-weight: 700; direction: rtl; text-align: right; unicode-bidi: isolate; }
-.meal-list-footer > i { width: 62px; height: 5px; overflow: hidden; background: #edf0ec; border-radius: 8px; }
+.meal-list-footer { min-height: 68px; display: grid; grid-template-columns: minmax(0, 1fr) 62px 118px 45px; grid-template-rows: auto auto; align-items: center; gap: 6px 8px; padding: 7px 13px 0 6px; color: #9ba2a1; font-size: 10px; direction: ltr; }
+.meal-list-footer .meal-remaining-label { grid-column: 1 / -1; justify-self: end; display: block; width: max-content; max-width: 100%; font-size: 16px; font-weight: 700; direction: rtl; text-align: right; unicode-bidi: isolate; }
+.meal-list-footer > i { grid-column: 2; grid-row: 2; width: 62px; height: 5px; overflow: hidden; background: #edf0ec; border-radius: 8px; }
 .meal-list-footer > i b { display: block; height: 100%; background: #e8bd47; border-radius: inherit; }
-.meal-list-footer strong { color: #697476; font-size: 10px; white-space: nowrap; }
+.meal-list-footer strong { grid-column: 3; grid-row: 2; color: #697476; font-size: 10px; white-space: nowrap; }
 .meal-list-footer strong small { font-size: 9px; font-weight: 400; }
-.meal-list-footer .add-meal-button { justify-self: end; margin: 0; }
+.meal-list-footer .add-meal-button { grid-column: 4; grid-row: 2; justify-self: end; margin: 0; }
 .add-meal-button { width: 45px; height: 45px; display: grid; place-items: center; color: #fff; background: #252c36; border-radius: 15px; font-size: 24px; }
 .calendar-card { padding: 18px 17px 15px; }
 .calendar-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
