@@ -248,7 +248,7 @@ export default function DashboardPage() {
                   <div className="meals-empty"><span aria-hidden="true">🍽️</span><strong>هنوز وعده‌ای ثبت نکرده‌ای</strong><small>با ثبت اولین وعده، این بخش کامل می‌شود.</small><Link href="/dashboard/meals/new">ثبت وعدهٔ جدید <span aria-hidden="true">←</span></Link></div>
                 )}
                 <div className="meal-list-footer">
-                  <span>باقی‌ماندهٔ امروز</span><i><b style={{ width: `${Math.max(8, 100 - calorieProgress)}%` }} /></i>
+                  <span className="meal-remaining-label" dir="rtl">باقی‌ماندهٔ امروز</span><i><b style={{ width: `${Math.max(8, 100 - calorieProgress)}%` }} /></i>
                   <strong>{formatNumber(remaining?.calories ?? Math.max(0, (targets?.calories ?? 0) - (consumed?.calories ?? 0)))} <small>کیلوکالری</small></strong>
                   <Link className="add-meal-button" href="/dashboard/meals/new" aria-label="افزودن وعده">＋</Link>
                 </div>
