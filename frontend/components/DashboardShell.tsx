@@ -75,7 +75,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <div className="sidebar-spacer" />
         <div className="sidebar-user">
           <button className="logout-icon" onClick={logout} aria-label="خروج از حساب" title="خروج از حساب">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10" /><path d="m11 8-4 4 4 4M7 12h10" /></svg>
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 5H9a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h5"/><path d="M27 16H9m6-7-7 7 7 7"/></svg>
           </button>
         </div>
       </aside>
@@ -90,7 +90,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             <label className="topbar-search">
               <span aria-hidden="true">⌕</span>
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جستجو در بخش‌ها" aria-label="جستجو در بخش‌های داشبورد" />
-              <span className="search-filter" aria-hidden="true">☷</span>
+              <span className="search-filter" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2" fill="currentColor"/><circle cx="14" cy="17" r="2" fill="currentColor"/></svg></span>
             </label>
             <button type="button" className="notification-chip" aria-label="اعلان‌ها" title="اعلان‌ها">
               <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7.3 22.2c1.4-1.5 2-3.3 2-6.4 0-4.5 2.7-7.8 6.7-7.8s6.7 3.3 6.7 7.8c0 3.1.6 4.9 2 6.4.8.9.2 2.3-1 2.3H8.3c-1.2 0-1.8-1.4-1-2.3Z"/><path d="M13.1 26.2c.4 1.2 1.4 1.9 2.9 1.9s2.5-.7 2.9-1.9"/></svg>
