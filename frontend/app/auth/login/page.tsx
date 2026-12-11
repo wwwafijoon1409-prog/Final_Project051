@@ -8,12 +8,16 @@ type AuthResponse = {
   message?: string;
   token?: string;
   user?: { id: number; name: string; email: string };
+  errors?: Record<string, string[]>;
 };
 
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [isRegistering, setIsRegistering] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -25,14 +29,17 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch("/auth-api/login", {
+      const response = await fetch(`/auth-api/${isRegistering ? "register" : "login"}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(isRegistering
+          ? { name, email, password, password_confirmation: passwordConfirmation }
+          : { email, password }),
       });
       const result = (await response.json()) as AuthResponse;
       if (!response.ok || !result.token || !result.user) {
-        throw new Error(result.message || "ایمیل یا رمز عبور نادرست است.");
+        const validationMessage = result.errors ? Object.values(result.errors).flat()[0] : undefined;
+        throw new Error(validationMessage || result.message || (isRegistering ? "ثبت‌نام انجام نشد." : "ایمیل یا رمز عبور نادرست است."));
       }
 
       localStorage.setItem("smart_diet_token", result.token);
@@ -53,7 +60,7 @@ export default function LoginPage() {
       <span className="glassLogin__shape glassLogin__shapeBottomLeft" aria-hidden="true" />
 
       <div className="glassLogin__showcase">
-        <section className="glassLogin__card" aria-labelledby="login-title">
+        <section className={`glassLogin__card${isRegistering ? " is-registering" : ""}`} aria-labelledby="login-title">
           <Image
             className="glassLogin__logo"
             src="/smart-diet-logo.png"
@@ -62,9 +69,22 @@ export default function LoginPage() {
             height={589}
             priority
           />
-          <h1 id="login-title" className="glassLogin__title">ورود به حساب</h1>
+          <h1 id="login-title" className="glassLogin__title">{isRegistering ? "ساخت حساب کاربری" : "ورود به حساب"}</h1>
 
           <form className="glassLogin__form" onSubmit={handleSubmit}>
+            {isRegistering && (
+              <label className="glassLogin__field">
+                <span className="glassLogin__fieldLabel">نام و نام خانوادگی</span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder="نام خود را وارد کنید"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+            )}
             <label className="glassLogin__field">
               <span className="glassLogin__fieldLabel">ایمیل</span>
               <input
@@ -84,7 +104,8 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="رمز عبور خود را وارد کنید"
-                  autoComplete="current-password"
+                  autoComplete={isRegistering ? "new-password" : "current-password"}
+                  minLength={isRegistering ? 8 : undefined}
                   required
                 />
                 <button
@@ -97,16 +118,43 @@ export default function LoginPage() {
                 </button>
               </span>
             </label>
+            {isRegistering && (
+              <label className="glassLogin__field">
+                <span className="glassLogin__fieldLabel">تکرار رمز عبور</span>
+                <input
+                  type="password"
+                  value={passwordConfirmation}
+                  onChange={(event) => setPasswordConfirmation(event.target.value)}
+                  placeholder="رمز عبور را دوباره وارد کنید"
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                />
+              </label>
+            )}
 
             {error && <p className="glassLogin__message" role="alert">{error}</p>}
-            {resetNotice && <p className="glassLogin__message">برای بازیابی رمز عبور، با پشتیبانی Smart Diet تماس بگیرید.</p>}
+            {!isRegistering && resetNotice && <p className="glassLogin__message">برای بازیابی رمز عبور، با پشتیبانی Smart Diet تماس بگیرید.</p>}
 
-            <p className="glassLogin__forgot">
-              رمز عبورت را فراموش کرده‌ای؟{" "}
-              <button type="button" onClick={() => setResetNotice((shown) => !shown)}>اینجا کلیک کن</button>
-            </p>
+            {!isRegistering && (
+              <p className="glassLogin__forgot">
+                رمز عبورت را فراموش کرده‌ای؟{" "}
+                <button type="button" onClick={() => setResetNotice((shown) => !shown)}>اینجا کلیک کن</button>
+              </p>
+            )}
             <button className="glassLogin__submit" type="submit" disabled={loading}>
-              {loading ? "در حال ورود..." : "ورود"}
+              {loading ? (isRegistering ? "در حال ثبت‌نام..." : "در حال ورود...") : (isRegistering ? "ثبت‌نام" : "ورود")}
+            </button>
+            <button
+              className="glassLogin__secondary"
+              type="button"
+              onClick={() => {
+                setIsRegistering((registering) => !registering);
+                setError("");
+                setResetNotice(false);
+              }}
+            >
+              {isRegistering ? "بازگشت به ورود" : "ایجاد حساب کاربری"}
             </button>
           </form>
         </section>
