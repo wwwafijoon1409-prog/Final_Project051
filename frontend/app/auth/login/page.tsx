@@ -1,170 +1,161 @@
-
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import styles from "./login.module.css";
+
+type AuthResponse = {
+  message?: string;
+  token?: string;
+  user?: { id: number; name: string; email: string };
+};
+
+function FieldIcon({ kind }: { kind: "user" | "mail" | "lock" }) {
+  if (kind === "user") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" /><path d="M5.5 19c.6-3.3 2.8-5 6.5-5s5.9 1.7 6.5 5" /></svg>;
+  }
+  if (kind === "mail") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1.5" /><path d="m5 7 7 6 7-6" /></svg>;
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2" /><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" /><path d="M12 14v2" /></svg>;
+}
 
 export default function LoginPage() {
   const router = useRouter();
-
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function handleLogin(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    setLoading(true);
     setError("");
 
+    if (isSignUp && password !== passwordConfirmation) {
+      setError("تکرار رمز عبور با رمز واردشده یکسان نیست.");
+      return;
+    }
+
+    setLoading(true);
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
-        }
-      );
+      const endpoint = isSignUp ? "register" : "login";
+      const payload = isSignUp
+        ? { name, email, password, password_confirmation: passwordConfirmation }
+        : { email, password };
+      const response = await fetch(`/auth-api/${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json()) as AuthResponse;
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "ایمیل یا رمز عبور اشتباه است."
-        );
+      if (!response.ok || !result.token || !result.user) {
+        throw new Error(result.message || (isSignUp ? "ثبت‌نام انجام نشد." : "ایمیل یا رمز عبور اشتباه است."));
       }
 
-      // ذخیره اطلاعات کاربر و توکن
-      localStorage.setItem(
-        "smart_diet_token",
-        result.token
-      );
-
-      localStorage.setItem(
-        "smart_diet_user",
-        JSON.stringify(result.user)
-      );
-
-      // انتقال به داشبورد
+      localStorage.setItem("smart_diet_token", result.token);
+      localStorage.setItem("smart_diet_user", JSON.stringify(result.user));
+      if (remember) localStorage.setItem("smart_diet_remember", "true");
+      else localStorage.removeItem("smart_diet_remember");
       router.push("/dashboard");
-
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "ارتباط با سرور برقرار نشد."
-      );
+      setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally {
       setLoading(false);
     }
   }
 
+  function switchMode() {
+    setIsSignUp((current) => !current);
+    setError("");
+  }
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-12">
+    <main className={styles.page}>
+      <div className={styles.card}>
+        <section className={styles.illustrationPanel} aria-label="Smart Diet wellness illustration">
+          <Image
+            src="/login-meditation-illustration.png"
+            alt="زنی در حال مدیتیشن برای شروع سبک زندگی سالم"
+            width={1408}
+            height={1024}
+            priority
+            className={styles.illustration}
+          />
+        </section>
 
-      <div className="w-full max-w-md rounded-3xl border border-border bg-white p-8 shadow-xl">
+        <section className={styles.formPanel}>
+          <div className={styles.formContent}>
+            <header className={styles.heading}>
+              <h1>Welcome!</h1>
+              <p>{isSignUp ? "Sign up to continue" : "Sign in to continue"}</p>
+            </header>
 
-        {/* لوگو و عنوان */}
-        <div className="mb-8 text-center">
+            <form className={styles.form} onSubmit={handleSubmit}>
+              {isSignUp && (
+                <label className={styles.fieldLabel}>
+                  <span>Name</span>
+                  <span className={styles.inputFrame}>
+                    <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Type your name" autoComplete="name" required />
+                    <span className={styles.fieldIcon}><FieldIcon kind="user" /></span>
+                  </span>
+                </label>
+              )}
 
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-light text-3xl">
-            🥗
+              <label className={styles.fieldLabel}>
+                <span>E-mail</span>
+                <span className={styles.inputFrame}>
+                  <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Type your e-mail" autoComplete="email" required />
+                  <span className={styles.fieldIcon}><FieldIcon kind="mail" /></span>
+                </span>
+              </label>
+
+              <label className={styles.fieldLabel}>
+                <span>Password</span>
+                <span className={styles.inputFrame}>
+                  <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isSignUp ? "Create a password" : "Type your password"} autoComplete={isSignUp ? "new-password" : "current-password"} minLength={isSignUp ? 8 : undefined} required />
+                  <span className={styles.fieldIcon}><FieldIcon kind="lock" /></span>
+                </span>
+              </label>
+
+              {isSignUp && (
+                <label className={styles.fieldLabel}>
+                  <span>Repeat Password</span>
+                  <span className={styles.inputFrame}>
+                    <input type="password" value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} placeholder="Repeat your password" autoComplete="new-password" minLength={8} required />
+                    <span className={styles.fieldIcon}><FieldIcon kind="lock" /></span>
+                  </span>
+                </label>
+              )}
+
+              {error && <div className={styles.error} role="alert">{error}</div>}
+
+              <div className={styles.formActions}>
+                <label className={styles.remember}>
+                  <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />
+                  <span>Remember me</span>
+                </label>
+                <button className={styles.submit} type="submit" disabled={loading}>
+                  {loading ? "PLEASE WAIT" : isSignUp ? "SIGN UP" : "LOG IN"}
+                </button>
+              </div>
+            </form>
+
+            <footer className={styles.footer}>
+              <span>{isSignUp ? "Already have an account?" : "New to Smart Diet?"}</span>
+              <button type="button" onClick={switchMode} className={styles.modeToggle}>
+                {isSignUp ? "Login" : "Sign up"}
+              </button>
+              <span className={styles.brand}>Smart Diet</span>
+            </footer>
           </div>
-
-          <h1 className="text-2xl font-extrabold text-foreground">
-            ورود به Smart Diet
-          </h1>
-
-          <p className="mt-3 text-sm text-muted">
-            برای مدیریت هوشمند تغذیه خود وارد شوید.
-          </p>
-
-        </div>
-
-        {/* فرم ورود */}
-        <form onSubmit={handleLogin} className="space-y-5">
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold">
-              ایمیل
-            </label>
-
-            <input
-              type="email"
-              value={email}
-              onChange={(event) =>
-                setEmail(event.target.value)
-              }
-              placeholder="example@email.com"
-              required
-              autoComplete="email"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 outline-none transition focus:border-primary"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold">
-              رمز عبور
-            </label>
-
-            <input
-              type="password"
-              value={password}
-              onChange={(event) =>
-                setPassword(event.target.value)
-              }
-              placeholder="رمز عبور خود را وارد کنید"
-              required
-              autoComplete="current-password"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 outline-none transition focus:border-primary"
-            />
-          </div>
-
-          {/* پیام خطا */}
-          {error && (
-            <div className="rounded-xl bg-red-50 p-3 text-sm text-red-600">
-              {error}
-            </div>
-          )}
-
-          {/* دکمه ورود */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-primary py-3.5 font-bold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading
-              ? "در حال ورود..."
-              : "ورود به حساب"}
-          </button>
-
-        </form>
-
-        <Link
-          href="/dashboard?preview=1"
-          className="mt-4 block w-full rounded-xl border border-[#d7e9aa] bg-[#f2f8df] px-4 py-3 text-center text-sm font-bold text-[#3d5427] transition hover:bg-[#e9f4ce]"
-        >
-          مشاهدهٔ پیش‌نمایش داشبورد
-        </Link>
-
-        {/* پایین صفحه */}
-        <p className="mt-6 text-center text-xs text-muted">
-          Smart Diet | مدیریت هوشمند تغذیه
-        </p>
-
+        </section>
       </div>
-
     </main>
   );
 }
