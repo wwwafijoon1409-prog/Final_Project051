@@ -598,12 +598,12 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 39px;
   padding: 0 12px;
-  border: 1px solid rgba(106, 107, 82, .27);
+  border: 1px solid #dce6e4;
   border-radius: 6px;
   outline: 0;
-  color: #3f4432;
-  background: rgba(106, 107, 82, .18);
-  box-shadow: inset 0 1px 3px rgba(68, 72, 48, .08);
+  color: #354447;
+  background: #e8eeee;
+  box-shadow: inset 0 1px 3px rgba(53, 83, 82, .04);
   font: inherit;
   font-size: 13px;
   text-align: right;
@@ -611,13 +611,13 @@ a { color: inherit; text-decoration: none; }
 }
 
 .glassLogin__field input:focus {
-  border-color: rgba(106, 107, 82, .66);
-  background: rgba(106, 107, 82, .25);
-  box-shadow: 0 0 0 3px rgba(106, 107, 82, .12);
+  border-color: #91b2b1;
+  background: #f0f5f4;
+  box-shadow: 0 0 0 3px rgba(109, 157, 157, .14);
 }
 
 .glassLogin__field input::placeholder {
-  color: #77785f;
+  color: #a4b3b2;
   opacity: 1;
 }
 
@@ -655,8 +655,8 @@ a { color: inherit; text-decoration: none; }
 .glassLogin__field input:-webkit-autofill,
 .glassLogin__field input:-webkit-autofill:hover,
 .glassLogin__field input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #3f4432;
-  -webkit-box-shadow: 0 0 0 1000px #e1e1d4 inset;
+  -webkit-text-fill-color: #354447;
+  -webkit-box-shadow: 0 0 0 1000px #e8eeee inset;
   transition: background-color 9999s ease-out 0s;
 }
 
