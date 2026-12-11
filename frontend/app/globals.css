@@ -454,7 +454,7 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   padding: 34px 20px;
   color: #282328;
-  background: linear-gradient(180deg, rgba(68, 28, 48, .12), rgba(91, 38, 61, .19)), url("/login-desert-background.loginPage__png") center / cover fixed;
+  background: linear-gradient(180deg, rgba(68, 28, 48, .12), rgba(91, 38, 61, .19)), url("/login-desert-background.png") center / cover fixed;
   direction: rtl;
   font-family: Arial, Tahoma, sans-serif;
 }
@@ -572,6 +572,14 @@ a { color: inherit; text-decoration: none; }
 .loginPage__inputRow input::placeholder {
   color: rgba(76, 63, 69, .65);
   opacity: 1;
+}
+
+.loginPage__inputRow input:-webkit-autofill,
+.loginPage__inputRow input:-webkit-autofill:hover,
+.loginPage__inputRow input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #30282d;
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 247, 249, .98) inset;
+  transition: background-color 9999s ease-out 0s;
 }
 
 .loginPage__inputIcon {
