@@ -738,7 +738,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .glassLogin__posterImage {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
