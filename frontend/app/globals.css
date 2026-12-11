@@ -444,7 +444,7 @@ a { color: inherit; text-decoration: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Glass login surface inspired by the supplied pastel reference. */
+/* Login composition: icy glass form with the supplied wellness poster beside it. */
 .glassLogin__page {
   position: relative;
   isolation: isolate;
@@ -454,144 +454,257 @@ a { color: inherit; text-decoration: none; }
   place-items: center;
   overflow: hidden;
   padding: 24px;
-  color: #fff;
+  color: #27383a;
   background:
-    radial-gradient(circle at 10% 88%, rgba(255, 246, 191, .95), transparent 27%),
-    radial-gradient(circle at 98% 76%, rgba(105, 219, 244, .82), transparent 33%),
-    radial-gradient(circle at 57% 37%, rgba(241, 121, 191, .8), transparent 48%),
-    linear-gradient(135deg, #efb4d4 0%, #f5c6df 48%, #bce9f3 100%);
+    radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, .72), transparent 36%),
+    radial-gradient(ellipse at 83% 88%, rgba(121, 218, 235, .38), transparent 40%),
+    linear-gradient(135deg, #dcebed 0%, #e8f0f0 43%, #b9d8dc 100%);
   font-family: Arial, Tahoma, sans-serif;
   direction: rtl;
 }
 
-.glassLogin__orb {
+.glassLogin__shape {
   position: absolute;
   z-index: 0;
   display: block;
-  border: 1px solid rgba(255, 255, 255, .34);
-  border-radius: 50%;
   pointer-events: none;
 }
 
-.glassLogin__orbTopLeft {
-  top: -155px;
-  left: -125px;
-  width: 435px;
-  height: 435px;
-  background: radial-gradient(circle at 68% 60%, rgba(220, 93, 180, .36), rgba(232, 119, 194, .2) 61%, rgba(255, 255, 255, .04));
-  box-shadow: inset -12px -10px 35px rgba(255, 255, 255, .2);
+.glassLogin__shapeTopLeft {
+  top: -230px;
+  left: -180px;
+  width: 470px;
+  height: 510px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 44% 56% 66% 34% / 52% 39% 61% 48%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(191, 220, 224, .1));
+  box-shadow: inset -20px -10px 50px rgba(255, 255, 255, .18);
+  backdrop-filter: blur(12px);
 }
 
-.glassLogin__orbTopRight {
-  top: 4%;
-  right: 8%;
-  width: 122px;
-  height: 122px;
-  background: radial-gradient(circle at 35% 26%, rgba(255, 255, 255, .92), rgba(250, 191, 222, .54) 45%, rgba(227, 132, 204, .48));
-  box-shadow: inset -7px -9px 18px rgba(196, 97, 170, .18), 0 12px 28px rgba(207, 102, 174, .12);
-  backdrop-filter: blur(8px);
+.glassLogin__shapeTopRight {
+  top: -92px;
+  right: -54px;
+  width: 270px;
+  height: 340px;
+  border: 1px solid rgba(255, 255, 255, .48);
+  border-radius: 55% 45% 37% 63% / 42% 48% 52% 58%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .58), rgba(96, 151, 158, .47));
+  box-shadow: inset 10px 5px 28px rgba(255, 255, 255, .38), 0 18px 40px rgba(54, 103, 111, .1);
+  backdrop-filter: blur(18px);
 }
 
-.glassLogin__orbRight {
-  top: 34%;
-  right: 4%;
-  width: 248px;
-  height: 248px;
-  background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .75), rgba(242, 237, 249, .4) 56%, rgba(117, 217, 238, .34));
-  box-shadow: inset -12px -15px 30px rgba(87, 183, 211, .15), 0 10px 32px rgba(93, 160, 192, .1);
-  backdrop-filter: blur(10px);
+.glassLogin__shapeBottomRight {
+  right: -110px;
+  bottom: -160px;
+  width: 300px;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 42% 58% 58% 42% / 45% 38% 62% 55%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .5), rgba(126, 208, 222, .32));
+  box-shadow: inset 10px 8px 25px rgba(255, 255, 255, .42);
+  backdrop-filter: blur(16px);
 }
 
-.glassLogin__orbBottomLeft {
-  bottom: 7%;
-  left: 6%;
-  width: 148px;
-  height: 148px;
-  background: radial-gradient(circle at 33% 24%, rgba(255, 255, 255, .95), rgba(246, 177, 220, .55) 43%, rgba(213, 97, 177, .48));
-  box-shadow: inset -8px -10px 20px rgba(195, 86, 163, .15), 0 10px 28px rgba(205, 102, 174, .13);
+.glassLogin__shapeBottomLeft {
+  left: -95px;
+  bottom: -120px;
+  width: 270px;
+  height: 250px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 50%;
+  background: radial-gradient(circle at 67% 23%, rgba(255, 255, 255, .38), rgba(170, 209, 215, .12) 64%);
+  filter: blur(2px);
+}
+
+.glassLogin__showcase {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(760px, 76vw);
+  height: min(520px, 68vh);
+  min-height: 370px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .78);
+  border-radius: 23px;
+  box-shadow: 0 24px 65px rgba(42, 75, 82, .2);
+  direction: ltr;
 }
 
 .glassLogin__card {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
-  width: min(365px, calc(100vw - 36px));
-  min-height: 426px;
+  min-width: 0;
   align-items: center;
   flex-direction: column;
-  padding: 24px 54px 25px;
-  border: 1px solid rgba(255, 255, 255, .58);
-  border-radius: 25px;
-  background: linear-gradient(135deg, rgba(245, 199, 229, .42), rgba(239, 205, 235, .26) 58%, rgba(203, 229, 242, .38));
-  box-shadow: 0 18px 46px rgba(114, 68, 111, .12), inset 0 1px 0 rgba(255, 255, 255, .4);
-  backdrop-filter: blur(25px) saturate(145%);
-  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  padding: 17px 25px 21px;
+  border-right: 1px solid rgba(221, 235, 236, .75);
+  border-radius: 22px 0 0 22px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: 9px 0 30px rgba(50, 83, 89, .06);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  direction: rtl;
 }
 
 .glassLogin__logo {
   display: block;
-  width: 78px;
-  height: 69px;
-  margin: 0 0 7px;
-  padding: 3px;
-  border-radius: 12px;
-  background: rgba(48, 43, 56, .43);
+  width: 66px;
+  height: 59px;
+  margin: 0 0 3px;
+  padding: 2px;
+  border-radius: 10px;
+  background: rgba(43, 57, 57, .78);
   object-fit: contain;
-  filter: drop-shadow(0 2px 5px rgba(63, 37, 61, .18));
 }
 
 .glassLogin__title {
-  margin: 0 0 16px;
-  color: rgba(255, 255, 255, .96);
-  font-size: 27px;
-  font-weight: 500;
-  letter-spacing: .4px;
-  text-shadow: 0 1px 8px rgba(146, 74, 130, .12);
+  margin: 0 0 18px;
+  color: #273235;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .glassLogin__form {
   display: grid;
   width: 100%;
-  gap: 17px;
+  gap: 13px;
 }
 
 .glassLogin__field {
-  display: block;
-  width: 100%;
-  border-bottom: 2px solid rgba(255, 255, 255, .88);
+  display: grid;
+  gap: 5px;
+  color: #354447;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .glassLogin__field input {
   display: block;
   width: 100%;
-  height: 37px;
-  padding: 0 2px 6px;
-  border: 0;
+  height: 39px;
+  padding: 0 12px;
+  border: 1px solid rgba(229, 238, 237, .9);
+  border-radius: 4px;
   outline: 0;
-  color: #65445d;
-  background: transparent;
+  color: #283b3e;
+  background: rgba(231, 239, 238, .9);
   font: inherit;
-  font-size: 17px;
+  font-size: 11px;
   text-align: right;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.glassLogin__field input:focus {
+  border-color: #7eaeb2;
+  background: rgba(247, 251, 250, .96);
+  box-shadow: 0 0 0 3px rgba(102, 161, 166, .14);
 }
 
 .glassLogin__field input::placeholder {
-  color: rgba(181, 100, 157, .78);
+  color: #9eacad;
   opacity: 1;
 }
 
-.glassLogin__field:focus-within {
-  border-color: #fff;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, .3);
+.glassLogin__passwordBox {
+  position: relative;
+  display: block;
+}
+
+.glassLogin__passwordBox input { padding-left: 40px; }
+
+.glassLogin__eye {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  color: #687d7f;
+  background: transparent;
+  cursor: pointer;
+}
+
+.glassLogin__eye svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
 }
 
 .glassLogin__field input:-webkit-autofill,
 .glassLogin__field input:-webkit-autofill:hover,
 .glassLogin__field input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #65445d;
-  -webkit-box-shadow: 0 0 0 1000px rgba(244, 204, 230, .78) inset;
+  -webkit-text-fill-color: #283b3e;
+  -webkit-box-shadow: 0 0 0 1000px #e7efee inset;
   transition: background-color 9999s ease-out 0s;
 }
+
+.glassLogin__message {
+  margin: -3px 0 0;
+  color: #923e4a;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.glassLogin__forgot {
+  margin: 0;
+  color: #668083;
+  font-size: 10px;
+  text-align: center;
+}
+
+.glassLogin__forgot button {
+  padding: 0;
+  border: 0;
+  color: #436d72;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.glassLogin__forgot button:hover {
+  color: #28555b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.glassLogin__submit {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #3f7378;
+  box-shadow: 0 4px 10px rgba(45, 100, 106, .13);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.glassLogin__submit:hover:not(:disabled) {
+  background: #315f65;
+  box-shadow: 0 7px 14px rgba(45, 100, 106, .2);
+  transform: translateY(-1px);
+}
+
+.glassLogin__submit:focus-visible,
+.glassLogin__eye:focus-visible {
+  outline: 3px solid rgba(82, 140, 146, .35);
+  outline-offset: 2px;
+}
+
+.glassLogin__submit:disabled { cursor: wait; opacity: .7; }
 
 .glassLogin__visuallyHidden {
   position: absolute;
@@ -605,77 +718,38 @@ a { color: inherit; text-decoration: none; }
   border: 0;
 }
 
-.glassLogin__message {
-  margin: -5px 0 0;
-  color: #7b315d;
-  font-size: 11px;
-  line-height: 1.7;
+.glassLogin__poster {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: rgba(242, 247, 245, .7);
+  backdrop-filter: blur(18px);
 }
 
-.glassLogin__submit {
-  width: 100%;
-  min-height: 48px;
-  margin-top: 18px;
-  border: 1px solid rgba(255, 255, 255, .28);
-  border-radius: 12px;
-  color: #fff;
-  background: linear-gradient(100deg, rgba(236, 156, 213, .95), rgba(228, 139, 204, .96));
-  box-shadow: 0 8px 18px rgba(199, 94, 168, .16), inset 0 1px 0 rgba(255, 255, 255, .22);
-  font: inherit;
-  font-size: 20px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+.glassLogin__posterImage {
+  object-fit: contain;
+  object-position: center;
 }
 
-.glassLogin__submit:hover:not(:disabled) {
-  filter: brightness(1.04);
-  box-shadow: 0 10px 22px rgba(199, 94, 168, .24), inset 0 1px 0 rgba(255, 255, 255, .26);
-  transform: translateY(-1px);
-}
-
-.glassLogin__submit:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, .75);
-  outline-offset: 3px;
-}
-
-.glassLogin__submit:disabled {
-  cursor: wait;
-  opacity: .72;
-}
-
-.glassLogin__forgot {
-  margin: 13px 0 0;
-  color: rgba(178, 99, 154, .85);
-  font-size: 12px;
-  text-align: center;
-}
-
-.glassLogin__forgot button {
-  padding: 0;
-  border: 0;
-  color: #aa639b;
-  background: transparent;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.glassLogin__forgot button:hover {
-  color: #80436f;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 600px) {
-  .glassLogin__page { padding: 18px; }
-  .glassLogin__card { min-height: 410px; padding: 21px 40px 24px; }
-  .glassLogin__orbTopLeft { top: -120px; left: -160px; width: 350px; height: 350px; }
-  .glassLogin__orbTopRight { top: 5%; right: 3%; width: 88px; height: 88px; }
-  .glassLogin__orbRight { top: 36%; right: -82px; width: 190px; height: 190px; }
-  .glassLogin__orbBottomLeft { bottom: 5%; left: -24px; width: 112px; height: 112px; }
-}
-
-@media (max-width: 360px) {
-  .glassLogin__card { padding-inline: 30px; }
+@media (max-width: 700px) {
+  .glassLogin__page { overflow: auto; padding: 24px 14px; }
+  .glassLogin__showcase {
+    width: min(440px, 94vw);
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+  .glassLogin__card {
+    min-height: 390px;
+    padding: 17px 30px 22px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(221, 235, 236, .75);
+    border-radius: 22px 22px 0 0;
+  }
+  .glassLogin__poster { height: min(66vh, 540px); min-height: 360px; }
+  .glassLogin__shapeTopLeft { top: -160px; left: -170px; width: 350px; height: 390px; }
+  .glassLogin__shapeTopRight { top: -85px; right: -90px; width: 210px; height: 270px; }
+  .glassLogin__shapeBottomRight { right: -130px; bottom: -120px; width: 240px; height: 270px; }
+  .glassLogin__shapeBottomLeft { left: -120px; bottom: -130px; width: 220px; height: 210px; }
 }
