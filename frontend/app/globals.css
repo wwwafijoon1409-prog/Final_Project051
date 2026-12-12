@@ -700,6 +700,7 @@ a { color: inherit; text-decoration: none; }
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transform: translateX(-6px);
 }
 
 .glassLogin__forgot button:hover {
