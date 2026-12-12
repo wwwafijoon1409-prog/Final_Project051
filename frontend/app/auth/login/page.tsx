@@ -59,7 +59,7 @@ export default function LoginPage() {
       <span className="glassLogin__shape glassLogin__shapeBottomRight" aria-hidden="true" />
       <span className="glassLogin__shape glassLogin__shapeBottomLeft" aria-hidden="true" />
 
-      <div className="glassLogin__showcase">
+      <div className={`glassLogin__showcase${isRegistering ? " is-registering" : ""}`}>
         <section className={`glassLogin__card${isRegistering ? " is-registering" : ""}`} aria-labelledby="login-title">
           <Image
             className="glassLogin__logo"
