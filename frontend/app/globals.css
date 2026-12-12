@@ -597,7 +597,7 @@ a { color: inherit; text-decoration: none; }
 .glassLogin__card.is-registering .glassLogin__field { gap: 5px; font-size: 12px; }
 .glassLogin__card.is-registering .glassLogin__field input { height: 36px; }
 .glassLogin__card.is-registering .glassLogin__submit { height: 38px; }
-.glassLogin__card.is-registering .glassLogin__secondary { min-height: 36px; }
+.glassLogin__card.is-registering .glassLogin__secondary { min-height: 36px; margin-top: 7px; }
 
 .glassLogin__field {
   display: grid;
