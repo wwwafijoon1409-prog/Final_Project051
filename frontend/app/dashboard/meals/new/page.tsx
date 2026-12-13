@@ -164,12 +164,24 @@ function getFoodEmoji(food: Food) {
 
 function getFoodImage(food: Food) {
   const source = `${food.name} ${food.category?.name ?? ""}`.toLocaleLowerCase();
-  if (/egg|تخم.?مرغ/.test(source)) return "/meal-foods/egg-bowl.jpg";
+  if (/egg|تخم.?مرغ/.test(source)) return "/meal-foods/egg.jpg";
   if (/potato|سیب.?زمینی/.test(source)) return "/meal-foods/potato.jpg";
+  if (/cucumber|خیار/.test(source)) return "/meal-foods/cucumber.jpg";
+  if (/oat|جو.?دوسر/.test(source)) return "/meal-foods/oats.jpg";
+  if (/apple|سیب/.test(source)) return "/meal-foods/apple.jpg";
+  if (/milk|شیر/.test(source)) return "/meal-foods/milk.jpg";
+  if (/yogurt|ماست/.test(source)) return "/meal-foods/yogurt.jpg";
+  if (/tomato|گوجه.?فرنگی/.test(source)) return "/meal-foods/tomato.jpg";
+  if (/lentil|عدس/.test(source)) return "/meal-foods/lentils.jpg";
+  if (/banana|موز/.test(source)) return "/meal-foods/banana.jpg";
+  if (/chickpea|نخود/.test(source)) return "/meal-foods/chickpeas.jpg";
+  if (/orange|پرتقال/.test(source)) return "/meal-foods/orange.jpg";
+  if (/salmon|سالمون/.test(source)) return "/meal-foods/salmon.jpg";
+  if (/almond|بادام|nuts|مغزها/.test(source)) return "/meal-foods/almonds.jpg";
+  if (/chicken|مرغ/.test(source)) return "/meal-foods/chicken.jpg";
+  if (/whole.?wheat|bread|نان/.test(source)) return "/meal-foods/whole-wheat-bread.jpg";
+  if (/rice|برنج|غلات|cereal/.test(source)) return "/meal-foods/rice.jpg";
   if (/salad|سالاد/.test(source)) return "/meal-foods/salad.jpg";
-  if (/almond|بادام|nuts|مغزها/.test(source)) return "/meal-foods/nuts.jpg";
-  if (/chicken|مرغ/.test(source)) return "/meal-foods/chicken-rice.jpg";
-  if (/rice|برنج/.test(source)) return "/meal-foods/rice-bowl.jpg";
   return null;
 }
 
