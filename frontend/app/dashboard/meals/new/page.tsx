@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const API_URL = "/auth-api";
@@ -57,15 +58,35 @@ function getCategoryLabel(categoryName?: string | null) {
 
 function getFoodEmoji(food: Food) {
   const source = `${food.name} ${food.category?.name ?? ""}`.toLocaleLowerCase();
+  if (/egg|تخم.?مرغ/.test(source)) return "🥚";
   if (/rice|برنج|غلات|cereal/.test(source)) return "🍚";
   if (/chicken|مرغ|گوشت|meat|protein/.test(source)) return "🍗";
   if (/fruit|میوه|سیب|موز|پرتقال/.test(source)) return "🍎";
   if (/milk|dairy|شیر|ماست|پنیر/.test(source)) return "🥛";
   if (/bread|نان/.test(source)) return "🍞";
   if (/nut|مغز|بادام|گردو/.test(source)) return "🥜";
-  if (/egg|تخم.?مرغ/.test(source)) return "🥚";
   if (/salad|سبزی|vegetable/.test(source)) return "🥗";
   return "🍽️";
+}
+
+function getFoodImage(food: Food) {
+  const source = `${food.name} ${food.category?.name ?? ""}`.toLocaleLowerCase();
+  if (/egg|تخم.?مرغ/.test(source)) return "/meal-foods/egg-bowl.jpg";
+  if (/potato|سیب.?زمینی/.test(source)) return "/meal-foods/potato.jpg";
+  if (/salad|سالاد/.test(source)) return "/meal-foods/salad.jpg";
+  if (/almond|بادام|nuts|مغزها/.test(source)) return "/meal-foods/nuts.jpg";
+  if (/chicken|مرغ/.test(source)) return "/meal-foods/chicken-rice.jpg";
+  if (/rice|برنج/.test(source)) return "/meal-foods/rice-bowl.jpg";
+  return null;
+}
+
+function FoodThumbnail({ food, className }: { food: Food; className: string }) {
+  const image = getFoodImage(food);
+  return (
+    <span className={className} aria-hidden="true">
+      {image ? <Image src={image} alt="" width={180} height={180} className="mealBuilder__foodPhoto" /> : getFoodEmoji(food)}
+    </span>
+  );
 }
 
 function calculateNutrition(nutrients: Nutrients, quantity: number): Nutrients {
@@ -239,8 +260,8 @@ export default function NewMealPage() {
         <div className="mealBuilder__heroFood" aria-hidden="true">🥗</div>
         <div className="mealBuilder__heroCopy">
           <span className="mealBuilder__eyebrow">ثبت وعدهٔ غذایی</span>
-          <h1>چی خوردی امروز؟</h1>
-          <p>وعده‌ات را ثبت کن و ارزش غذایی آن را همان‌جا ببین.</p>
+          <h1>ثبت وعده غذایی</h1>
+          <p>آنچه خوردی را ثبت کن و سبک زندگی سالمی بساز.</p>
         </div>
         <button className="mealBuilder__back" type="button" onClick={() => router.push("/dashboard")}>
           <span aria-hidden="true">←</span> بازگشت به داشبورد
@@ -294,15 +315,15 @@ export default function NewMealPage() {
                   const nutrition = calculateNutrition(item.food.nutrients, item.quantity);
                   return (
                     <article className="mealBuilder__selectedItem" key={item.food.id}>
-                      <span className="mealBuilder__selectedThumb" aria-hidden="true">{getFoodEmoji(item.food)}</span>
+                      <FoodThumbnail food={item.food} className="mealBuilder__selectedThumb" />
                       <div className="mealBuilder__selectedCopy">
                         <strong>{item.food.name}</strong>
                         <small>{formatNumber(nutrition.calories)} کالری · {formatNumber(item.quantity)} گرم</small>
                       </div>
                       <div className="mealBuilder__stepper" aria-label={`مقدار ${item.food.name}`}>
-                        <button type="button" onClick={() => updateQuantity(item.food.id, Math.max(50, item.quantity - 50))} aria-label="کم کردن ۵۰ گرم">−</button>
-                        <span>{formatNumber(item.quantity)}</span>
-                        <button type="button" onClick={() => updateQuantity(item.food.id, item.quantity + 50)} aria-label="افزودن ۵۰ گرم">＋</button>
+                        <button type="button" onClick={() => updateQuantity(item.food.id, Math.max(100, item.quantity - 100))} aria-label="کم کردن یک واحد">−</button>
+                        <span>{formatNumber(item.quantity / 100)}</span>
+                        <button type="button" onClick={() => updateQuantity(item.food.id, item.quantity + 100)} aria-label="افزودن یک واحد">＋</button>
                       </div>
                       <button className="mealBuilder__removeItem" type="button" onClick={() => removeFood(item.food.id)} aria-label={`حذف ${item.food.name}`} title="حذف غذا">⌫</button>
                     </article>
@@ -362,7 +383,7 @@ export default function NewMealPage() {
                 const isSelected = selectedFoods.some((item) => item.food.id === food.id);
                 return (
                   <article key={food.id} className={`mealBuilder__foodCard${isSelected ? " is-selected" : ""}`}>
-                    <span className="mealBuilder__foodThumb" aria-hidden="true">{getFoodEmoji(food)}</span>
+                    <FoodThumbnail food={food} className="mealBuilder__foodThumb" />
                     <div className="mealBuilder__foodDetails">
                       <div className="mealBuilder__foodNameLine">
                         <h3>{food.name}</h3>
