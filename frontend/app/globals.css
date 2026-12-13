@@ -1359,3 +1359,16 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__back { min-height: 34px; padding-inline: 9px; font-size: 9px; }
   .mealBuilder__dateText small { font-size: 9px; }
 }
+
+/* Place Gregorian and Jalali dates side by side like the reference. */
+.mealBuilder__dateTrigger { direction: rtl; }
+.mealBuilder__dateText { display: flex; align-items: center; gap: 8px; direction: rtl; }
+.mealBuilder__dateText strong { font-size: 12px; white-space: nowrap; }
+.mealBuilder__dateText small { padding-right: 8px; border-right: 1px solid #e2e7e2; font-size: 11px; white-space: nowrap; }
+.mealBuilder__back { min-height: 44px; padding-inline: 16px; font-size: 14px; font-weight: 600; }
+@media (max-width: 650px) {
+  .mealBuilder__dateText { gap: 5px; }
+  .mealBuilder__dateText strong { font-size: 10px; }
+  .mealBuilder__dateText small { padding-right: 5px; font-size: 9px; }
+  .mealBuilder__back { min-height: 35px; padding-inline: 10px; font-size: 10px; }
+}
