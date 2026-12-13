@@ -1494,3 +1494,12 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__heroMain { gap: 5px; }
   .mealBuilder__heroMain .mealBuilder__heroCopy { padding-inline: 5px; }
 }
+
+.mealBuilder__heroMain .mealBuilder__heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.mealBuilder__heroMain .mealBuilder__heroCopy p,
+.mealBuilder__heroMain .mealBuilder__goalPill { margin: 0; }
