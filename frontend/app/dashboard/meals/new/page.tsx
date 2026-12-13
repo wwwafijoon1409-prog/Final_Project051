@@ -112,11 +112,7 @@ function MealTypeIcon({ meal }: { meal: (typeof mealTypes)[number] }) {
   if (meal.value === "lunch") {
     return (
       <span className="mealBuilder__mealChipIcon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3.5 12.5h15c-.7 4.4-3.4 7-7.5 7s-6.8-2.6-7.5-7Z" />
-          <path d="M3 12.5h16.5M5.5 21h11" />
-          <path d="M14.5 10.8c1.7-1.1 3.3-1.1 4.8-.3-1.2 1.5-2.8 1.9-4.8 1.2Zm.2.4c-.1-2 1-3.7 2.7-4.6" />
-        </svg>
+        <Image src="/meal-foods/lunch-icon.png" alt="" width={24} height={24} />
       </span>
     );
   }
@@ -486,7 +482,11 @@ export default function NewMealPage() {
                         <span>{formatNumber(item.quantity / 100)}</span>
                         <button type="button" onClick={() => updateQuantity(item.food.id, item.quantity + 100)} aria-label="افزودن یک واحد">＋</button>
                       </div>
-                      <button className="mealBuilder__removeItem" type="button" onClick={() => removeFood(item.food.id)} aria-label={`حذف ${item.food.name}`} title="حذف غذا">⌫</button>
+                      <button className="mealBuilder__removeItem" type="button" onClick={() => removeFood(item.food.id)} aria-label={`حذف ${item.food.name}`} title="حذف غذا">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M4 7h16M9 7V4.8h6V7m-9 0 .9 12.3c.1 1 1 1.7 2 1.7h6.2c1 0 1.9-.7 2-1.7L18 7M10 11v6m4-6v6" />
+                        </svg>
+                      </button>
                     </article>
                   );
                 })}

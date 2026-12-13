@@ -1126,7 +1126,7 @@ a { color: inherit; text-decoration: none; }
 .mealBuilder__macroBars span { color: #252c36; font-size: 8px; font-weight: 700; }
 .mealBuilder__macroBars i { height: 4px; overflow: hidden; border-radius: 99px; background: #e4e8e2; }
 .mealBuilder__macroBars b { display: block; height: 100%; border-radius: inherit; background: #323a43; }
-.mealBuilder__macroBars b.is-protein { background: #323a43; }.mealBuilder__macroBars b.is-carbs { background: #323a43; }.mealBuilder__macroBars b.is-fat { background: #323a43; }
+.mealBuilder__macroBars b.is-protein { background: #5b913c; }.mealBuilder__macroBars b.is-carbs { background: #e5bd3d; }.mealBuilder__macroBars b.is-fat { background: #d96f62; }
 .mealBuilder__saveButton { width: 100%; min-height: 37px; justify-content: center; gap: 8px; border: 0; border-radius: 9px; color: #fff; background: #718e3a; font-size: 10px; }
 .mealBuilder__saveButton > span { width: 19px; height: 19px; color: #252c36; background: #d4f26c; }
 .mealBuilder__saveButton:hover:not(:disabled) { color: #252c36; background: #d4f26c; }
@@ -1240,3 +1240,12 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__dateText small { font-size: 7px; }
   .mealBuilder__jalaliCalendar { width: min(278px, calc(100vw - 40px)); }
 }
+
+/* The reference uses a thin outlined trash icon and distinct macro colors. */
+.mealBuilder__removeItem { display: grid; place-items: center; color: #bd625e; }
+.mealBuilder__removeItem svg { display: block; width: 16px; height: 18px; }
+.mealBuilder__mealChipIcon { overflow: visible; }
+.mealBuilder__mealChipIcon img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.mealBuilder__macroBars b.is-protein { background: #5b913c; }
+.mealBuilder__macroBars b.is-carbs { background: #e5bd3d; }
+.mealBuilder__macroBars b.is-fat { background: #d96f62; }
