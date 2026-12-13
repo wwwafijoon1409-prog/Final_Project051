@@ -1161,7 +1161,7 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__foodGrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 650px) {
-  .mealBuilder__hero { min-height: 115px; padding: 14px; gap: 9px; }
+  .mealBuilder__hero { min-height: 115px; align-items: center; flex-direction: row; justify-content: space-between; padding: 14px; gap: 8px; }
   .mealBuilder__heroFood { width: 58px; height: 58px; flex-basis: 58px; border-radius: 18px; font-size: 34px; }
   .mealBuilder__heroCopy { padding-inline: 8px; }
   .mealBuilder__hero h1 { font-size: 17px; }.mealBuilder__hero p { font-size: 8px; }
