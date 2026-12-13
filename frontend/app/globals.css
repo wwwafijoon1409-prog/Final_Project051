@@ -1467,10 +1467,4 @@ a { color: inherit; text-decoration: none; }
   outline-offset: 0;
 }
 
-.mealBuilder__titleLine { display: inline-flex; max-width: 100%; align-items: center; gap: 10px; direction: ltr; vertical-align: middle; }
-.mealBuilder__titleLine h1 { flex: 0 0 auto; white-space: nowrap; }
-.mealBuilder__titlePhoto { width: 54px; height: 54px; flex: 0 0 54px; border: 1px solid rgba(255,255,255,.8); border-radius: 14px; object-fit: cover; object-position: center 56%; box-shadow: 0 3px 11px rgba(37,44,54,.14); }
-@media (max-width: 650px) {
-  .mealBuilder__titleLine { gap: 7px; }
-  .mealBuilder__titlePhoto { width: 39px; height: 39px; flex-basis: 39px; border-radius: 11px; }
-}
+.mealBuilder__heroFood img { display: block; width: 100%; height: 100%; border-radius: 18px; object-fit: cover; object-position: center 56%; }
