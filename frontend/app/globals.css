@@ -1505,7 +1505,7 @@ a { color: inherit; text-decoration: none; }
 .mealBuilder__heroMain .mealBuilder__goalPill { margin: 0; }
 
 /* Meal history dashboard matching the attached reference layout. */
-.mealHistory { width: 100%; min-width: 0; padding: 0 22px 26px; color: var(--foreground, #252c36); }
+.mealHistory { width: 100%; min-width: 0; padding: 0 22px 26px; color: var(--foreground, #252c36); font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
 .history-summaryGrid { display: grid; grid-template-columns: minmax(340px,1.65fr) minmax(175px,.82fr) minmax(205px,.92fr) minmax(190px,.9fr); gap: 13px; direction: ltr; margin-bottom: 18px; }
 .history-summaryGrid > article, .history-chartCard, .history-filterCard, .history-mealCard, .history-stateCard { border: 1px solid var(--border, #e8ece8); border-radius: 16px; background: var(--surface, #fff); box-shadow: 0 3px 12px rgba(37,44,54,.035); }
 .history-dateCard, .history-statCard, .history-statusCard { min-width: 0; min-height: 126px; padding: 13px 14px; direction: rtl; }

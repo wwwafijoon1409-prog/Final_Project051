@@ -217,7 +217,7 @@ export default function MealHistoryPage() {
   const selectedDateObject = parseLocalDate(selectedDate || todayDate);
   const selectedJalali = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selectedDateObject);
   const selectedGregorianMonthYear = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(selectedDateObject);
-  const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" }).format(selectedDateObject);
+  const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" }).format(selectedDateObject);
 
   return (
     <main className="mealHistory" dir="rtl">
