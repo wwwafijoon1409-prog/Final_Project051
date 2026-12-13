@@ -1467,4 +1467,9 @@ a { color: inherit; text-decoration: none; }
   outline-offset: 0;
 }
 
-.mealBuilder__heroFood img { border-radius: 18px; object-fit: cover; object-position: center 56%; }
+.mealBuilder__titleLine { display: flex; width: max-content; max-width: 100%; align-items: center; gap: 10px; direction: rtl; }
+.mealBuilder__titlePhoto { width: 54px; height: 54px; flex: 0 0 54px; border: 1px solid rgba(255,255,255,.8); border-radius: 14px; object-fit: cover; object-position: center 56%; box-shadow: 0 3px 11px rgba(37,44,54,.14); }
+@media (max-width: 650px) {
+  .mealBuilder__titleLine { gap: 7px; }
+  .mealBuilder__titlePhoto { width: 39px; height: 39px; flex-basis: 39px; border-radius: 11px; }
+}
