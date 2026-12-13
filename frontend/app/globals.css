@@ -1196,7 +1196,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Final reference refinements: illustrated salad title, daily-goal badge and Persian date picker. */
 .mealBuilder__hero { background: linear-gradient(112deg, #d1ece3 0%, #e8f4cf 100%); }
-.mealBuilder__heroFood { width: 104px; height: 104px; flex-basis: 104px; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mealBuilder__heroFood { width: 88px; height: 88px; flex-basis: 88px; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .mealBuilder__heroFood img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mealBuilder__heroCopy { flex: 1 1 auto; margin-right: auto; padding-inline: 14px; direction: rtl; text-align: left; }
 .mealBuilder__heroCopy h1 { margin: 0; color: #252c36; font-size: 20px; font-weight: 800; }
