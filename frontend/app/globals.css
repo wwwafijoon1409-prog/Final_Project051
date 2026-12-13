@@ -1445,3 +1445,24 @@ a { color: inherit; text-decoration: none; }
 .jalali-picker-grid > button.selected { color: #202a30; background: #d5f36f; font-weight: 700; }
 .jalali-picker-empty { pointer-events: none; }
 [data-theme="dark"] .jalali-picker-trigger { color: var(--foreground); }
+
+/* Keep the date-picker frame to one neon stroke; remove the shared button outline. */
+.dashboard-shell .jalali-picker-trigger,
+.dashboard-shell .jalali-picker-trigger:hover,
+.dashboard-shell .jalali-picker-trigger:focus-visible {
+  outline: none !important;
+  outline-offset: 0;
+  border: 1px solid rgba(67,255,211,.9);
+  box-shadow: 0 0 9px rgba(67,255,211,.38);
+}
+.dashboard-shell .jalali-picker-trigger:hover,
+.dashboard-shell .jalali-picker-trigger:focus-visible {
+  border-color: #d5f36f;
+  box-shadow: 0 0 13px rgba(67,255,211,.55);
+}
+.dashboard-shell .jalali-picker button,
+.dashboard-shell .jalali-picker button:hover,
+.dashboard-shell .jalali-picker button:focus-visible {
+  outline: none;
+  outline-offset: 0;
+}
