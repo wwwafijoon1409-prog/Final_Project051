@@ -283,7 +283,7 @@ export default function MealHistoryPage() {
         </article>
 
         <article className="history-statusCard">
-          <span className="history-statusBadge" aria-hidden="true">✿</span>
+          <span className="history-statusBadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.7 14.2 4l2.6-.2 1.2 2.3 2.3 1.2-.2 2.6 1.3 2.1-1.3 2.2.2 2.6-2.3 1.2-1.2 2.3-2.6-.2L12 21.3l-2.2-1.2-2.6.2L6 18l-2.3-1.2.2-2.6L2.7 12l1.2-2.2-.2-2.6L6 6l1.2-2.3 2.6.2L12 2.7Z" /><path d="m8.5 12.2 2.2 2.2 4.8-5" /></svg></span>
           <small>وضعیت روز</small>
           <strong>{dailyTotals.calories > 0 ? "سالم و متعادل" : "آمادهٔ شروع"}</strong>
           <button type="button" onClick={() => router.push("/dashboard/meals/new")}><span aria-hidden="true">＋</span> ثبت وعده جدید</button>
