@@ -1222,9 +1222,20 @@ a { color: inherit; text-decoration: none; }
 .mealBuilder__calendarDay:hover, .mealBuilder__calendarDay.is-today { background: #eef8d3; }
 .mealBuilder__calendarDay.is-selected { color: #fff; background: #252c36; }
 .mealBuilder__todayButton { width: 100%; min-height: 30px; margin-top: 10px; border: 0; border-radius: 9px; color: #252c36; background: #d4f26c; font-size: 9px; font-weight: 700; }
-.dashboard-shell .mealBuilder button { outline: none; outline-offset: 0; }
-.dashboard-shell .mealBuilder button:hover { filter: none; transform: none; }
-.dashboard-shell .mealBuilder button:focus-visible { outline: 2px solid #718e3a; outline-offset: 2px; }
+.dashboard-shell .mealBuilder button {
+  outline: 1px solid rgba(67, 255, 211, .78);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px rgba(67, 255, 211, .12), 0 0 9px rgba(67, 255, 211, .28);
+  transition: outline-color .18s ease, box-shadow .18s ease, filter .18s ease, transform .18s ease;
+}
+.dashboard-shell .mealBuilder button:hover,
+.dashboard-shell .mealBuilder button:focus-visible {
+  outline-color: #d5f36f;
+  box-shadow: 0 0 0 1px rgba(213, 243, 111, .24), 0 0 15px rgba(213, 243, 111, .48);
+  filter: drop-shadow(0 0 5px rgba(111, 255, 204, .55));
+  transform: translateY(-1px);
+}
+.dashboard-shell .mealBuilder button:focus-visible { outline-width: 2px; outline-offset: 2px; }
 [data-theme="dark"] .mealBuilder__dateTrigger, [data-theme="dark"] .mealBuilder__jalaliCalendar { border-color: rgba(235,245,239,.12); color: #252c36; background: #fff; }
 [data-theme="dark"] .mealBuilder__mealChipIcon { color: #252c36; }
 @media (max-width: 650px) {
