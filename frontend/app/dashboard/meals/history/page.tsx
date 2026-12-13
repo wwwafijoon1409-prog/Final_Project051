@@ -1,7 +1,7 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 interface MealItem {
@@ -11,9 +11,7 @@ interface MealItem {
   protein: number;
   carbohydrates: number;
   fat: number;
-  food?: {
-    name: string;
-  };
+  food?: { name: string; slug?: string };
 }
 
 interface Meal {
@@ -24,321 +22,249 @@ interface Meal {
   items: MealItem[];
 }
 
+type Totals = { calories: number; protein: number; carbohydrates: number; fat: number };
+type WeekDay = { iso: string; weekday: string; day: string };
+
+const API_URL = "http://127.0.0.1:8000/api";
 const mealTypeLabels: Record<string, string> = {
   breakfast: "صبحانه",
   morning_snack: "میان‌وعده صبح",
   lunch: "ناهار",
   afternoon_snack: "میان‌وعده عصر",
   dinner: "شام",
-  other: "سایر",
+  other: "میان‌وعده",
 };
+const mealFilters = [
+  { value: "all", label: "همه وعده‌ها" },
+  { value: "breakfast", label: "صبحانه" },
+  { value: "lunch", label: "ناهار" },
+  { value: "snack", label: "میان‌وعده" },
+  { value: "dinner", label: "شام" },
+];
+const faNumber = (value: number, digits = 0) => new Intl.NumberFormat("fa-IR", { maximumFractionDigits: digits }).format(value);
+
+function isoDate(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function todayIso() { return isoDate(new Date()); }
+function parseLocalDate(value: string) { return new Date(`${value}T12:00:00`); }
+function getWeekDays(selectedDate: string): WeekDay[] {
+  if (!selectedDate) return [];
+  const selected = parseLocalDate(selectedDate);
+  const saturdayOffset = (selected.getDay() + 1) % 7;
+  const start = new Date(selected);
+  start.setDate(selected.getDate() - saturdayOffset);
+  return Array.from({ length: 7 }, (_, index) => {
+    const day = new Date(start);
+    day.setDate(start.getDate() + index);
+    return {
+      iso: isoDate(day),
+      weekday: new Intl.DateTimeFormat("fa-IR", { weekday: "short" }).format(day),
+      day: new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" }).format(day),
+    };
+  });
+}
+function mealTotals(meal: Meal): Totals {
+  return (meal.items ?? []).reduce((total, item) => ({
+    calories: total.calories + Number(item.calories || 0),
+    protein: total.protein + Number(item.protein || 0),
+    carbohydrates: total.carbohydrates + Number(item.carbohydrates || 0),
+    fat: total.fat + Number(item.fat || 0),
+  }), { calories: 0, protein: 0, carbohydrates: 0, fat: 0 });
+}
+function getFoodPhoto(name = "") {
+  if (/egg|تخم.?مرغ/.test(name)) return "/meal-foods/egg.jpg";
+  if (/potato|سیب.?زمینی/.test(name)) return "/meal-foods/boiled-potato.jpg";
+  if (/cucumber|خیار/.test(name)) return "/meal-foods/cucumber.jpg";
+  if (/oat|جو.?دوسر/.test(name)) return "/meal-foods/oats.jpg";
+  if (/apple|سیب/.test(name)) return "/meal-foods/apple.jpg";
+  if (/milk|شیر/.test(name)) return "/meal-foods/milk.jpg";
+  if (/yogurt|ماست/.test(name)) return "/meal-foods/yogurt.jpg";
+  if (/tomato|گوجه.?فرنگی/.test(name)) return "/meal-foods/tomato.jpg";
+  if (/lentil|عدس/.test(name)) return "/meal-foods/lentils.jpg";
+  if (/banana|موز/.test(name)) return "/meal-foods/banana.jpg";
+  if (/chickpea|نخود/.test(name)) return "/meal-foods/chickpeas.jpg";
+  if (/orange|پرتقال/.test(name)) return "/meal-foods/orange.jpg";
+  if (/salmon|سالمون/.test(name)) return "/meal-foods/salmon.jpg";
+  if (/almond|بادام/.test(name)) return "/meal-foods/almonds.jpg";
+  if (/chicken|مرغ/.test(name)) return "/meal-foods/chicken-salad.jpg";
+  if (/bread|نان/.test(name)) return "/meal-foods/whole-wheat-bread.jpg";
+  if (/rice|برنج/.test(name)) return "/meal-foods/rice.jpg";
+  return null;
+}
+function mealIcon(type: string) {
+  if (type === "breakfast") return "☀";
+  if (type === "lunch") return "♧";
+  if (type === "dinner") return "☾";
+  return "◷";
+}
+function mealFilterMatches(meal: Meal, filter: string) {
+  if (filter === "all") return true;
+  if (filter === "snack") return meal.meal_type.includes("snack") || meal.meal_type === "other";
+  return meal.meal_type === filter;
+}
 
 export default function MealHistoryPage() {
   const router = useRouter();
-
   const [meals, setMeals] = useState<Meal[]>([]);
   const [selectedDate, setSelectedDate] = useState("");
+  const [todayDate, setTodayDate] = useState("2026-01-01");
+  const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setSelectedDate(new Date().toLocaleDateString("en-CA"));
+    const today = todayIso();
+    // Initialize client-side dates after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTodayDate(today);
+    setSelectedDate(today);
   }, []);
-
-  useEffect(() => {
-    if (selectedDate) {
-      fetchMeals();
-    }
-  }, [selectedDate]);
+  // fetchMeals is a stable page-level function and changes only data state.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (selectedDate) void fetchMeals(); }, [selectedDate]);
 
   async function fetchMeals() {
     setLoading(true);
     setError("");
-
     const token = localStorage.getItem("smart_diet_token");
-
-    if (!token) {
-      router.replace("/login");
-      return;
-    }
-
+    if (!token) { router.replace("/login"); return; }
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/meals", {
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+      const response = await fetch(`${API_URL}/meals`, {
+        headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
       });
-
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "دریافت اطلاعات ناموفق بود.");
-      }
-
-      const mealData = Array.isArray(result.data)
-        ? result.data
-        : result.data?.data || [];
-
+      if (!response.ok) throw new Error(result.message || "دریافت اطلاعات ناموفق بود.");
+      const mealData = Array.isArray(result.data) ? result.data : result.data?.data || [];
       setMeals(mealData);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در دریافت تاریخچه وعده‌ها"
-      );
-    } finally {
-      setLoading(false);
-    }
+      setError(err instanceof Error ? err.message : "خطا در دریافت تاریخچه وعده‌ها");
+    } finally { setLoading(false); }
   }
 
   async function deleteMeal(mealId: number) {
-    const confirmed = window.confirm(
-      "آیا مطمئن هستید که می‌خواهید این وعده غذایی حذف شود؟"
-    );
-
-    if (!confirmed) return;
-
+    if (!window.confirm("آیا مطمئن هستید که می‌خواهید این وعده غذایی حذف شود؟")) return;
     const token = localStorage.getItem("smart_diet_token");
-
     try {
-      const response = await fetch(
-        `http://127.0.0.1:8000/api/meals/${mealId}`,
-        {
-          method: "DELETE",
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
+      const response = await fetch(`${API_URL}/meals/${mealId}`, {
+        method: "DELETE",
+        headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+      });
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "حذف وعده ناموفق بود.");
-      }
-
+      if (!response.ok) throw new Error(result.message || "حذف وعده ناموفق بود.");
       await fetchMeals();
     } catch (err) {
-      alert(
-        err instanceof Error
-          ? err.message
-          : "خطا در حذف وعده غذایی"
-      );
+      alert(err instanceof Error ? err.message : "خطا در حذف وعده غذایی");
     }
   }
 
-  const filteredMeals = meals.filter(
-    (meal) => meal.meal_date?.slice(0, 10) === selectedDate
-  );
-
-  function calculateMealTotals(meal: Meal) {
-    return meal.items?.reduce(
-      (total, item) => ({
-        calories: total.calories + Number(item.calories || 0),
-        protein: total.protein + Number(item.protein || 0),
-        carbohydrates:
-          total.carbohydrates + Number(item.carbohydrates || 0),
-        fat: total.fat + Number(item.fat || 0),
-      }),
-      {
-        calories: 0,
-        protein: 0,
-        carbohydrates: 0,
-        fat: 0,
-      }
-    ) || {
-      calories: 0,
-      protein: 0,
-      carbohydrates: 0,
-      fat: 0,
-    };
-  }
+  const weekDays = useMemo(() => getWeekDays(selectedDate), [selectedDate]);
+  const dateMeals = useMemo(() => meals.filter((meal) => meal.meal_date?.slice(0, 10) === selectedDate), [meals, selectedDate]);
+  const visibleMeals = useMemo(() => dateMeals.filter((meal) => mealFilterMatches(meal, filter)), [dateMeals, filter]);
+  const dailyTotals = useMemo(() => dateMeals.reduce((sum, meal) => {
+    const total = mealTotals(meal);
+    return { calories: sum.calories + total.calories, protein: sum.protein + total.protein, carbohydrates: sum.carbohydrates + total.carbohydrates, fat: sum.fat + total.fat };
+  }, { calories: 0, protein: 0, carbohydrates: 0, fat: 0 }), [dateMeals]);
+  const weekCalories = useMemo(() => weekDays.map((day) => ({
+    ...day,
+    calories: meals.filter((meal) => meal.meal_date?.slice(0, 10) === day.iso).reduce((sum, meal) => sum + mealTotals(meal).calories, 0),
+  })), [meals, weekDays]);
+  const weekMax = Math.max(...weekCalories.map((day) => day.calories), 500);
+  const macroTotal = dailyTotals.protein + dailyTotals.carbohydrates + dailyTotals.fat || 1;
+  const proteinPct = (dailyTotals.protein / macroTotal) * 100;
+  const carbsPct = (dailyTotals.carbohydrates / macroTotal) * 100;
+  const selectedDateObject = parseLocalDate(selectedDate || todayDate);
+  const selectedJalali = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selectedDateObject);
+  const selectedGregorian = new Intl.DateTimeFormat("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }).format(selectedDateObject);
+  const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" }).format(selectedDateObject);
 
   return (
-    <main className="min-h-screen bg-background p-4 md:p-8">
-      <div className="mx-auto max-w-5xl space-y-6">
-
-        {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-primary">
-              تاریخچه وعده‌های غذایی
-            </h1>
-            <p className="mt-2 text-muted">
-              مشاهده و مدیریت وعده‌های ثبت‌شده
-            </p>
+    <main className="mealHistory" dir="rtl">
+      <section className="history-summaryGrid" aria-label="خلاصهٔ روز">
+        <article className="history-dateCard">
+          <div className="history-dateHead"><strong>{monthLabel}</strong><span aria-hidden="true">|</span><small>{selectedGregorian}</small></div>
+          <div className="history-weekStrip" role="group" aria-label="انتخاب روز">
+            {weekDays.map((day) => <button type="button" key={day.iso} className={selectedDate === day.iso ? "is-selected" : ""} onClick={() => setSelectedDate(day.iso)} aria-pressed={selectedDate === day.iso}><small>{day.weekday}</small><strong>{day.day}</strong>{day.iso === todayDate && <i />}</button>)}
           </div>
+          <label className="history-dateInput"><span>انتخاب تاریخ</span><input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} aria-label="انتخاب تاریخ گزارش" /></label>
+        </article>
 
-          <button
-            onClick={() => router.push("/dashboard")}
-            className="rounded-xl border border-border bg-surface px-5 py-3 text-primary transition hover:opacity-80"
-          >
-            بازگشت به داشبورد
-          </button>
-        </div>
+        <article className="history-statCard history-calorieCard">
+          <span className="history-statTitle">مجموع کالری امروز</span>
+          <div className="history-calorieTotal"><strong>{faNumber(dailyTotals.calories)}</strong><span>کیلوکالری</span></div>
+          <div className="history-calorieFoot"><i /><span>از هدف روزانه</span><b>{faNumber(1800)} کیلوکالری</b></div>
+          <div className="history-miniLegend"><span><i /> صبحانه</span><span><i /> ناهار</span><span><i /> میان‌وعده/شام</span></div>
+        </article>
 
-        {/* Date Filter */}
-        <div className="rounded-2xl border border-border bg-surface p-5">
-          <label className="mb-3 block font-medium text-primary">
-            انتخاب تاریخ
-          </label>
+        <article className="history-statCard history-macroCard">
+          <span className="history-statTitle">درشت‌مغذی‌های مصرفی</span>
+          {[{ label: "پروتئین", value: dailyTotals.protein, tone: "protein" }, { label: "کربوهیدرات", value: dailyTotals.carbohydrates, tone: "carbs" }, { label: "چربی", value: dailyTotals.fat, tone: "fat" }].map((macro) => <div className="history-macroLine" key={macro.label}><strong>{faNumber(macro.value, 1)}<small>گرم</small></strong><i><b className={`tone-${macro.tone}`} style={{ width: `${Math.min((macro.value / Math.max(dailyTotals.protein, dailyTotals.carbohydrates, dailyTotals.fat, 1)) * 100, 100)}%` }} /></i><span>{macro.label}</span></div>)}
+        </article>
 
-          <input
-            type="date"
-            value={selectedDate}
-            onChange={(e) => setSelectedDate(e.target.value)}
-            className="rounded-xl border border-border bg-background px-4 py-3 text-primary"
-          />
-        </div>
+        <article className="history-statusCard">
+          <span className="history-statusBadge" aria-hidden="true">✿</span>
+          <small>وضعیت روز</small>
+          <strong>{dailyTotals.calories > 0 ? "سالم و متعادل" : "آمادهٔ شروع"}</strong>
+          <button type="button" onClick={() => router.push("/dashboard/meals/new")}><span aria-hidden="true">＋</span> ثبت وعده جدید</button>
+        </article>
+      </section>
 
-        {/* Loading */}
-        {loading && (
-          <div className="rounded-2xl border border-border bg-surface p-10 text-center text-muted">
-            در حال دریافت اطلاعات...
-          </div>
-        )}
-
-        {/* Error */}
-        {!loading && error && (
-          <div className="rounded-2xl border border-red-300 bg-red-50 p-5 text-red-700">
-            {error}
-
-            <button
-              onClick={fetchMeals}
-              className="mt-3 block rounded-lg bg-red-600 px-4 py-2 text-white"
-            >
-              تلاش مجدد
-            </button>
-          </div>
-        )}
-
-        {/* Empty */}
-        {!loading && !error && filteredMeals.length === 0 && (
-          <div className="rounded-2xl border border-border bg-surface p-10 text-center">
-            <div className="mb-4 text-5xl">🍽️</div>
-
-            <h2 className="text-xl font-bold text-primary">
-              وعده‌ای برای این تاریخ ثبت نشده است
-            </h2>
-
-            <p className="mt-3 text-muted">
-              می‌توانید یک وعده غذایی جدید ثبت کنید.
-            </p>
-
-            <button
-              onClick={() => router.push("/dashboard/meals/new")}
-              className="mt-6 rounded-xl bg-primary px-6 py-3 text-white transition hover:opacity-80"
-            >
-              ثبت وعده جدید
-            </button>
-          </div>
-        )}
-
-        {/* Meal List */}
-        {!loading &&
-          !error &&
-          filteredMeals.map((meal) => {
-            const totals = calculateMealTotals(meal);
-
-            return (
-              <div
-                key={meal.id}
-                className="rounded-2xl border border-border bg-surface p-5 shadow-sm"
-              >
-                {/* Meal Header */}
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-xl font-bold text-primary">
-                      {mealTypeLabels[meal.meal_type] ||
-                        meal.meal_type}
-                    </h2>
-
-                    <p className="mt-1 text-sm text-muted">
-                      {meal.meal_date}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => deleteMeal(meal.id)}
-                    className="rounded-xl border border-red-300 px-4 py-2 text-red-600 transition hover:bg-red-50"
-                  >
-                    حذف وعده 🗑️
-                  </button>
-                </div>
-
-                {/* Foods */}
-                <div className="space-y-3">
-                  {meal.items?.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-background p-4"
-                    >
-                      <div>
-                        <p className="font-medium text-primary">
-                          {item.food?.name || "ماده غذایی"}
-                        </p>
-
-                        <p className="mt-1 text-sm text-muted">
-                          مقدار: {item.quantity_grams} گرم
-                        </p>
-                      </div>
-
-                      <div className="text-left">
-                        <p className="font-bold text-primary">
-                          {Number(item.calories).toFixed(0)} کیلوکالری
-                        </p>
-
-                        <p className="text-xs text-muted">
-                          پروتئین: {Number(item.protein).toFixed(1)} گرم
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Totals */}
-                <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <div className="rounded-xl bg-background p-3 text-center">
-                    <p className="text-sm text-muted">کالری</p>
-                    <p className="mt-1 font-bold text-primary">
-                      {totals.calories.toFixed(0)}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-background p-3 text-center">
-                    <p className="text-sm text-muted">پروتئین</p>
-                    <p className="mt-1 font-bold text-primary">
-                      {totals.protein.toFixed(1)} g
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-background p-3 text-center">
-                    <p className="text-sm text-muted">کربوهیدرات</p>
-                    <p className="mt-1 font-bold text-primary">
-                      {totals.carbohydrates.toFixed(1)} g
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-background p-3 text-center">
-                    <p className="text-sm text-muted">چربی</p>
-                    <p className="mt-1 font-bold text-primary">
-                      {totals.fat.toFixed(1)} g
-                    </p>
-                  </div>
-                </div>
-
-                {/* Notes */}
-                {meal.notes && (
-                  <div className="mt-4 rounded-xl bg-background p-4">
-                    <p className="text-sm text-muted">یادداشت:</p>
-                    <p className="mt-1 text-primary">{meal.notes}</p>
-                  </div>
-                )}
-              </div>
-            );
+      <div className="history-contentGrid">
+        <section className="history-mealsColumn" aria-label="وعده‌های ثبت‌شده">
+          <div className="history-sectionTitle"><div><h1>وعده‌های ثبت‌شده امروز</h1><span>{selectedJalali}</span></div><small>{faNumber(dateMeals.length)} وعده</small></div>
+          {loading && <div className="history-stateCard">در حال دریافت اطلاعات…</div>}
+          {!loading && error && <div className="history-stateCard is-error"><p>{error}</p><button type="button" onClick={fetchMeals}>تلاش دوباره</button></div>}
+          {!loading && !error && visibleMeals.length === 0 && <div className="history-stateCard"><span aria-hidden="true">🍽️</span><strong>{dateMeals.length ? "برای این دسته وعده‌ای نیست" : "وعده‌ای برای این تاریخ ثبت نشده است"}</strong><p>می‌توانید یک وعدهٔ غذایی جدید ثبت کنید.</p><button type="button" onClick={() => router.push("/dashboard/meals/new")}>ثبت وعده جدید</button></div>}
+          {!loading && !error && visibleMeals.map((meal) => {
+            const totals = mealTotals(meal);
+            const time = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit" }).format(new Date(meal.meal_date));
+            return <article className="history-mealCard" key={meal.id}>
+              <header className="history-mealHeader">
+                <span className={`history-mealIcon tone-${meal.meal_type}`} aria-hidden="true">{mealIcon(meal.meal_type)}</span>
+                <div className="history-mealName"><strong>{mealTypeLabels[meal.meal_type] || meal.meal_type}</strong><small>{time} · {faNumber(totals.calories)} کیلوکالری</small></div>
+                <div className="history-mealMacros"><span>پروتئین: <b>{faNumber(totals.protein, 1)} گرم</b></span><span>کربوهیدرات: <b>{faNumber(totals.carbohydrates, 1)} گرم</b></span><span>چربی: <b>{faNumber(totals.fat, 1)} گرم</b></span></div>
+                <button type="button" className="history-deleteButton" onClick={() => deleteMeal(meal.id)} aria-label={`حذف وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>حذف وعده</span><b aria-hidden="true">⌫</b></button>
+              </header>
+              <div className="history-foodList">{meal.items?.map((item) => {
+                const photo = getFoodPhoto(item.food?.name);
+                return <div className="history-foodItem" key={item.id}>
+                  {photo ? <Image src={photo} alt="" width={44} height={44} className="history-foodPhoto" /> : <span className="history-foodFallback" aria-hidden="true">🍽️</span>}
+                  <div><strong>{item.food?.name || "ماده غذایی"}</strong><small>{faNumber(item.quantity_grams)} گرم <i>·</i> {faNumber(item.calories)} کیلوکالری</small></div>
+                </div>;
+              })}</div>
+              {meal.notes && <p className="history-note">یادداشت: {meal.notes}</p>}
+            </article>;
           })}
+        </section>
+
+        <aside className="history-insights" aria-label="گزارش تغذیه">
+          <section className="history-chartCard">
+            <div className="history-cardHeading"><h2>روند کالری هفتگی</h2><small>کیلوکالری</small></div>
+            <div className="history-lineChart">
+              <div className="history-chartTicks"><span>۲۰۰۰</span><span>۱۵۰۰</span><span>۱۰۰۰</span><span>۵۰۰</span><span>۰</span></div>
+              <svg viewBox="0 0 300 130" preserveAspectRatio="none" role="img" aria-label="نمودار کالری مصرف‌شده در هفته">
+                {[15, 40, 65, 90, 115].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} className="history-gridLine" />)}
+                <line x1="0" x2="300" y1="25" y2="25" className="history-goalLine" />
+                <polygon points={`0,130 ${weekCalories.map((day, index) => `${index * 50},${120 - (day.calories / weekMax) * 90}`).join(" ")} 300,130`} className="history-chartFill" />
+                <polyline points={weekCalories.map((day, index) => `${index * 50},${120 - (day.calories / weekMax) * 90}`).join(" ")} className="history-chartPath" />
+                {weekCalories.map((day, index) => <circle key={day.iso} cx={index * 50} cy={120 - (day.calories / weekMax) * 90} r="3" className="history-chartPoint" />)}
+              </svg>
+              <div className="history-chartLabels">{weekCalories.map((day) => <span key={day.iso}>{day.weekday}</span>)}</div>
+            </div>
+          </section>
+
+          <section className="history-chartCard history-donutCard">
+            <div className="history-cardHeading"><h2>خلاصهٔ درشت‌مغذی‌ها (ماکروها)</h2></div>
+            <div className="history-donutLayout">
+              <div className="history-donut" style={{ background: `conic-gradient(#7d65df 0 ${proteinPct}%, #52b5d0 ${proteinPct}% ${proteinPct + carbsPct}%, #f2b73d ${proteinPct + carbsPct}% 100%)` }}><div><strong>{faNumber(Math.round(macroTotal))}</strong><small>گرم</small></div></div>
+              <div className="history-macroLegend"><p><i className="protein" /><span>پروتئین <b>{faNumber(proteinPct)}٪</b></span><small>{faNumber(dailyTotals.protein, 1)} گرم</small></p><p><i className="carbs" /><span>کربوهیدرات <b>{faNumber(carbsPct)}٪</b></span><small>{faNumber(dailyTotals.carbohydrates, 1)} گرم</small></p><p><i className="fat" /><span>چربی <b>{faNumber(100 - proteinPct - carbsPct)}٪</b></span><small>{faNumber(dailyTotals.fat, 1)} گرم</small></p></div>
+            </div>
+          </section>
+
+          <section className="history-filterCard" aria-label="فیلتر وعده‌ها">
+            {mealFilters.map((item) => <button type="button" key={item.value} className={filter === item.value ? "is-selected" : ""} onClick={() => setFilter(item.value)}>{item.label}</button>)}
+          </section>
+        </aside>
       </div>
     </main>
   );
