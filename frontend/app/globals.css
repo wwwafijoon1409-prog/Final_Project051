@@ -1281,3 +1281,63 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__selectedCopy strong { font-size: 10px; }
   .mealBuilder__selectedCopy small { font-size: 8px; }
 }
+
+/* Persian UI typography for the meal page, tuned to the supplied screenshot. */
+@font-face {
+  font-family: "Vazirmatn Meal";
+  src: url("/fonts/vazirmatn-arabic-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn Meal";
+  src: url("/fonts/vazirmatn-arabic-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn Meal";
+  src: url("/fonts/vazirmatn-arabic-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn Meal";
+  src: url("/fonts/vazirmatn-arabic-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+.mealBuilder { font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
+.mealBuilder button, .mealBuilder input { font-family: inherit; }
+.mealBuilder__heroCopy h1 { font-size: 18px; font-weight: 700; }
+.mealBuilder__heroCopy p { font-size: 11px; font-weight: 400; }
+.mealBuilder__goalPill { font-size: 9px; font-weight: 400; }
+.mealBuilder__goalPill strong { font-size: 9px; font-weight: 700; }
+.mealBuilder__mealChip { font-size: 11px; font-weight: 500; }
+.mealBuilder__dateText strong { font-size: 11px; font-weight: 600; }
+.mealBuilder__dateText small { font-size: 9px; font-weight: 400; }
+.mealBuilder__foodHeading h2, .mealBuilder__selectedPanel .mealBuilder__sectionHeading h2 { font-size: 15px; font-weight: 700; }
+.mealBuilder__foodHeading p { font-size: 10px; font-weight: 400; }
+.mealBuilder__foodNameLine h3 { font-size: 12px; font-weight: 600; }
+.mealBuilder__foodNameLine small { font-size: 9px; font-weight: 400; }
+.mealBuilder__foodCalories { font-size: 10px; font-weight: 500; }
+.mealBuilder__foodCalories span, .mealBuilder__foodMacrosText { font-size: 9px; font-weight: 400; }
+.mealBuilder__addFood { font-size: 10px; font-weight: 500; }
+.mealBuilder__selectedCopy strong { font-size: 11px; font-weight: 600; }
+.mealBuilder__selectedCopy small { font-size: 9px; font-weight: 400; }
+.mealBuilder__categoryChip { font-size: 10px; font-weight: 400; }
+.mealBuilder__macroBars span { font-size: 9px; font-weight: 500; }
+@media (max-width: 650px) {
+  .mealBuilder__heroCopy h1 { font-size: 15px; }
+  .mealBuilder__heroCopy p { font-size: 8px; }
+  .mealBuilder__foodNameLine h3 { font-size: 10px; }
+  .mealBuilder__foodNameLine small { font-size: 8px; }
+  .mealBuilder__foodCalories { font-size: 9px; }
+  .mealBuilder__foodCalories span, .mealBuilder__foodMacrosText { font-size: 8px; }
+  .mealBuilder__selectedCopy strong { font-size: 10px; }
+  .mealBuilder__selectedCopy small { font-size: 8px; }
+}
