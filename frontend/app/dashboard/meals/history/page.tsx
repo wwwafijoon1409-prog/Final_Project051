@@ -216,7 +216,8 @@ export default function MealHistoryPage() {
   const lunchCalories = dateMeals.filter((meal) => meal.meal_type === "lunch").reduce((sum, meal) => sum + mealTotals(meal).calories, 0);
   const breakfastShare = dailyTotals.calories ? (breakfastCalories / dailyTotals.calories) * 100 : 0;
   const lunchShare = dailyTotals.calories ? (lunchCalories / dailyTotals.calories) * 100 : 0;
-  const calorieRingStyle = { background: dailyTotals.calories ? `conic-gradient(#7d65df 0 ${breakfastShare}%, #e6a348 ${breakfastShare}% ${breakfastShare + lunchShare}%, #72b8cb ${breakfastShare + lunchShare}% 100%)` : "#e8ece8" };
+  const otherMealCalories = Math.max(0, dailyTotals.calories - breakfastCalories - lunchCalories);
+  const calorieRingStyle = { background: dailyTotals.calories ? `conic-gradient(#78ae45 0 ${breakfastShare}%, #e48e43 ${breakfastShare}% ${breakfastShare + lunchShare}%, #8063d5 ${breakfastShare + lunchShare}% 100%)` : "#e8ece8" };
   const proteinPct = (dailyTotals.protein / macroTotal) * 100;
   const carbsPct = (dailyTotals.carbohydrates / macroTotal) * 100;
   const selectedDateObject = parseLocalDate(selectedDate || todayDate);
@@ -246,12 +247,15 @@ export default function MealHistoryPage() {
           <span className="history-statTitle">مجموع کالری امروز</span>
           <div className="history-calorieBody">
             <div className="history-calorieCopy">
-              <div className="history-calorieTotal"><strong>{faNumber(dailyTotals.calories)}</strong><span>کیلوکالری</span></div>
-              <div className="history-calorieFoot"><i /><span>از هدف روزانه</span><b>{faNumber(1800)} کیلوکالری</b></div>
+              <div className="history-calorieMetric" dir="rtl"><strong>{faNumber(dailyTotals.calories)}</strong><i>/</i><b>{faNumber(1800)}</b><span>کیلوکالری</span></div>
+              <div className="history-miniLegend">
+                <span><i className="breakfast" /><strong>صبحانه</strong><b>{faNumber(breakfastCalories)}</b></span>
+                <span><i className="lunch" /><strong>ناهار</strong><b>{faNumber(lunchCalories)}</b></span>
+                <span><i className="snack" /><strong>میان‌وعده/شام</strong><b>{faNumber(otherMealCalories)}</b></span>
+              </div>
             </div>
-            <div className="history-calorieRing" style={calorieRingStyle} aria-label={`مجموع کالری ${faNumber(dailyTotals.calories)} کیلوکالری`}><div><strong>{faNumber(dailyTotals.calories)}</strong><small>کیلوکالری</small></div></div>
+            <div className="history-calorieRing" style={calorieRingStyle} role="img" aria-label={`تفکیک کالری وعده‌ها: صبحانه ${faNumber(breakfastCalories)}، ناهار ${faNumber(lunchCalories)}، سایر ${faNumber(otherMealCalories)}`} />
           </div>
-          <div className="history-miniLegend"><span><i /> صبحانه</span><span><i /> ناهار</span><span><i /> میان‌وعده/شام</span></div>
         </article>
 
         <article className="history-statCard history-macroCard">

@@ -1693,3 +1693,21 @@ a { color: inherit; text-decoration: none; }
 .history-calorieRing small { color: #89918f; font-size: 6px; }
 [data-theme="dark"] .history-calorieRing > div { background: var(--surface, #252c36); }
 [data-theme="dark"] .history-calorieRing strong { color: #f0f3ef; }
+
+/* Compact calorie card: consumed/goal on the left, meal legend left of the ring. */
+.history-calorieBody { min-height: 74px; display: grid; grid-template-columns: minmax(0,1fr) 52px; align-items: center; gap: 7px; margin-top: 4px; direction: ltr; }
+.history-calorieCopy { min-width: 0; direction: rtl; }
+.history-calorieMetric { display: flex; align-items: baseline; gap: 4px; color: #252c36; white-space: nowrap; }
+.history-calorieMetric strong, .history-calorieMetric b { color: #252c36; font-size: 13px; font-weight: 800; }
+.history-calorieMetric i { color: #737d7b; font-size: 10px; font-style: normal; }
+.history-calorieMetric > span { color: #7d8784; font-size: 8px; }
+.history-miniLegend { display: grid; gap: 2px; margin-top: 5px; padding: 0; direction: rtl; }
+.history-miniLegend > span { display: flex; align-items: center; gap: 4px; color: #707a78; font-size: 7px; white-space: nowrap; }
+.history-miniLegend > span > i { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #78ae45; }
+.history-miniLegend > span > i.lunch { background: #e48e43; }
+.history-miniLegend > span > i.snack { background: #8063d5; }
+.history-miniLegend > span > strong { color: #626c6a; font-size: 7px; font-weight: 500; }
+.history-miniLegend > span > b { margin-inline-start: auto; color: #626c6a; font-size: 7px; font-weight: 600; }
+.history-calorieRing { width: 52px; height: 52px; flex-basis: 52px; border: 0; }
+[data-theme="dark"] .history-calorieMetric strong, [data-theme="dark"] .history-calorieMetric b { color: #f0f3ef; }
+[data-theme="dark"] .history-miniLegend > span > strong, [data-theme="dark"] .history-miniLegend > span > b { color: #d8dfda; }
