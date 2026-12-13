@@ -400,17 +400,19 @@ export default function NewMealPage() {
   return (
     <main className="mealBuilder" dir="rtl">
       <header className="mealBuilder__hero">
-        <div className="mealBuilder__heroFood" aria-hidden="true">
-          <Image src="/meal-foods/meal-header.jpg" alt="" width={640} height={960} priority />
-        </div>
-        <div className="mealBuilder__heroCopy">
-          <h1>ثبت وعده غذایی</h1>
-          <p>آنچه خوردی را ثبت کن و سبک زندگی سالمی بساز.</p>
-          <span className="mealBuilder__goalPill"><span aria-hidden="true">◷</span>هدف امروز: <strong>{dailyCalorieGoal ? formatNumber(dailyCalorieGoal) : "—"}</strong> کالری</span>
-        </div>
         <button className="mealBuilder__back" type="button" onClick={() => router.push("/dashboard")}>
           <span aria-hidden="true">←</span> بازگشت به داشبورد
         </button>
+        <div className="mealBuilder__heroMain">
+          <div className="mealBuilder__heroFood" aria-hidden="true">
+            <Image src="/meal-foods/meal-header.jpg" alt="" width={640} height={960} priority />
+          </div>
+          <div className="mealBuilder__heroCopy">
+            <h1>ثبت وعده غذایی</h1>
+            <p>آنچه خوردی را ثبت کن و سبک زندگی سالمی بساز.</p>
+            <span className="mealBuilder__goalPill"><span aria-hidden="true">◷</span>هدف امروز: <strong>{dailyCalorieGoal ? formatNumber(dailyCalorieGoal) : "—"}</strong> کالری</span>
+          </div>
+        </div>
       </header>
 
       {(error || success) && (
