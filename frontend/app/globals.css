@@ -1684,3 +1684,12 @@ a { color: inherit; text-decoration: none; }
 .history-pickerBlank { pointer-events: none; }
 [data-theme="dark"] .history-dateButton { border-color: rgba(235,245,239,.14); color: #e5ebe6; background: #29333b; }
 [data-theme="dark"] .history-pickerHeading button { background: #303a42; }
+
+.history-calorieBody { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 7px; margin-top: 3px; direction: ltr; }
+.history-calorieCopy { min-width: 0; direction: rtl; }
+.history-calorieRing { width: 53px; height: 53px; flex: 0 0 53px; display: grid; place-items: center; border-radius: 50%; }
+.history-calorieRing > div { width: 39px; height: 39px; display: flex; align-items: center; justify-content: center; flex-direction: column; border-radius: 50%; background: var(--surface, #fff); }
+.history-calorieRing strong { max-width: 100%; overflow: hidden; color: #303a3d; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.history-calorieRing small { color: #89918f; font-size: 6px; }
+[data-theme="dark"] .history-calorieRing > div { background: var(--surface, #252c36); }
+[data-theme="dark"] .history-calorieRing strong { color: #f0f3ef; }
