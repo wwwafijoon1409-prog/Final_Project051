@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 
 const API_URL = "/auth-api";
@@ -42,6 +42,32 @@ function formatNumber(value: number) {
   return new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 }).format(value);
 }
 
+function getCategoryLabel(categoryName?: string | null) {
+  const value = categoryName?.trim() ?? "";
+  const normalized = value.toLocaleLowerCase();
+  if (!value) return "سایر";
+  if (/grain|cereal|غلات|نان/.test(normalized)) return "غلات";
+  if (/protein|meat|پروتئین|گوشت|مرغ|ماهی/.test(normalized)) return "پروتئین";
+  if (/dairy|milk|لبنیات|شیر|ماست|پنیر/.test(normalized)) return "لبنیات";
+  if (/fruit|میوه/.test(normalized)) return "میوه‌ها";
+  if (/snack|تنقلات|میان.?وعده/.test(normalized)) return "تنقلات";
+  if (/vegetable|سبزی|صیفی/.test(normalized)) return "سبزیجات";
+  return value;
+}
+
+function getFoodEmoji(food: Food) {
+  const source = `${food.name} ${food.category?.name ?? ""}`.toLocaleLowerCase();
+  if (/rice|برنج|غلات|cereal/.test(source)) return "🍚";
+  if (/chicken|مرغ|گوشت|meat|protein/.test(source)) return "🍗";
+  if (/fruit|میوه|سیب|موز|پرتقال/.test(source)) return "🍎";
+  if (/milk|dairy|شیر|ماست|پنیر/.test(source)) return "🥛";
+  if (/bread|نان/.test(source)) return "🍞";
+  if (/nut|مغز|بادام|گردو/.test(source)) return "🥜";
+  if (/egg|تخم.?مرغ/.test(source)) return "🥚";
+  if (/salad|سبزی|vegetable/.test(source)) return "🥗";
+  return "🍽️";
+}
+
 function calculateNutrition(nutrients: Nutrients, quantity: number): Nutrients {
   const multiplier = quantity / 100;
   return {
@@ -59,6 +85,7 @@ export default function NewMealPage() {
   const [mealType, setMealType] = useState("breakfast");
   const [mealDate, setMealDate] = useState("");
   const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("همه");
   const [loadingFoods, setLoadingFoods] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -87,10 +114,20 @@ export default function NewMealPage() {
     fetchFoods();
   }, []);
 
+  const categoryOptions = useMemo(() => {
+    const available = Array.from(new Set(foods.map((food) => getCategoryLabel(food.category?.name))));
+    const preferred = ["غلات", "پروتئین", "لبنیات", "میوه‌ها", "تنقلات", "سبزیجات", "سایر"];
+    return ["همه", ...preferred.filter((category) => available.includes(category)), ...available.filter((category) => !preferred.includes(category))];
+  }, [foods]);
+
   const filteredFoods = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
-    return foods.filter((food) => food.name.toLocaleLowerCase().includes(query));
-  }, [foods, search]);
+    return foods.filter((food) => {
+      const matchesName = food.name.toLocaleLowerCase().includes(query);
+      const matchesCategory = selectedCategory === "همه" || getCategoryLabel(food.category?.name) === selectedCategory;
+      return matchesName && matchesCategory;
+    });
+  }, [foods, search, selectedCategory]);
 
   const totals = useMemo(() => selectedFoods.reduce(
     (total, item) => {
@@ -193,20 +230,21 @@ export default function NewMealPage() {
     }
   }
 
-  const selectedMeal = mealTypes.find((meal) => meal.value === mealType) ?? mealTypes[0];
+  const macroMax = Math.max(totals.protein, totals.carbohydrates, totals.fat, 1);
+  const calorieProgress = Math.min((totals.calories / 800) * 100, 100);
 
   return (
     <main className="mealBuilder" dir="rtl">
       <header className="mealBuilder__hero">
+        <div className="mealBuilder__heroFood" aria-hidden="true">🥗</div>
         <div className="mealBuilder__heroCopy">
-          <span className="mealBuilder__eyebrow"><span aria-hidden="true">✳</span> دفتر تغذیهٔ روزانه</span>
-          <h1>ثبت وعده غذایی</h1>
-          <p>آنچه خوردی ثبت کن؛ تصویر روشن‌تری از تغذیهٔ روزانه‌ات داشته باش.</p>
+          <span className="mealBuilder__eyebrow">ثبت وعدهٔ غذایی</span>
+          <h1>چی خوردی امروز؟</h1>
+          <p>وعده‌ات را ثبت کن و ارزش غذایی آن را همان‌جا ببین.</p>
         </div>
         <button className="mealBuilder__back" type="button" onClick={() => router.push("/dashboard")}>
-          <span aria-hidden="true">↗</span> بازگشت به داشبورد
+          <span aria-hidden="true">←</span> بازگشت به داشبورد
         </button>
-        <div className="mealBuilder__heroArt" aria-hidden="true"><span>🥑</span><i>✳</i></div>
       </header>
 
       {(error || success) && (
@@ -215,92 +253,40 @@ export default function NewMealPage() {
         </div>
       )}
 
-      <div className="mealBuilder__layout">
-        <div className="mealBuilder__catalogColumn">
-          <section className="mealBuilder__panel mealBuilder__mealDetails">
-            <div className="mealBuilder__sectionHeading">
-              <div className="mealBuilder__sectionIcon" aria-hidden="true">◷</div>
-              <div><h2>جزئیات وعده</h2><p>نوع وعده و تاریخ را مشخص کن</p></div>
-            </div>
-            <div className="mealBuilder__mealTypes" role="group" aria-label="نوع وعده">
-              {mealTypes.map((meal) => (
-                <button
-                  key={meal.value}
-                  type="button"
-                  aria-pressed={mealType === meal.value}
-                  onClick={() => setMealType(meal.value)}
-                  className={`mealBuilder__mealType${mealType === meal.value ? " is-selected" : ""}`}
-                >
-                  <span aria-hidden="true">{meal.emoji}</span><span>{meal.label}</span>
-                </button>
-              ))}
-            </div>
-            <label className="mealBuilder__dateField">
-              <span>تاریخ وعده</span>
-              <span className="mealBuilder__dateInputWrap"><span aria-hidden="true">▦</span>
-                <input type="date" value={mealDate} onChange={(event) => setMealDate(event.target.value)} />
-              </span>
-            </label>
-          </section>
-
-          <section className="mealBuilder__panel mealBuilder__foodPanel">
-            <div className="mealBuilder__sectionHeading mealBuilder__foodHeading">
-              <div className="mealBuilder__sectionIcon mealBuilder__sectionIcon--green" aria-hidden="true">⌕</div>
-              <div><h2>انتخاب غذا</h2><p>غذا را جستجو کن و به وعده‌ات اضافه کن</p></div>
-              <span className="mealBuilder__foodCount">{formatNumber(filteredFoods.length)} مورد</span>
-            </div>
-            <label className="mealBuilder__searchBox">
-              <span aria-hidden="true">⌕</span>
-              <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="نام غذا را جستجو کن..." aria-label="جستجوی غذا" />
-              {search && <button type="button" onClick={() => setSearch("")} aria-label="پاک کردن جستجو">×</button>}
-            </label>
-
-            {loadingFoods ? (
-              <div className="mealBuilder__emptyState"><span className="mealBuilder__loader" aria-hidden="true">✳</span><strong>در حال آماده‌سازی فهرست غذاها</strong><small>کمی صبر کن…</small></div>
-            ) : filteredFoods.length === 0 ? (
-              <div className="mealBuilder__emptyState"><span aria-hidden="true">⌕</span><strong>غذایی پیدا نشد</strong><small>نام دیگری را جستجو کن یا عبارت را کوتاه‌تر بنویس.</small></div>
-            ) : (
-              <div className="mealBuilder__foodGrid">
-                {filteredFoods.map((food) => {
-                  const isSelected = selectedFoods.some((item) => item.food.id === food.id);
-                  return (
-                    <article key={food.id} className={`mealBuilder__foodCard${isSelected ? " is-selected" : ""}`}>
-                      <div className="mealBuilder__foodCardTop">
-                        <span className="mealBuilder__foodGlyph" aria-hidden="true">🥗</span>
-                        {food.category && <span className="mealBuilder__category">{food.category.name}</span>}
-                      </div>
-                      <h3>{food.name}</h3>
-                      <span className="mealBuilder__per100">ارزش غذایی در هر ۱۰۰ گرم</span>
-                      <div className="mealBuilder__foodMacros">
-                        <span><i className="is-calorie" />{formatNumber(food.nutrients.calories)} <small>کالری</small></span>
-                        <span><i className="is-protein" />{formatNumber(food.nutrients.protein)} <small>پروتئین</small></span>
-                        <span><i className="is-carb" />{formatNumber(food.nutrients.carbohydrates)} <small>کربوهیدرات</small></span>
-                        <span><i className="is-fat" />{formatNumber(food.nutrients.fat)} <small>چربی</small></span>
-                      </div>
-                      <button type="button" className="mealBuilder__addFood" onClick={() => addFood(food)}>
-                        {isSelected ? "＋ افزودن ۱۰۰ گرم دیگر" : "＋ افزودن به وعده"}
-                      </button>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section>
+      <section className="mealBuilder__toolbar" aria-label="زمان و نوع وعده">
+        <div className="mealBuilder__mealChips" role="group" aria-label="نوع وعده">
+          {mealTypes.map((meal) => (
+            <button
+              key={meal.value}
+              type="button"
+              aria-pressed={mealType === meal.value}
+              onClick={() => setMealType(meal.value)}
+              className={`mealBuilder__mealChip${mealType === meal.value ? " is-selected" : ""}`}
+            >
+              <span aria-hidden="true">{meal.emoji}</span>{meal.label}
+            </button>
+          ))}
         </div>
+        <label className="mealBuilder__datePicker">
+          <span aria-hidden="true">▦</span>
+          <span className="mealBuilder__dateCaption">تاریخ وعده</span>
+          <input type="date" value={mealDate} onChange={(event) => setMealDate(event.target.value)} aria-label="تاریخ وعده" />
+        </label>
+      </section>
 
+      <div className="mealBuilder__layout">
         <aside className="mealBuilder__summaryColumn">
           <section className="mealBuilder__panel mealBuilder__selectedPanel">
             <div className="mealBuilder__sectionHeading">
-              <div className="mealBuilder__sectionIcon mealBuilder__sectionIcon--dark" aria-hidden="true">◉</div>
-              <div><h2>وعدهٔ من</h2><p>{selectedMeal.emoji} {selectedMeal.label} · {mealDate || "انتخاب تاریخ"}</p></div>
+              <div><h2>وعدهٔ من <span>(اقلام انتخاب‌شده)</span></h2></div>
               <span className="mealBuilder__selectedCount">{formatNumber(selectedFoods.length)}</span>
             </div>
 
             {selectedFoods.length === 0 ? (
               <div className="mealBuilder__cartEmpty">
                 <span aria-hidden="true">🥣</span>
-                <strong>هنوز چیزی اضافه نشده</strong>
-                <p>از فهرست غذاها انتخاب کن تا اینجا نمایش داده شود.</p>
+                <strong>هنوز غذایی انتخاب نشده</strong>
+                <p>از فهرست غذاها، موارد دلخواهت را به این وعده اضافه کن.</p>
               </div>
             ) : (
               <div className="mealBuilder__selectedList">
@@ -308,37 +294,92 @@ export default function NewMealPage() {
                   const nutrition = calculateNutrition(item.food.nutrients, item.quantity);
                   return (
                     <article className="mealBuilder__selectedItem" key={item.food.id}>
-                      <div className="mealBuilder__selectedItemHead">
-                        <div><strong>{item.food.name}</strong><small>{formatNumber(nutrition.calories)} کالری · {formatNumber(item.quantity)} گرم</small></div>
-                        <button type="button" onClick={() => removeFood(item.food.id)} aria-label={`حذف ${item.food.name}`} title="حذف غذا">×</button>
+                      <span className="mealBuilder__selectedThumb" aria-hidden="true">{getFoodEmoji(item.food)}</span>
+                      <div className="mealBuilder__selectedCopy">
+                        <strong>{item.food.name}</strong>
+                        <small>{formatNumber(nutrition.calories)} کالری · {formatNumber(item.quantity)} گرم</small>
                       </div>
-                      <label className="mealBuilder__quantityField"><span>مقدار مصرف</span>
-                        <span><input type="number" min="1" value={item.quantity} onChange={(event) => updateQuantity(item.food.id, Number(event.target.value))} /><b>گرم</b></span>
-                      </label>
+                      <div className="mealBuilder__stepper" aria-label={`مقدار ${item.food.name}`}>
+                        <button type="button" onClick={() => updateQuantity(item.food.id, Math.max(50, item.quantity - 50))} aria-label="کم کردن ۵۰ گرم">−</button>
+                        <span>{formatNumber(item.quantity)}</span>
+                        <button type="button" onClick={() => updateQuantity(item.food.id, item.quantity + 50)} aria-label="افزودن ۵۰ گرم">＋</button>
+                      </div>
+                      <button className="mealBuilder__removeItem" type="button" onClick={() => removeFood(item.food.id)} aria-label={`حذف ${item.food.name}`} title="حذف غذا">⌫</button>
                     </article>
                   );
                 })}
               </div>
             )}
-          </section>
 
-          <section className="mealBuilder__nutritionPanel">
-            <div className="mealBuilder__nutritionTitle"><span aria-hidden="true">✦</span><div><h2>ارزش غذایی وعده</h2><p>جمع کل مواد انتخاب‌شده</p></div></div>
-            <div className="mealBuilder__nutritionGrid">
-              <div className="mealBuilder__nutritionMetric is-energy"><span>انرژی</span><strong>{formatNumber(totals.calories)}</strong><small>کیلوکالری</small></div>
-              <div className="mealBuilder__nutritionMetric is-protein"><span>پروتئین</span><strong>{formatNumber(totals.protein)}</strong><small>گرم</small></div>
-              <div className="mealBuilder__nutritionMetric is-carbs"><span>کربوهیدرات</span><strong>{formatNumber(totals.carbohydrates)}</strong><small>گرم</small></div>
-              <div className="mealBuilder__nutritionMetric is-fat"><span>چربی</span><strong>{formatNumber(totals.fat)}</strong><small>گرم</small></div>
+            <div className="mealBuilder__macroSummary">
+              <div className="mealBuilder__calorieDial" style={{ "--calorie-progress": `${calorieProgress}%` } as CSSProperties}>
+                <div><strong>{formatNumber(totals.calories)}</strong><small>کیلوکالری</small></div>
+              </div>
+              <div className="mealBuilder__macroBars">
+                <div><span>پروتئین: {formatNumber(totals.protein)} گرم</span><i><b className="is-protein" style={{ width: `${(totals.protein / macroMax) * 100}%` }} /></i></div>
+                <div><span>کربوهیدرات: {formatNumber(totals.carbohydrates)} گرم</span><i><b className="is-carbs" style={{ width: `${(totals.carbohydrates / macroMax) * 100}%` }} /></i></div>
+                <div><span>چربی: {formatNumber(totals.fat)} گرم</span><i><b className="is-fat" style={{ width: `${(totals.fat / macroMax) * 100}%` }} /></i></div>
+              </div>
             </div>
-            <div className="mealBuilder__summaryActions">
-              <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
-                {saving ? "در حال ثبت وعده…" : "ثبت وعده غذایی"}<span aria-hidden="true">←</span>
-              </button>
-              <button type="button" className="mealBuilder__cancelButton" onClick={() => router.push("/dashboard")}>انصراف</button>
-            </div>
-            <p className="mealBuilder__hint"><span aria-hidden="true">ⓘ</span> مقادیر بر اساس وزن انتخاب‌شده محاسبه می‌شوند.</p>
+
+            <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
+              {saving ? "در حال ثبت وعده…" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
+            </button>
           </section>
         </aside>
+
+        <section className="mealBuilder__panel mealBuilder__foodPanel">
+          <div className="mealBuilder__sectionHeading mealBuilder__foodHeading">
+            <div><h2>انتخاب غذا و مواد غذایی</h2><p>برای افزودن، روی دکمهٔ هر غذا بزن</p></div>
+            <span className="mealBuilder__foodCount">{formatNumber(filteredFoods.length)} غذا</span>
+          </div>
+
+          <label className="mealBuilder__searchBox">
+            <span aria-hidden="true">⌕</span>
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="نام غذا را جستجو کن..." aria-label="جستجوی غذا" />
+            {search && <button type="button" onClick={() => setSearch("")} aria-label="پاک کردن جستجو">×</button>}
+          </label>
+
+          <div className="mealBuilder__categories" role="group" aria-label="دسته‌بندی غذاها">
+            {categoryOptions.map((category) => (
+              <button
+                type="button"
+                key={category}
+                aria-pressed={selectedCategory === category}
+                className={`mealBuilder__categoryChip${selectedCategory === category ? " is-selected" : ""}`}
+                onClick={() => setSelectedCategory(category)}
+              >{category}</button>
+            ))}
+          </div>
+
+          {loadingFoods ? (
+            <div className="mealBuilder__emptyState"><span className="mealBuilder__loader" aria-hidden="true">✳</span><strong>در حال دریافت فهرست غذاها…</strong></div>
+          ) : filteredFoods.length === 0 ? (
+            <div className="mealBuilder__emptyState"><span aria-hidden="true">⌕</span><strong>غذایی پیدا نشد</strong><small>جستجو یا دسته‌بندی دیگری را امتحان کن.</small></div>
+          ) : (
+            <div className="mealBuilder__foodGrid">
+              {filteredFoods.map((food) => {
+                const isSelected = selectedFoods.some((item) => item.food.id === food.id);
+                return (
+                  <article key={food.id} className={`mealBuilder__foodCard${isSelected ? " is-selected" : ""}`}>
+                    <span className="mealBuilder__foodThumb" aria-hidden="true">{getFoodEmoji(food)}</span>
+                    <div className="mealBuilder__foodDetails">
+                      <div className="mealBuilder__foodNameLine">
+                        <h3>{food.name}</h3>
+                        {food.category && <small>{getCategoryLabel(food.category.name)}</small>}
+                      </div>
+                      <p className="mealBuilder__foodCalories">{formatNumber(food.nutrients.calories)} <span>کیلوکالری / ۱۰۰ گرم</span></p>
+                      <p className="mealBuilder__foodMacrosText">پروتئین {formatNumber(food.nutrients.protein)} · کربوهیدرات {formatNumber(food.nutrients.carbohydrates)} · چربی {formatNumber(food.nutrients.fat)} گرم</p>
+                      <button type="button" className="mealBuilder__addFood" onClick={() => addFood(food)}>
+                        {isSelected ? "＋ افزودن ۱۰۰ گرم" : "＋ افزودن"}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );
