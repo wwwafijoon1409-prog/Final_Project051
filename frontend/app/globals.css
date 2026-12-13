@@ -1352,3 +1352,10 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__dateText strong { font-size: 10px; }
   .mealBuilder__dateText small { font-size: 8px; }
 }
+
+.mealBuilder__back { min-height: 42px; padding-inline: 15px; font-size: 12px; font-weight: 600; }
+.mealBuilder__dateText small { font-size: 11px; }
+@media (max-width: 650px) {
+  .mealBuilder__back { min-height: 34px; padding-inline: 9px; font-size: 9px; }
+  .mealBuilder__dateText small { font-size: 9px; }
+}
