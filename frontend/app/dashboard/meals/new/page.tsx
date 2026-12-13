@@ -184,7 +184,7 @@ function getFoodImage(food: Food) {
   if (/orange|پرتقال/.test(source)) return "/meal-foods/orange.jpg";
   if (/salmon|سالمون/.test(source)) return "/meal-foods/salmon.jpg";
   if (/almond|بادام|nuts|مغزها/.test(source)) return "/meal-foods/almonds.jpg";
-  if (/chicken|مرغ/.test(source)) return "/meal-foods/chicken.jpg";
+  if (/chicken|مرغ/.test(source)) return "/meal-foods/chicken-salad.jpg";
   if (/whole.?wheat|bread|نان/.test(source)) return "/meal-foods/whole-wheat-bread.jpg";
   if (/rice|برنج|غلات|cereal/.test(source)) return "/meal-foods/rice.jpg";
   if (/salad|سالاد/.test(source)) return "/meal-foods/salad.jpg";
@@ -401,7 +401,7 @@ export default function NewMealPage() {
     <main className="mealBuilder" dir="rtl">
       <header className="mealBuilder__hero">
         <div className="mealBuilder__heroFood" aria-hidden="true">
-          <Image src="/meal-foods/salad-bowl.png" alt="" width={260} height={260} priority />
+          <Image src="/meal-foods/chicken-salad.jpg" alt="" width={640} height={960} priority />
         </div>
         <div className="mealBuilder__heroCopy">
           <h1>ثبت وعده غذایی</h1>
@@ -527,12 +527,9 @@ export default function NewMealPage() {
               </div>
             </div>
 
-            <div className="mealBuilder__submitRow">
-              <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
-                {saving ? "در حال ثبت وعده…" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
-              </button>
-              <Image src="/meal-foods/meal-submit.jpg" alt="مرغ گریل‌شده با سبزیجات تازه" width={640} height={960} className="mealBuilder__submitPhoto" />
-            </div>
+            <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
+              {saving ? "در حال ثبت وعده…" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
+            </button>
           </section>
         </aside>
 
