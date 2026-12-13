@@ -1418,3 +1418,30 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 650px) {
   .dashboard-shell .theme-switch { width: 39px; height: 39px; flex-basis: 39px; border-radius: 12px; }
 }
+
+/* Native date inputs use the browser's Gregorian calendar; use this localized Jalali picker instead. */
+.calendar-date-picker { position: relative; }
+.jalali-picker-trigger {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px;
+  color: #35413f; background: var(--surface, #fff); border: 1px solid rgba(67,255,211,.72);
+  border-radius: 9px; font: inherit; font-size: 10px; cursor: pointer;
+  box-shadow: 0 0 8px rgba(67,255,211,.2);
+}
+.jalali-picker-trigger:hover { box-shadow: 0 0 12px rgba(67,255,211,.38); }
+.jalali-picker {
+  position: absolute; z-index: 30; top: calc(100% + 9px); inset-inline-end: 0;
+  width: 250px; padding: 12px; color: var(--foreground, #27313a);
+  background: var(--surface, #fff); border: 1px solid var(--border, #e8ece8);
+  border-radius: 14px; box-shadow: 0 12px 30px rgba(25,39,35,.17);
+}
+.jalali-picker-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+.jalali-picker-heading strong { font-size: 12px; }
+.jalali-picker-heading button { width: 27px; height: 27px; border: 0; border-radius: 8px; background: var(--surface-muted, #f2f5ef); color: inherit; font-size: 19px; cursor: pointer; }
+.jalali-picker-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 3px; text-align: center; }
+.jalali-picker-grid > span, .jalali-picker-grid > button { display: grid; min-width: 0; height: 29px; place-items: center; font-size: 10px; }
+.jalali-picker-weekdays { margin-bottom: 3px; color: #879092; font-weight: 700; }
+.jalali-picker-grid > button { border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+.jalali-picker-grid > button:hover { background: rgba(67,255,211,.18); }
+.jalali-picker-grid > button.selected { color: #202a30; background: #d5f36f; font-weight: 700; }
+.jalali-picker-empty { pointer-events: none; }
+[data-theme="dark"] .jalali-picker-trigger { color: var(--foreground); }
