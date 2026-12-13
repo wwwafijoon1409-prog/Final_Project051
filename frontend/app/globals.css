@@ -1182,3 +1182,14 @@ a { color: inherit; text-decoration: none; }
 }
 .mealBuilder__foodThumb, .mealBuilder__selectedThumb { overflow: hidden; }
 .mealBuilder__foodPhoto { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* Match the reference meal glyphs and enforce a fully right-to-left food catalog. */
+.mealBuilder__mealChipIcon { display: inline-flex; width: 16px; height: 16px; flex: 0 0 16px; align-items: center; justify-content: center; font-size: 13px; }
+.mealBuilder__mealChipIcon svg { display: block; width: 16px; height: 16px; }
+.mealBuilder__foodPanel { direction: rtl; text-align: right; }
+.mealBuilder__foodHeading, .mealBuilder__foodHeading > div { direction: rtl; text-align: right; }
+.mealBuilder__searchBox { direction: rtl; }
+.mealBuilder__searchBox input { direction: rtl; text-align: right; }
+.mealBuilder__categories { direction: rtl; justify-content: flex-start; }
+.mealBuilder__foodGrid { direction: rtl; }
+.mealBuilder__foodCard, .mealBuilder__foodDetails, .mealBuilder__foodNameLine { direction: rtl; text-align: right; }

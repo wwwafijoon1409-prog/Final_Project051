@@ -31,6 +31,31 @@ const mealTypes = [
   { value: "other", label: "سایر", emoji: "🍽️" },
 ];
 
+function MealTypeIcon({ meal }: { meal: (typeof mealTypes)[number] }) {
+  if (meal.value === "breakfast") {
+    return (
+      <span className="mealBuilder__mealChipIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      </span>
+    );
+  }
+  if (meal.value === "lunch") {
+    return (
+      <span className="mealBuilder__mealChipIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 13h16c-.6 4.2-3.5 7-8 7s-7.4-2.8-8-7Z" />
+          <path d="M3 10.5h13m-4-5c1.8-.2 3 .7 3.2 2.3-1.8.5-3.2-.2-3.2-2.3Zm0 0c-.9-1.2-.7-2.5.4-3.3 1.1 1.2 1 2.4-.4 3.3Zm1.2 3v-3" />
+          <path d="M20 4v6m-2-6v3" />
+        </svg>
+      </span>
+    );
+  }
+  return <span className="mealBuilder__mealChipIcon" aria-hidden="true">{meal.emoji}</span>;
+}
+
 function getToday() {
   const date = new Date();
   const year = date.getFullYear();
@@ -284,7 +309,7 @@ export default function NewMealPage() {
               onClick={() => setMealType(meal.value)}
               className={`mealBuilder__mealChip${mealType === meal.value ? " is-selected" : ""}`}
             >
-              <span aria-hidden="true">{meal.emoji}</span>{meal.label}
+              <MealTypeIcon meal={meal} />{meal.label}
             </button>
           ))}
         </div>
