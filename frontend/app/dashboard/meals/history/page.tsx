@@ -182,11 +182,13 @@ export default function MealHistoryPage() {
     <main className="mealHistory" dir="rtl">
       <section className="history-summaryGrid" aria-label="خلاصهٔ روز">
         <article className="history-dateCard">
-          <div className="history-dateHead"><strong>{monthLabel}</strong><span aria-hidden="true">|</span><small>{selectedGregorian}</small></div>
+          <div className="history-dateHead">
+            <div className="history-dateMonth"><strong>{monthLabel}</strong><span aria-hidden="true">|</span><small>{selectedGregorian}</small></div>
+            <label className="history-dateInput"><span>انتخاب تاریخ</span><input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} aria-label="انتخاب تاریخ گزارش" /></label>
+          </div>
           <div className="history-weekStrip" role="group" aria-label="انتخاب روز">
             {weekDays.map((day) => <button type="button" key={day.iso} className={selectedDate === day.iso ? "is-selected" : ""} onClick={() => setSelectedDate(day.iso)} aria-pressed={selectedDate === day.iso}><small>{day.weekday}</small><strong>{day.day}</strong>{day.iso === todayDate && <i />}</button>)}
           </div>
-          <label className="history-dateInput"><span>انتخاب تاریخ</span><input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} aria-label="انتخاب تاریخ گزارش" /></label>
         </article>
 
         <article className="history-statCard history-calorieCard">
