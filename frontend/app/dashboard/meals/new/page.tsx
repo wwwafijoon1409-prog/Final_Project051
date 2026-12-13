@@ -400,10 +400,11 @@ export default function NewMealPage() {
   return (
     <main className="mealBuilder" dir="rtl">
       <header className="mealBuilder__hero">
+        <div className="mealBuilder__heroFood" aria-hidden="true" />
         <div className="mealBuilder__heroCopy">
           <div className="mealBuilder__titleLine">
-            <Image src="/meal-foods/meal-header.jpg" alt="" width={640} height={960} priority className="mealBuilder__titlePhoto" />
             <h1>ثبت وعده غذایی</h1>
+            <Image src="/meal-foods/meal-header.jpg" alt="" width={640} height={960} priority className="mealBuilder__titlePhoto" />
           </div>
           <p>آنچه خوردی را ثبت کن و سبک زندگی سالمی بساز.</p>
           <span className="mealBuilder__goalPill"><span aria-hidden="true">◷</span>هدف امروز: <strong>{dailyCalorieGoal ? formatNumber(dailyCalorieGoal) : "—"}</strong> کالری</span>
