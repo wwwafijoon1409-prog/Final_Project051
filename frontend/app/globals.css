@@ -1341,3 +1341,14 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__selectedCopy strong { font-size: 10px; }
   .mealBuilder__selectedCopy small { font-size: 8px; }
 }
+
+/* Jalali date: prominent, explicitly weekday → day → month → year. */
+.mealBuilder__dateTrigger { min-height: 47px; }
+.mealBuilder__dateText { direction: rtl; text-align: right; }
+.mealBuilder__dateText strong { font-size: 13px; font-weight: 600; }
+.mealBuilder__dateText small { font-size: 10px; }
+@media (max-width: 650px) {
+  .mealBuilder__dateTrigger { min-height: 41px; }
+  .mealBuilder__dateText strong { font-size: 10px; }
+  .mealBuilder__dateText small { font-size: 8px; }
+}

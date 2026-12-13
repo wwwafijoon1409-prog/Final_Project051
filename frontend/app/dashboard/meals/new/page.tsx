@@ -37,12 +37,12 @@ const jalaliNumericFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian-nu-la
   day: "numeric",
 });
 const jalaliMonthFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" });
-const jalaliDisplayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-  weekday: "long",
-  year: "numeric",
-  month: "long",
+const jalaliDateFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
   day: "numeric",
+  month: "long",
+  year: "numeric",
 });
+const jalaliWeekdayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long" });
 
 function toIsoDate(date: Date) {
   const year = date.getFullYear();
@@ -95,7 +95,12 @@ function getJalaliMonthView(anchorIso: string, monthOffset: number) {
 }
 
 function formatJalaliDate(isoDate: string) {
-  return isoDate ? jalaliDisplayFormatter.format(new Date(`${isoDate}T12:00:00`)) : "تاریخ را انتخاب کن";
+  if (!isoDate) return "تاریخ را انتخاب کن";
+  const date = new Date(`${isoDate}T12:00:00`);
+  const parts = jalaliDateFormatter.formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
+  const weekday = jalaliWeekdayFormatter.format(date);
+  return `${weekday} ${part("day")} ${part("month")} ${part("year")}`;
 }
 
 function MealTypeIcon({ meal }: { meal: (typeof mealTypes)[number] }) {
