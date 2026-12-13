@@ -527,9 +527,12 @@ export default function NewMealPage() {
               </div>
             </div>
 
-            <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
-              {saving ? "در حال ثبت وعده…" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
-            </button>
+            <div className="mealBuilder__submitRow">
+              <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
+                {saving ? "در حال ثبت وعده…" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
+              </button>
+              <Image src="/meal-foods/meal-submit.jpg" alt="مرغ گریل‌شده با سبزیجات تازه" width={640} height={960} className="mealBuilder__submitPhoto" />
+            </div>
           </section>
         </aside>
 
