@@ -130,6 +130,23 @@ function getFoodPhoto(name = "") {
   if (/rice|برنج/.test(name)) return "/meal-foods/rice.jpg";
   return null;
 }
+function calorieRingGradient(segments: { value: number; color: string }[], total: number) {
+  const visible = segments.filter((segment) => segment.value > 0);
+  if (total <= 0 || visible.length === 0) return "#e8ece8";
+  if (visible.length === 1) return visible[0].color;
+  const gap = 0.8;
+  let cursor = 0;
+  const stops: string[] = [];
+  visible.forEach((segment, index) => {
+    const end = cursor + (segment.value / total) * 100;
+    const startAt = index === 0 ? 0 : cursor + gap / 2;
+    const endAt = index === visible.length - 1 ? 100 : end - gap / 2;
+    stops.push(`${segment.color} ${startAt}% ${Math.max(startAt, endAt)}%`);
+    if (index < visible.length - 1) stops.push(`#fff ${Math.max(startAt, endAt)}% ${Math.min(100, end + gap / 2)}%`);
+    cursor = end;
+  });
+  return `conic-gradient(${stops.join(", ")})`;
+}
 function mealIcon(type: string) {
   if (type === "breakfast") return "☀";
   if (type === "lunch") return "♧";
@@ -214,10 +231,12 @@ export default function MealHistoryPage() {
   const macroTotal = dailyTotals.protein + dailyTotals.carbohydrates + dailyTotals.fat || 1;
   const breakfastCalories = dateMeals.filter((meal) => meal.meal_type === "breakfast").reduce((sum, meal) => sum + mealTotals(meal).calories, 0);
   const lunchCalories = dateMeals.filter((meal) => meal.meal_type === "lunch").reduce((sum, meal) => sum + mealTotals(meal).calories, 0);
-  const breakfastShare = dailyTotals.calories ? (breakfastCalories / dailyTotals.calories) * 100 : 0;
-  const lunchShare = dailyTotals.calories ? (lunchCalories / dailyTotals.calories) * 100 : 0;
   const otherMealCalories = Math.max(0, dailyTotals.calories - breakfastCalories - lunchCalories);
-  const calorieRingStyle = { background: dailyTotals.calories ? `conic-gradient(#78ae45 0 ${breakfastShare}%, #e48e43 ${breakfastShare}% ${breakfastShare + lunchShare}%, #8063d5 ${breakfastShare + lunchShare}% 100%)` : "#e8ece8" };
+  const calorieRingStyle = { background: calorieRingGradient([
+    { value: breakfastCalories, color: "#78ae45" },
+    { value: lunchCalories, color: "#e48e43" },
+    { value: otherMealCalories, color: "#8063d5" },
+  ], dailyTotals.calories) };
   const proteinPct = (dailyTotals.protein / macroTotal) * 100;
   const carbsPct = (dailyTotals.carbohydrates / macroTotal) * 100;
   const selectedDateObject = parseLocalDate(selectedDate || todayDate);
@@ -247,7 +266,7 @@ export default function MealHistoryPage() {
           <span className="history-statTitle">مجموع کالری امروز</span>
           <div className="history-calorieBody">
             <div className="history-calorieCopy">
-              <div className="history-calorieMetric" dir="rtl"><strong>{faNumber(dailyTotals.calories)}</strong><i>/</i><b>{faNumber(1800)}</b><span>کیلوکالری</span></div>
+              <div className="history-calorieMetric" dir="rtl"><strong className={dailyTotals.calories > 1800 ? "is-over-target" : ""}>{faNumber(dailyTotals.calories)}</strong><i>/</i><b>{faNumber(1800)}</b><span>کیلوکالری</span></div>
               <div className="history-miniLegend">
                 <span><i className="breakfast" /><strong>صبحانه</strong><b>{faNumber(breakfastCalories)}</b></span>
                 <span><i className="lunch" /><strong>ناهار</strong><b>{faNumber(lunchCalories)}</b></span>
@@ -260,7 +279,7 @@ export default function MealHistoryPage() {
 
         <article className="history-statCard history-macroCard">
           <span className="history-statTitle">درشت‌مغذی‌های مصرفی</span>
-          {[{ label: "پروتئین", value: dailyTotals.protein, tone: "protein" }, { label: "کربوهیدرات", value: dailyTotals.carbohydrates, tone: "carbs" }, { label: "چربی", value: dailyTotals.fat, tone: "fat" }].map((macro) => <div className="history-macroLine" key={macro.label}><strong>{faNumber(macro.value, 1)}<small>گرم</small></strong><i><b className={`tone-${macro.tone}`} style={{ width: `${Math.min((macro.value / Math.max(dailyTotals.protein, dailyTotals.carbohydrates, dailyTotals.fat, 1)) * 100, 100)}%` }} /></i><span>{macro.label}</span></div>)}
+          {[{ label: "پروتئین", value: dailyTotals.protein, tone: "protein" }, { label: "کربوهیدرات", value: dailyTotals.carbohydrates, tone: "carbs" }, { label: "چربی", value: dailyTotals.fat, tone: "fat" }].map((macro) => <div className="history-macroLine" key={macro.label}><span>{macro.label}</span><i><b className={`tone-${macro.tone}`} style={{ width: `${Math.min((macro.value / Math.max(dailyTotals.protein, dailyTotals.carbohydrates, dailyTotals.fat, 1)) * 100, 100)}%` }} /></i><strong>{faNumber(macro.value, 1)}<small>گرم</small></strong></div>)}
         </article>
 
         <article className="history-statusCard">
