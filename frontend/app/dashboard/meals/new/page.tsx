@@ -31,6 +31,73 @@ const mealTypes = [
   { value: "other", label: "سایر", emoji: "🍽️" },
 ];
 
+const jalaliNumericFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian-nu-latn", {
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+});
+const jalaliMonthFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" });
+const jalaliDisplayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+function toIsoDate(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function getJalaliParts(date: Date) {
+  const parts = jalaliNumericFormatter.formatToParts(date);
+  const value = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((part) => part.type === type)?.value ?? 0);
+  return { year: value("year"), month: value("month"), day: value("day"), monthName: jalaliMonthFormatter.format(date) };
+}
+
+function getJalaliMonthStart(date: Date) {
+  const first = new Date(date);
+  let guard = 0;
+  while (getJalaliParts(first).day !== 1 && guard < 31) {
+    first.setDate(first.getDate() - 1);
+    guard += 1;
+  }
+  return first;
+}
+
+function getJalaliMonthView(anchorIso: string, monthOffset: number) {
+  const anchor = new Date(`${anchorIso}T12:00:00`);
+  let monthStart = getJalaliMonthStart(anchor);
+  for (let step = 0; step < Math.abs(monthOffset); step += 1) {
+    const probe = new Date(monthStart);
+    probe.setDate(probe.getDate() + (monthOffset > 0 ? 31 : -1));
+    monthStart = getJalaliMonthStart(probe);
+  }
+  const firstParts = getJalaliParts(monthStart);
+  const dates: string[] = [];
+  const cursor = new Date(monthStart);
+  while (true) {
+    const parts = getJalaliParts(cursor);
+    if (parts.year !== firstParts.year || parts.month !== firstParts.month) break;
+    dates.push(toIsoDate(cursor));
+    cursor.setDate(cursor.getDate() + 1);
+    if (dates.length >= 31) break;
+  }
+  const leadingDays = (monthStart.getDay() + 1) % 7;
+  const cells: Array<string | null> = [
+    ...Array.from({ length: leadingDays }, () => null),
+    ...dates,
+  ];
+  while (cells.length % 7 !== 0) cells.push(null);
+  return { year: firstParts.year, monthName: firstParts.monthName, cells };
+}
+
+function formatJalaliDate(isoDate: string) {
+  return isoDate ? jalaliDisplayFormatter.format(new Date(`${isoDate}T12:00:00`)) : "تاریخ را انتخاب کن";
+}
+
 function MealTypeIcon({ meal }: { meal: (typeof mealTypes)[number] }) {
   if (meal.value === "breakfast") {
     return (
@@ -46,9 +113,9 @@ function MealTypeIcon({ meal }: { meal: (typeof mealTypes)[number] }) {
     return (
       <span className="mealBuilder__mealChipIcon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 13h16c-.6 4.2-3.5 7-8 7s-7.4-2.8-8-7Z" />
-          <path d="M3 10.5h13m-4-5c1.8-.2 3 .7 3.2 2.3-1.8.5-3.2-.2-3.2-2.3Zm0 0c-.9-1.2-.7-2.5.4-3.3 1.1 1.2 1 2.4-.4 3.3Zm1.2 3v-3" />
-          <path d="M20 4v6m-2-6v3" />
+          <path d="M3.5 12.5h15c-.7 4.4-3.4 7-7.5 7s-6.8-2.6-7.5-7Z" />
+          <path d="M3 12.5h16.5M5.5 21h11" />
+          <path d="M14.5 10.8c1.7-1.1 3.3-1.1 4.8-.3-1.2 1.5-2.8 1.9-4.8 1.2Zm.2.4c-.1-2 1-3.7 2.7-4.6" />
         </svg>
       </span>
     );
@@ -130,8 +197,12 @@ export default function NewMealPage() {
   const [selectedFoods, setSelectedFoods] = useState<SelectedFood[]>([]);
   const [mealType, setMealType] = useState("breakfast");
   const [mealDate, setMealDate] = useState("");
+  const [todayIso, setTodayIso] = useState("");
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("همه");
+  const [dailyCalorieGoal, setDailyCalorieGoal] = useState<number | null>(null);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [calendarMonthOffset, setCalendarMonthOffset] = useState(0);
   const [loadingFoods, setLoadingFoods] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -139,8 +210,10 @@ export default function NewMealPage() {
 
   useEffect(() => {
     // Initialize client-side so the calendar date follows the visitor's local timezone.
+    const today = getToday();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMealDate(getToday());
+    setTodayIso(today);
+    setMealDate(today);
   }, []);
 
   useEffect(() => {
@@ -159,6 +232,28 @@ export default function NewMealPage() {
     }
     fetchFoods();
   }, []);
+
+  useEffect(() => {
+    if (!todayIso) return;
+    const token = localStorage.getItem("smart_diet_token");
+    if (!token) return;
+    let cancelled = false;
+    async function fetchDailyGoal() {
+      try {
+        const response = await fetch(`${API_URL}/daily-summary?date=${todayIso}`, {
+          headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+        });
+        if (!response.ok) return;
+        const result = await response.json();
+        const target = Number(result.data?.targets?.calories);
+        if (!cancelled) setDailyCalorieGoal(Number.isFinite(target) && target > 0 ? target : null);
+      } catch {
+        if (!cancelled) setDailyCalorieGoal(null);
+      }
+    }
+    fetchDailyGoal();
+    return () => { cancelled = true; };
+  }, [todayIso]);
 
   const categoryOptions = useMemo(() => {
     const available = Array.from(new Set(foods.map((food) => getCategoryLabel(food.category?.name))));
@@ -278,15 +373,21 @@ export default function NewMealPage() {
 
   const macroMax = Math.max(totals.protein, totals.carbohydrates, totals.fat, 1);
   const calorieProgress = Math.min((totals.calories / 800) * 100, 100);
+  const calendarView = useMemo(
+    () => getJalaliMonthView(mealDate || "2026-01-01", calendarMonthOffset),
+    [mealDate, calendarMonthOffset],
+  );
 
   return (
     <main className="mealBuilder" dir="rtl">
       <header className="mealBuilder__hero">
-        <div className="mealBuilder__heroFood" aria-hidden="true">🥗</div>
+        <div className="mealBuilder__heroFood" aria-hidden="true">
+          <Image src="/meal-foods/salad-bowl.png" alt="" width={260} height={260} priority />
+        </div>
         <div className="mealBuilder__heroCopy">
-          <span className="mealBuilder__eyebrow">ثبت وعدهٔ غذایی</span>
           <h1>ثبت وعده غذایی</h1>
           <p>آنچه خوردی را ثبت کن و سبک زندگی سالمی بساز.</p>
+          <span className="mealBuilder__goalPill"><span aria-hidden="true">◷</span>هدف امروز: <strong>{dailyCalorieGoal ? formatNumber(dailyCalorieGoal) : "—"}</strong> کالری</span>
         </div>
         <button className="mealBuilder__back" type="button" onClick={() => router.push("/dashboard")}>
           <span aria-hidden="true">←</span> بازگشت به داشبورد
@@ -313,11 +414,46 @@ export default function NewMealPage() {
             </button>
           ))}
         </div>
-        <label className="mealBuilder__datePicker">
-          <span aria-hidden="true">▦</span>
-          <span className="mealBuilder__dateCaption">تاریخ وعده</span>
-          <input type="date" value={mealDate} onChange={(event) => setMealDate(event.target.value)} aria-label="تاریخ وعده" />
-        </label>
+        <div className="mealBuilder__datePicker">
+          <button
+            type="button"
+            className="mealBuilder__dateTrigger"
+            aria-expanded={calendarOpen}
+            aria-haspopup="dialog"
+            onClick={() => setCalendarOpen((open) => !open)}
+          >
+            <span className="mealBuilder__calendarIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>
+            </span>
+            <span className="mealBuilder__dateText"><strong>{formatJalaliDate(mealDate)}</strong><small>{mealDate ? new Intl.DateTimeFormat("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }).format(new Date(`${mealDate}T12:00:00`)) : ""}</small></span>
+          </button>
+          {calendarOpen && (
+            <div className="mealBuilder__jalaliCalendar" role="dialog" aria-label="انتخاب تاریخ شمسی">
+              <div className="mealBuilder__calendarHeader">
+                <button type="button" onClick={() => setCalendarMonthOffset((offset) => offset - 1)} aria-label="ماه قبل">‹</button>
+                <strong>{calendarView.monthName} {formatNumber(calendarView.year)}</strong>
+                <button type="button" onClick={() => setCalendarMonthOffset((offset) => offset + 1)} aria-label="ماه بعد">›</button>
+              </div>
+              <div className="mealBuilder__calendarGrid">
+                {["ش", "ی", "د", "س", "چ", "پ", "ج"].map((day, index) => <span className="mealBuilder__weekday" key={`${day}-${index}`}>{day}</span>)}
+                {calendarView.cells.map((day, index) => day ? (
+                  <button
+                    key={day}
+                    type="button"
+                    className={`mealBuilder__calendarDay${day === mealDate ? " is-selected" : ""}${day === todayIso ? " is-today" : ""}`}
+                    onClick={() => {
+                      setMealDate(day);
+                      setCalendarMonthOffset(0);
+                      setCalendarOpen(false);
+                    }}
+                    aria-pressed={day === mealDate}
+                  >{formatNumber(getJalaliParts(new Date(`${day}T12:00:00`)).day)}</button>
+                ) : <span className="mealBuilder__calendarBlank" key={`blank-${index}`} />)}
+              </div>
+              <button type="button" className="mealBuilder__todayButton" onClick={() => { setMealDate(getToday()); setCalendarMonthOffset(0); setCalendarOpen(false); }}>رفتن به امروز</button>
+            </div>
+          )}
+        </div>
       </section>
 
       <div className="mealBuilder__layout">
