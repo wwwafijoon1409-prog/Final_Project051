@@ -1249,3 +1249,35 @@ a { color: inherit; text-decoration: none; }
 .mealBuilder__macroBars b.is-protein { background: #5b913c; }
 .mealBuilder__macroBars b.is-carbs { background: #e5bd3d; }
 .mealBuilder__macroBars b.is-fat { background: #d96f62; }
+
+/* Improve readability of the meal catalog and selected-meal controls. */
+.mealBuilder__dateTrigger { min-height: 43px; gap: 9px; padding: 5px 12px; }
+.mealBuilder__dateText strong { font-size: 11px; }
+.mealBuilder__dateText small { font-size: 9px; }
+.mealBuilder__mealChip { min-height: 41px; padding-inline: 14px; font-size: 11px; }
+.mealBuilder__categoryChip { min-height: 30px; padding-inline: 12px; font-size: 10px; }
+.mealBuilder__foodHeading h2, .mealBuilder__selectedPanel .mealBuilder__sectionHeading h2 { font-size: 15px; }
+.mealBuilder__foodHeading p { font-size: 11px; }
+.mealBuilder__foodNameLine h3 { font-size: 12px; }
+.mealBuilder__foodNameLine small { font-size: 9px; }
+.mealBuilder__foodCalories { font-size: 10px; }
+.mealBuilder__foodCalories span, .mealBuilder__foodMacrosText { font-size: 9px; }
+.mealBuilder__addFood { min-height: 30px; padding-inline: 12px; font-size: 10px; }
+.mealBuilder__selectedCopy strong { font-size: 11px; }
+.mealBuilder__selectedCopy small { font-size: 9px; }
+@media (max-width: 650px) {
+  .mealBuilder__dateTrigger { min-height: 38px; }
+  .mealBuilder__dateText strong { font-size: 9px; }
+  .mealBuilder__dateText small { font-size: 8px; }
+  .mealBuilder__mealChip { min-height: 36px; padding-inline: 10px; font-size: 10px; }
+  .mealBuilder__categoryChip { min-height: 28px; padding-inline: 10px; font-size: 9px; }
+  .mealBuilder__foodHeading h2, .mealBuilder__selectedPanel .mealBuilder__sectionHeading h2 { font-size: 14px; }
+  .mealBuilder__foodHeading p { font-size: 10px; }
+  .mealBuilder__foodNameLine h3 { font-size: 10px; }
+  .mealBuilder__foodNameLine small { font-size: 8px; }
+  .mealBuilder__foodCalories { font-size: 9px; }
+  .mealBuilder__foodCalories span, .mealBuilder__foodMacrosText { font-size: 8px; }
+  .mealBuilder__addFood { min-height: 29px; padding-inline: 8px; font-size: 9px; }
+  .mealBuilder__selectedCopy strong { font-size: 10px; }
+  .mealBuilder__selectedCopy small { font-size: 8px; }
+}
