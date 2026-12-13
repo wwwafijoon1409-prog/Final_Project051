@@ -168,7 +168,7 @@ function getFoodImage(food: Food) {
   const name = food.name.toLocaleLowerCase();
   const source = `${name} ${food.category?.name ?? ""}`.toLocaleLowerCase();
   // Match these two seeded foods explicitly so category keywords never select the wrong photo.
-  if (slug === "boiled-potato" || /boiled.?potato|سیب.?زمینی آب.?پز/.test(name)) return "/meal-foods/potato.jpg";
+  if (slug === "boiled-potato" || /boiled.?potato|سیب.?زمینی آب.?پز/.test(name)) return "/meal-foods/boiled-potato.jpg";
   if (slug === "cooked-white-rice" || /cooked.?white.?rice|برنج سفید پخته/.test(name)) return "/meal-foods/rice.jpg";
   if (/egg|تخم.?مرغ/.test(source)) return "/meal-foods/egg.jpg";
   if (/potato|سیب.?زمینی/.test(source)) return "/meal-foods/potato.jpg";
