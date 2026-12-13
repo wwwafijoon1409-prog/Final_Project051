@@ -42,6 +42,44 @@ const mealFilters = [
   { value: "dinner", label: "شام" },
 ];
 const faNumber = (value: number, digits = 0) => new Intl.NumberFormat("fa-IR", { maximumFractionDigits: digits }).format(value);
+const jalaliPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", month: "numeric", day: "numeric" });
+const jalaliMonthFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
+const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
+const persianWeekdays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+
+function jalaliMonthKey(date: Date) {
+  const parts = jalaliPartsFormatter.formatToParts(date);
+  return `${parts.find((part) => part.type === "year")?.value}-${parts.find((part) => part.type === "month")?.value}`;
+}
+function jalaliMonthStart(date: Date) {
+  const start = new Date(date);
+  start.setHours(12, 0, 0, 0);
+  const key = jalaliMonthKey(start);
+  for (let count = 0; count < 31; count += 1) {
+    const previous = new Date(start);
+    previous.setDate(start.getDate() - 1);
+    if (jalaliMonthKey(previous) !== key) break;
+    start.setTime(previous.getTime());
+  }
+  return start;
+}
+function makeJalaliCalendar(monthDate: string) {
+  if (!monthDate) return { title: "", offset: 0, days: [] as { iso: string; day: string }[] };
+  const start = jalaliMonthStart(parseLocalDate(monthDate));
+  const key = jalaliMonthKey(start);
+  const days: { iso: string; day: string }[] = [];
+  const cursor = new Date(start);
+  while (jalaliMonthKey(cursor) === key) {
+    days.push({ iso: isoDate(cursor), day: jalaliDayFormatter.format(cursor) });
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return { title: jalaliMonthFormatter.format(start), offset: (start.getDay() + 1) % 7, days };
+}
+function shiftJalaliMonth(monthDate: string, amount: number) {
+  const date = jalaliMonthStart(parseLocalDate(monthDate));
+  date.setDate(date.getDate() + (amount < 0 ? -1 : 35));
+  return isoDate(jalaliMonthStart(date));
+}
 
 function isoDate(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -110,6 +148,8 @@ export default function MealHistoryPage() {
   const [selectedDate, setSelectedDate] = useState("");
   const [todayDate, setTodayDate] = useState("2026-01-01");
   const [filter, setFilter] = useState("all");
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
+  const [pickerMonth, setPickerMonth] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -159,6 +199,7 @@ export default function MealHistoryPage() {
   }
 
   const weekDays = useMemo(() => getWeekDays(selectedDate), [selectedDate]);
+  const pickerCalendar = useMemo(() => makeJalaliCalendar(pickerMonth), [pickerMonth]);
   const dateMeals = useMemo(() => meals.filter((meal) => meal.meal_date?.slice(0, 10) === selectedDate), [meals, selectedDate]);
   const visibleMeals = useMemo(() => dateMeals.filter((meal) => mealFilterMatches(meal, filter)), [dateMeals, filter]);
   const dailyTotals = useMemo(() => dateMeals.reduce((sum, meal) => {
@@ -175,7 +216,7 @@ export default function MealHistoryPage() {
   const carbsPct = (dailyTotals.carbohydrates / macroTotal) * 100;
   const selectedDateObject = parseLocalDate(selectedDate || todayDate);
   const selectedJalali = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selectedDateObject);
-  const selectedGregorian = new Intl.DateTimeFormat("en-US", { month: "2-digit", day: "2-digit", year: "numeric" }).format(selectedDateObject);
+  const selectedGregorianMonthYear = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(selectedDateObject);
   const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" }).format(selectedDateObject);
 
   return (
@@ -183,9 +224,14 @@ export default function MealHistoryPage() {
       <section className="history-summaryGrid" aria-label="خلاصهٔ روز">
         <article className="history-dateCard">
           <div className="history-dateHead">
-            <div className="history-dateMonth"><strong>{monthLabel}</strong><span aria-hidden="true">|</span><small>{selectedGregorian}</small></div>
-            <label className="history-dateInput"><span>انتخاب تاریخ</span><input type="date" value={selectedDate} onChange={(event) => setSelectedDate(event.target.value)} aria-label="انتخاب تاریخ گزارش" /></label>
+            <div className="history-dateMonth"><strong>{monthLabel}</strong><span aria-hidden="true">|</span><small>{selectedGregorianMonthYear}</small></div>
+            <button type="button" className="history-dateButton" aria-label="انتخاب تاریخ شمسی" aria-expanded={datePickerOpen} onClick={() => { setPickerMonth(selectedDate || todayDate); setDatePickerOpen((open) => !open); }}><span>انتخاب تاریخ</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2" /><path d="M7.5 3v4M16.5 3v4M4 9.5h16" /></svg></button>
           </div>
+          {datePickerOpen && <div className="history-jalaliPicker" role="dialog" aria-label="تقویم شمسی">
+            <div className="history-pickerHeading"><button type="button" aria-label="ماه قبل" onClick={() => setPickerMonth((date) => shiftJalaliMonth(date, -1))}>‹</button><strong>{pickerCalendar.title}</strong><button type="button" aria-label="ماه بعد" onClick={() => setPickerMonth((date) => shiftJalaliMonth(date, 1))}>›</button></div>
+            <div className="history-pickerGrid history-pickerWeekdays" aria-hidden="true">{persianWeekdays.map((day, index) => <span key={`${day}-${index}`}>{day}</span>)}</div>
+            <div className="history-pickerGrid">{Array.from({ length: pickerCalendar.offset }, (_, index) => <span className="history-pickerBlank" key={`blank-${index}`} />)}{pickerCalendar.days.map((day) => <button type="button" key={day.iso} className={selectedDate === day.iso ? "is-selected" : ""} aria-pressed={selectedDate === day.iso} onClick={() => { setSelectedDate(day.iso); setDatePickerOpen(false); }}>{day.day}</button>)}</div>
+          </div>}
           <div className="history-weekStrip" role="group" aria-label="انتخاب روز">
             {weekDays.map((day) => <button type="button" key={day.iso} className={selectedDate === day.iso ? "is-selected" : ""} onClick={() => setSelectedDate(day.iso)} aria-pressed={selectedDate === day.iso}><small>{day.weekday}</small><strong>{day.day}</strong>{day.iso === todayDate && <i />}</button>)}
           </div>

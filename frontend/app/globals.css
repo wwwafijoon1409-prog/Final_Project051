@@ -1656,3 +1656,31 @@ a { color: inherit; text-decoration: none; }
   .history-dateInput { gap: 4px; font-size: 8px; }
   .history-dateInput input { width: 102px; }
 }
+
+.history-dateCard { position: relative; }
+.history-dateHead { direction: ltr; }
+.history-dateMonth { direction: ltr; }
+.history-dateButton {
+  display: inline-flex; min-height: 27px; align-items: center; gap: 6px; padding: 0 8px;
+  border: 1px solid #e3e8e3; border-radius: 8px; outline: none !important;
+  color: #4e595b; background: var(--surface, #fff); font-size: 9px; white-space: nowrap;
+}
+.history-dateButton svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.history-dateButton:hover, .history-dateButton:focus-visible { border-color: #97c850; box-shadow: 0 0 8px rgba(122,178,59,.2); }
+.history-jalaliPicker {
+  position: absolute; z-index: 40; top: 47px; right: 12px; width: 250px; padding: 11px;
+  border: 1px solid var(--border, #e5e9e4); border-radius: 13px; color: var(--foreground, #252c36);
+  background: var(--surface, #fff); box-shadow: 0 12px 30px rgba(25,39,35,.17); direction: rtl;
+}
+.history-pickerHeading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.history-pickerHeading strong { font-size: 11px; }
+.history-pickerHeading button { width: 25px; height: 25px; border: 0; border-radius: 7px; color: inherit; background: #f1f4ee; font-size: 18px; line-height: 1; }
+.history-pickerGrid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; text-align: center; }
+.history-pickerGrid > span, .history-pickerGrid > button { display: grid; min-width: 0; height: 27px; place-items: center; font-size: 9px; }
+.history-pickerWeekdays { margin-bottom: 3px; color: #858e8c; font-weight: 700; }
+.history-pickerGrid > button { border: 0; border-radius: 7px; outline: none !important; color: inherit; background: transparent; }
+.history-pickerGrid > button:hover { background: rgba(120,177,53,.15); }
+.history-pickerGrid > button.is-selected { color: #fff; background: #8fca26; font-weight: 700; }
+.history-pickerBlank { pointer-events: none; }
+[data-theme="dark"] .history-dateButton { border-color: rgba(235,245,239,.14); color: #e5ebe6; background: #29333b; }
+[data-theme="dark"] .history-pickerHeading button { background: #303a42; }
