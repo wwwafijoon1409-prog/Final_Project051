@@ -308,7 +308,10 @@ export default function MealHistoryPage() {
                 <span className={`history-mealIcon tone-${meal.meal_type}`} aria-hidden="true">{mealIcon(meal.meal_type)}</span>
                 <div className="history-mealName"><strong>{mealTypeLabels[meal.meal_type] || meal.meal_type}</strong><small>{time} · {faNumber(totals.calories)} کیلوکالری</small></div>
                 <div className="history-mealMacros"><span>پروتئین: <b>{faNumber(totals.protein, 1)} گرم</b></span><span>کربوهیدرات: <b>{faNumber(totals.carbohydrates, 1)} گرم</b></span><span>چربی: <b>{faNumber(totals.fat, 1)} گرم</b></span></div>
-                <button type="button" className="history-deleteButton" onClick={() => deleteMeal(meal.id)} aria-label={`حذف وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>حذف وعده</span><b aria-hidden="true">⌫</b></button>
+                <div className="history-mealActions">
+                  <button type="button" className="history-editButton" aria-label={`ویرایش وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>ویرایش</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg></button>
+                  <button type="button" className="history-deleteButton" onClick={() => deleteMeal(meal.id)} aria-label={`حذف وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>حذف وعده</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4.8h6V7m-9 0 .9 12.3c.1 1 1 1.7 2 1.7h6.2c1 0 1.9-.7 2-1.7L18 7M10 11v6m4-6v6" /></svg></button>
+                </div>
               </header>
               <div className="history-foodList">{meal.items?.map((item) => {
                 const photo = getFoodPhoto(item.food?.name);
