@@ -1720,6 +1720,7 @@ a { color: inherit; text-decoration: none; }
 .history-macroLine > strong { text-align: left; }
 [data-theme="dark"] .history-calorieRing::after { background: var(--surface, #252c36); }
 
-.history-statusCard { padding-right: 58px; padding-left: 14px; }
+.history-statusCard { padding: 13px 58px 50px 14px; }
+.history-statusCard > button { position: absolute; right: 14px; bottom: 12px; left: 14px; width: auto; margin: 0; }
 .history-statusBadge { right: 14px; left: auto; }
 .history-statusBadge svg { width: 21px; height: 21px; display: block; }
