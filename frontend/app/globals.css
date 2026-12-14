@@ -1929,3 +1929,27 @@ a { color: inherit; text-decoration: none; }
   .mealHistory .history-weekStrip button.is-today strong { gap: 2px; font-size: 9px; }
   .mealHistory .history-weekStrip button.is-today strong span + span { font-size: 8px; }
 }
+
+/* Week strip matches the reference: bold labels and working week navigation. */
+.history-weekStrip { grid-template-columns: 22px repeat(7, minmax(0, 1fr)) 22px; }
+.history-weekStrip button small { font-weight: 700; }
+.history-weekStrip button strong { font-weight: 800; }
+.history-weekStrip button.is-today strong span + span { font-weight: 800; }
+.history-weekStrip > .history-weekNav {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #56605e;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+}
+.history-weekStrip > .history-weekNav svg { width: 17px; height: 17px; }
+.history-weekStrip > .history-weekNav:hover { color: #78a928; background: #f4f8ed; }
+.history-weekStrip > .history-weekNav:focus-visible { outline: 2px solid #96d51d; outline-offset: 1px; }
+@media (max-width: 540px) {
+  .history-weekStrip { grid-template-columns: 19px repeat(7, minmax(0, 1fr)) 19px; gap: 2px; }
+  .history-weekStrip > .history-weekNav svg { width: 15px; height: 15px; }
+}
