@@ -246,6 +246,10 @@ export default function MealHistoryPage() {
 
   return (
     <main className="mealHistory" dir="rtl">
+      <div className="history-pageTop">
+        <div><h1>تاریخچهٔ وعده‌های غذایی</h1><p>بررسی و مدیریت وعده‌های ثبت‌شده</p></div>
+        <button type="button" className="history-backButton" onClick={() => router.push("/dashboard")}><span aria-hidden="true">←</span> بازگشت به داشبورد</button>
+      </div>
       <section className="history-summaryGrid" aria-label="خلاصهٔ روز">
         <article className="history-dateCard">
           <div className="history-dateHead">

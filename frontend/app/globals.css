@@ -1724,3 +1724,18 @@ a { color: inherit; text-decoration: none; }
 .history-statusCard > button { position: absolute; right: 14px; bottom: 12px; left: 14px; width: auto; margin: 0; }
 .history-statusBadge { right: 14px; left: auto; }
 .history-statusBadge svg { width: 21px; height: 21px; display: block; }
+
+.history-pageTop { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 14px; direction: rtl; }
+.history-pageTop h1 { margin: 0; color: #252c36; font-size: 15px; font-weight: 800; }
+.history-pageTop p { margin: 3px 0 0; color: #818b88; font-size: 9px; }
+.history-backButton { min-height: 32px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid #dfe5df; border-radius: 9px; color: #46514f; background: var(--surface, #fff); font-size: 9px; font-weight: 600; white-space: nowrap; }
+.history-backButton > span { font-size: 13px; }
+.history-statusCard > button { right: auto; left: 50%; width: min(140px, calc(100% - 28px)); transform: translateX(-50%); }
+@media (max-width: 540px) {
+  .history-pageTop { margin-bottom: 9px; }
+  .history-pageTop h1 { font-size: 13px; }
+  .history-backButton { min-height: 29px; padding-inline: 8px; font-size: 8px; }
+  .history-statusCard > button { width: min(125px, calc(100% - 22px)); }
+}
+.history-statusCard > button:hover,
+.history-statusCard > button:focus-visible { transform: translate(-50%, -1px); }
