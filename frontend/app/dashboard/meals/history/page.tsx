@@ -347,7 +347,7 @@ export default function MealHistoryPage() {
           <section className="history-chartCard history-donutCard">
             <div className="history-cardHeading"><h2>خلاصهٔ درشت‌مغذی‌ها (ماکروها)</h2></div>
             <div className="history-donutLayout">
-              <div className="history-donut" style={{ background: `conic-gradient(#7d65df 0 ${proteinPct}%, #52b5d0 ${proteinPct}% ${proteinPct + carbsPct}%, #f2b73d ${proteinPct + carbsPct}% 100%)` }}><div><strong>{faNumber(Math.round(macroTotal))}</strong><small>گرم</small></div></div>
+              <div className="history-donut" style={{ background: `conic-gradient(#7d65df 0 ${proteinPct}%, #38bdf8 ${proteinPct}% ${proteinPct + carbsPct}%, #f2b73d ${proteinPct + carbsPct}% 100%)` }}><div><strong>{faNumber(Math.round(macroTotal))}</strong><small>گرم</small></div></div>
               <div className="history-macroLegend"><p><i className="protein" /><span>پروتئین <b>{faNumber(proteinPct)}٪</b></span><small>{faNumber(dailyTotals.protein, 1)} گرم</small></p><p><i className="carbs" /><span>کربوهیدرات <b>{faNumber(carbsPct)}٪</b></span><small>{faNumber(dailyTotals.carbohydrates, 1)} گرم</small></p><p><i className="fat" /><span>چربی <b>{faNumber(100 - proteinPct - carbsPct)}٪</b></span><small>{faNumber(dailyTotals.fat, 1)} گرم</small></p></div>
             </div>
           </section>

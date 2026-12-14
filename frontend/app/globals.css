@@ -1596,7 +1596,7 @@ a { color: inherit; text-decoration: none; }
 .history-macroLegend { flex: 1; display: grid; gap: 9px; }
 .history-macroLegend p { display: grid; grid-template-columns: 8px minmax(75px,1fr) auto; align-items: center; gap: 5px; margin: 0; color: #4a5457; font-size: 8px; }
 .history-macroLegend p > i { width: 8px; height: 8px; border-radius: 50%; background: #7d65df; }
-.history-macroLegend p > i.carbs { background: #52b5d0; }.history-macroLegend p > i.fat { background: #f2b73d; }
+.history-macroLegend p > i.carbs { background: #38bdf8; }.history-macroLegend p > i.fat { background: #f2b73d; }
 .history-macroLegend b { margin-right: 3px; color: #303a3d; }
 .history-macroLegend small { color: #828b89; font-size: 7px; white-space: nowrap; }
 .history-filterCard { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; padding: 9px; }
@@ -2006,4 +2006,16 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 540px) {
   .mealHistory .history-backButton > span { font-size: 15px; }
   .mealHistory .history-foodItem strong { font-size: 11px; }
+}
+
+/* Match theme-toggle hover feedback to the history back button hover. */
+.dashboard-shell .theme-switch:hover,
+.dashboard-shell .theme-switch:focus-visible {
+  border-color: #d5f36f;
+  background: rgba(255, 255, 255, .66);
+  box-shadow: 0 0 8px rgba(67, 255, 211, .3);
+}
+[data-theme="dark"] .dashboard-shell .theme-switch:hover,
+[data-theme="dark"] .dashboard-shell .theme-switch:focus-visible {
+  background: rgba(255, 255, 255, .07);
 }
