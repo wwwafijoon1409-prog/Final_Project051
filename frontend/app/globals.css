@@ -2032,3 +2032,10 @@ a { color: inherit; text-decoration: none; }
 .mealHistory .history-macroLegend p > small,
 .mealHistory .history-macroLegend p > span > b { font-weight: 800; }
 .mealHistory .history-macroLegend p > small { font-size: 11px; }
+
+/* Bold meal actions and the protein/carbohydrate/fat macro labels. */
+.mealHistory .history-editButton,
+.mealHistory .history-deleteButton { font-weight: 800; }
+.mealHistory .history-mealMacros,
+.mealHistory .history-mealMacros span,
+.mealHistory .history-mealMacros b { font-weight: 800; }
