@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/meals', [MealLogController::class, 'index']);
     Route::post('/meals', [MealLogController::class, 'store']);
     Route::get('/meals/{mealLog}', [MealLogController::class, 'show']);
+    Route::put('/meals/{mealLog}', [MealLogController::class, 'update']);
     Route::delete('/meals/{mealLog}', [MealLogController::class, 'destroy']);
 
 

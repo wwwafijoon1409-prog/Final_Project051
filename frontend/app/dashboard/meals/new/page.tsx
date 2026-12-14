@@ -212,6 +212,7 @@ function calculateNutrition(nutrients: Nutrients, quantity: number): Nutrients {
 
 export default function NewMealPage() {
   const router = useRouter();
+  const [editMealId, setEditMealId] = useState<string | null>(null);
   const [foods, setFoods] = useState<Food[]>([]);
   const [selectedFoods, setSelectedFoods] = useState<SelectedFood[]>([]);
   const [mealType, setMealType] = useState("breakfast");
@@ -223,9 +224,19 @@ export default function NewMealPage() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarMonthOffset, setCalendarMonthOffset] = useState(0);
   const [loadingFoods, setLoadingFoods] = useState(true);
+  const [loadingMeal, setLoadingMeal] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    const requestedMealId = new URLSearchParams(window.location.search).get("edit");
+    if (requestedMealId && /^[0-9]+$/.test(requestedMealId)) {
+      // Read the edit intent from the browser URL after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setEditMealId(requestedMealId);
+    }
+  }, []);
 
   useEffect(() => {
     // Initialize client-side so the calendar date follows the visitor's local timezone.
@@ -273,6 +284,40 @@ export default function NewMealPage() {
     fetchDailyGoal();
     return () => { cancelled = true; };
   }, [todayIso]);
+
+  useEffect(() => {
+    if (!editMealId || loadingFoods || foods.length === 0) return;
+    const token = localStorage.getItem("smart_diet_token");
+    if (!token) {
+      router.replace("/auth/login");
+      return;
+    }
+    let cancelled = false;
+    async function loadMealForEditing() {
+      setLoadingMeal(true);
+      try {
+        const response = await fetch(`${API_URL}/meals/${editMealId}`, {
+          headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "دریافت وعده برای ویرایش ناموفق بود.");
+        const meal = result.data;
+        if (cancelled) return;
+        setMealType(meal.meal_type);
+        setMealDate(String(meal.meal_date).slice(0, 10));
+        setSelectedFoods((meal.items ?? []).map((item: { food_id: number; quantity_grams: number; food?: Food }) => {
+          const food = foods.find((entry) => entry.id === item.food_id) ?? item.food;
+          return food ? { food, quantity: Number(item.quantity_grams) } : null;
+        }).filter((item: SelectedFood | null): item is SelectedFood => item !== null));
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : "دریافت وعده برای ویرایش با خطا مواجه شد.");
+      } finally {
+        if (!cancelled) setLoadingMeal(false);
+      }
+    }
+    void loadMealForEditing();
+    return () => { cancelled = true; };
+  }, [editMealId, foods, loadingFoods, router]);
 
   const categoryOptions = useMemo(() => {
     const available = Array.from(new Set(foods.map((food) => getCategoryLabel(food.category?.name))));
@@ -348,8 +393,8 @@ export default function NewMealPage() {
 
     setSaving(true);
     try {
-      const response = await fetch(`${API_URL}/meals`, {
-        method: "POST",
+      const response = await fetch(`${API_URL}/meals${editMealId ? `/${editMealId}` : ""}`, {
+        method: editMealId ? "PUT" : "POST",
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
@@ -376,11 +421,11 @@ export default function NewMealPage() {
         }
         throw new Error(result.message || "ثبت وعده غذایی ناموفق بود.");
       }
-      setSuccess("وعده غذایی با موفقیت ثبت شد! 🎉");
+      setSuccess(editMealId ? "وعده غذایی با موفقیت ویرایش شد! 🎉" : "وعده غذایی با موفقیت ثبت شد! 🎉");
       setSelectedFoods([]);
       setSearch("");
       setTimeout(() => {
-        router.push("/dashboard");
+        router.push(editMealId ? "/dashboard/meals/history" : "/dashboard");
         router.refresh();
       }, 1000);
     } catch (err) {
@@ -408,7 +453,7 @@ export default function NewMealPage() {
             <Image src="/meal-foods/meal-header.jpg" alt="" width={640} height={960} priority />
           </div>
           <div className="mealBuilder__heroCopy">
-            <h1>ثبت وعده غذایی</h1>
+            <h1>{editMealId ? "ویرایش وعده غذایی" : "ثبت وعده غذایی"}</h1>
             <p>آنچه خوردی را ثبت کن و سبک زندگی سالمی بساز.</p>
             <span className="mealBuilder__goalPill"><span aria-hidden="true">◷</span>هدف امروز: <strong>{dailyCalorieGoal ? formatNumber(dailyCalorieGoal) : "—"}</strong> کالری</span>
           </div>
@@ -529,8 +574,8 @@ export default function NewMealPage() {
               </div>
             </div>
 
-            <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || selectedFoods.length === 0}>
-              {saving ? "در حال ثبت وعده…" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
+            <button type="button" className="mealBuilder__saveButton" onClick={handleSubmit} disabled={saving || loadingMeal || selectedFoods.length === 0}>
+              {saving ? (editMealId ? "در حال ذخیره ویرایش…" : "در حال ثبت وعده…") : loadingMeal ? "در حال دریافت وعده…" : editMealId ? "ذخیره تغییرات وعده" : "ثبت نهایی وعده غذایی"}<span aria-hidden="true">✓</span>
             </button>
           </section>
         </aside>

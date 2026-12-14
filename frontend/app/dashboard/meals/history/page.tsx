@@ -25,7 +25,7 @@ interface Meal {
 type Totals = { calories: number; protein: number; carbohydrates: number; fat: number };
 type WeekDay = { iso: string; weekday: string; day: string };
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/auth-api";
 const mealTypeLabels: Record<string, string> = {
   breakfast: "صبحانه",
   morning_snack: "میان‌وعده صبح",
@@ -149,7 +149,7 @@ function calorieRingGradient(segments: { value: number; color: string }[], total
 }
 function mealIcon(type: string) {
   if (type === "breakfast") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 13a5 5 0 0 1 10 0M3 14h18M7 18h10M12 2.5v2M5.4 5.4l1.4 1.4m10.4-1.4-1.4 1.4M2.5 10h2m15 0h2" /></svg>;
-  if (type === "lunch") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11.5h16a8 8 0 0 1-16 0Z" /><path d="M3.5 11.5h17M12.4 10.4c1.1-3.6 2.8-6.1 5.8-8M15.2 7.2c1.4-2.3 3.7-3 5.3-2.7-.4 2.2-2 3.4-4.5 3.8M13.8 8.1c-.7-2.2-2.5-3.1-4.2-3 .1 2 1.3 3.4 3.5 4" /></svg>;
+  if (type === "lunch") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10.5h16c-.4 5-3.3 8-8 8s-7.6-3-8-8Z" /><path d="M4 10.5h16M5.2 10.5c1.4-3.3 3.6-5 6.3-5 2.2 0 3.7 1.3 4.5 3.2M15 8.8 20.3 2M17 9.2 21.5 5.3" /></svg>;
   if (type === "dinner") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19.2 15.1A7.8 7.8 0 0 1 8.9 4.8a7.9 7.9 0 1 0 10.3 10.3Z" /><path d="M17.5 3.5v3m-1.5-1.5h3M20.5 10v2m-1-1h2" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19.2 15.1A7.8 7.8 0 0 1 8.9 4.8a7.9 7.9 0 1 0 10.3 10.3Z" /><path d="M18 4v3m-1.5-1.5h3" /></svg>;
 }
@@ -309,7 +309,7 @@ export default function MealHistoryPage() {
                 <div className="history-mealName"><strong>{mealTypeLabels[meal.meal_type] || meal.meal_type}</strong><small>{time} · {faNumber(totals.calories)} کیلوکالری</small></div>
                 <div className="history-mealMacros"><span>پروتئین: <b>{faNumber(totals.protein, 1)} گرم</b></span><span>کربوهیدرات: <b>{faNumber(totals.carbohydrates, 1)} گرم</b></span><span>چربی: <b>{faNumber(totals.fat, 1)} گرم</b></span></div>
                 <div className="history-mealActions">
-                  <button type="button" className="history-editButton" aria-label={`ویرایش وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>ویرایش</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg></button>
+                  <button type="button" className="history-editButton" onClick={() => router.push(`/dashboard/meals/new?edit=${meal.id}`)} aria-label={`ویرایش وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>ویرایش</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg></button>
                   <button type="button" className="history-deleteButton" onClick={() => deleteMeal(meal.id)} aria-label={`حذف وعدهٔ ${mealTypeLabels[meal.meal_type] || meal.meal_type}`}><span>حذف وعده</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4.8h6V7m-9 0 .9 12.3c.1 1 1 1.7 2 1.7h6.2c1 0 1.9-.7 2-1.7L18 7M10 11v6m4-6v6" /></svg></button>
                 </div>
               </header>
