@@ -148,8 +148,8 @@ function calorieRingGradient(segments: { value: number; color: string }[], total
   return `conic-gradient(${stops.join(", ")})`;
 }
 function mealIcon(type: string) {
-  if (type === "breakfast") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>;
-  if (type === "lunch") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 13h16c-.6 4.1-3.4 6.2-8 6.2S4.6 17.1 4 13Z" /><path d="M3 13h18M11 10c1.1-2.8 3.2-4.1 6.2-4.1-.2 2.9-1.6 5.1-4.8 6M14 11c1.8-1.8 3.7-2.3 6-1.8" /></svg>;
+  if (type === "breakfast") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 13a5 5 0 0 1 10 0M3 14h18M7 18h10M12 2.5v2M5.4 5.4l1.4 1.4m10.4-1.4-1.4 1.4M2.5 10h2m15 0h2" /></svg>;
+  if (type === "lunch") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11.5h16a8 8 0 0 1-16 0Z" /><path d="M3.5 11.5h17M12.4 10.4c1.1-3.6 2.8-6.1 5.8-8M15.2 7.2c1.4-2.3 3.7-3 5.3-2.7-.4 2.2-2 3.4-4.5 3.8M13.8 8.1c-.7-2.2-2.5-3.1-4.2-3 .1 2 1.3 3.4 3.5 4" /></svg>;
   if (type === "dinner") return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19.2 15.1A7.8 7.8 0 0 1 8.9 4.8a7.9 7.9 0 1 0 10.3 10.3Z" /><path d="M17.5 3.5v3m-1.5-1.5h3M20.5 10v2m-1-1h2" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M19.2 15.1A7.8 7.8 0 0 1 8.9 4.8a7.9 7.9 0 1 0 10.3 10.3Z" /><path d="M18 4v3m-1.5-1.5h3" /></svg>;
 }

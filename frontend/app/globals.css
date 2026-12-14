@@ -1908,3 +1908,4 @@ a { color: inherit; text-decoration: none; }
   .mealHistory .history-foodItem { min-width: 120px; }
   .mealHistory .history-foodPhoto, .mealHistory .history-foodFallback { width: 38px; height: 38px; flex-basis: 38px; }
 }
+.history-backButton > span { order: 2; }
