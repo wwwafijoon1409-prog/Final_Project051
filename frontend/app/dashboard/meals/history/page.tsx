@@ -240,7 +240,7 @@ export default function MealHistoryPage() {
   const proteinPct = (dailyTotals.protein / macroTotal) * 100;
   const carbsPct = (dailyTotals.carbohydrates / macroTotal) * 100;
   const selectedDateObject = parseLocalDate(selectedDate || todayDate);
-  const selectedJalali = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(selectedDateObject);
+  const selectedJalali = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "long", year: "numeric" }).format(selectedDateObject);
   const selectedGregorianMonthYear = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(selectedDateObject);
   const monthLabel = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" }).format(selectedDateObject);
 
@@ -296,7 +296,7 @@ export default function MealHistoryPage() {
 
       <div className="history-contentGrid">
         <section className="history-mealsColumn" aria-label="وعده‌های ثبت‌شده">
-          <div className="history-sectionTitle"><div><h1>وعده‌های ثبت‌شده امروز</h1><span>{selectedJalali}</span></div><small>{faNumber(dateMeals.length)} وعده</small></div>
+          <div className="history-sectionTitle"><div><h1>وعده‌های ثبت‌شده امروز <span>({selectedJalali})</span></h1></div><small>{faNumber(dateMeals.length)} وعده</small></div>
           {loading && <div className="history-stateCard">در حال دریافت اطلاعات…</div>}
           {!loading && error && <div className="history-stateCard is-error"><p>{error}</p><button type="button" onClick={fetchMeals}>تلاش دوباره</button></div>}
           {!loading && !error && visibleMeals.length === 0 && <div className="history-stateCard"><span aria-hidden="true">🍽️</span><strong>{dateMeals.length ? "برای این دسته وعده‌ای نیست" : "وعده‌ای برای این تاریخ ثبت نشده است"}</strong><p>می‌توانید یک وعدهٔ غذایی جدید ثبت کنید.</p><button type="button" onClick={() => router.push("/dashboard/meals/new")}>ثبت وعده جدید</button></div>}
