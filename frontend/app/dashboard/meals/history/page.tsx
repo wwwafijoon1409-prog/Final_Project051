@@ -23,7 +23,7 @@ interface Meal {
 }
 
 type Totals = { calories: number; protein: number; carbohydrates: number; fat: number };
-type WeekDay = { iso: string; weekday: string; day: string };
+type WeekDay = { iso: string; weekday: string; day: string; month: string };
 
 const API_URL = "/auth-api";
 const mealTypeLabels: Record<string, string> = {
@@ -99,6 +99,7 @@ function getWeekDays(selectedDate: string): WeekDay[] {
       iso: isoDate(day),
       weekday: new Intl.DateTimeFormat("fa-IR", { weekday: "short" }).format(day),
       day: new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" }).format(day),
+      month: new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long" }).format(day),
     };
   });
 }
@@ -262,7 +263,7 @@ export default function MealHistoryPage() {
             <div className="history-pickerGrid">{Array.from({ length: pickerCalendar.offset }, (_, index) => <span className="history-pickerBlank" key={`blank-${index}`} />)}{pickerCalendar.days.map((day) => <button type="button" key={day.iso} className={selectedDate === day.iso ? "is-selected" : ""} aria-pressed={selectedDate === day.iso} onClick={() => { setSelectedDate(day.iso); setDatePickerOpen(false); }}>{day.day}</button>)}</div>
           </div>}
           <div className="history-weekStrip" role="group" aria-label="انتخاب روز">
-            {weekDays.map((day) => <button type="button" key={day.iso} className={selectedDate === day.iso ? "is-selected" : ""} onClick={() => setSelectedDate(day.iso)} aria-pressed={selectedDate === day.iso}><small>{day.weekday}</small><strong>{day.day}</strong>{day.iso === todayDate && <i />}</button>)}
+            {weekDays.map((day) => <button type="button" key={day.iso} className={`${selectedDate === day.iso ? "is-selected" : ""}${day.iso === todayDate ? " is-today" : ""}`} onClick={() => setSelectedDate(day.iso)} aria-pressed={selectedDate === day.iso} aria-label={day.iso === todayDate ? `امروز، ${day.day} ${day.month}` : `${day.weekday} ${day.day} ${day.month}`}><small>{day.iso === todayDate ? "امروز" : day.weekday}</small><strong>{day.iso === todayDate ? <><span>{day.day}</span><span>{day.month}</span></> : day.day}</strong>{day.iso === todayDate && <i />}</button>)}
           </div>
         </article>
 

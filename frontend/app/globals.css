@@ -1909,3 +1909,23 @@ a { color: inherit; text-decoration: none; }
   .mealHistory .history-foodPhoto, .mealHistory .history-foodFallback { width: 38px; height: 38px; flex-basis: 38px; }
 }
 .history-backButton > span { order: 2; }
+
+/* Clearer gray details inside logged meal cards. */
+.mealHistory .history-mealName small,
+.mealHistory .history-foodItem small,
+.mealHistory .history-note { font-size: 12px; }
+.mealHistory .history-mealMacros { font-size: 11px; }
+.mealHistory .history-mealMacros b { font-size: 11px; }
+.mealHistory .history-weekStrip button.is-today strong { display: inline-flex; align-items: baseline; gap: 3px; font-size: 10px; }
+.mealHistory .history-weekStrip button.is-today strong span + span { font-size: 9px; }
+.mealHistory .history-weekStrip button.is-today:not(.is-selected) small { color: #71922f; font-weight: 700; }
+@media (max-width: 540px) {
+  .mealHistory .history-mealName small,
+  .mealHistory .history-foodItem small,
+  .mealHistory .history-note { font-size: 10px; }
+  .mealHistory .history-mealMacros,
+  .mealHistory .history-mealMacros b { font-size: 9px; }
+  .mealHistory .history-mealMacros { flex-wrap: wrap; white-space: normal; }
+  .mealHistory .history-weekStrip button.is-today strong { gap: 2px; font-size: 9px; }
+  .mealHistory .history-weekStrip button.is-today strong span + span { font-size: 8px; }
+}
