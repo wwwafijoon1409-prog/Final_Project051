@@ -189,10 +189,10 @@ export default function GoalsPage() {
           <p>با تعیین دقیق اهداف تغذیه‌ای، میزان مصرف روزانهٔ خود را با مقادیر هدف مقایسه کنید و روند تغذیهٔ خود را هوشمندانه مدیریت کنید.</p>
           <div className="goals-heroTags">
             <button type="button" className="goals-calculateButton" onClick={() => document.getElementById("target_calories")?.focus()}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>محاسبه بر اساس وزن و فعالیت</button>
-            <button type="button" className="goals-selectedMode" aria-label={`هدف انتخاب‌شده: ${goalModeLabels[selectedGoalMode]}`} aria-pressed="true">هدف: {goalModeLabels[selectedGoalMode]}</button>
+            <span className="goals-selectedMode" role="status" aria-label={`هدف انتخاب‌شده: ${goalModeLabels[selectedGoalMode]}`}>هدف: {goalModeLabels[selectedGoalMode]}</span>
             <span className="goals-methodDivider" aria-hidden="true" />
             <div className="goals-modeGroup" role="group" aria-label="انتخاب هدف وزنی">
-              {Object.entries(goalModeLabels).filter(([mode]) => mode !== selectedGoalMode).map(([mode, label]) => <button type="button" key={mode} aria-pressed="false" onClick={() => setSelectedGoalMode(mode)}>{label}</button>)}
+              {Object.entries(goalModeLabels).map(([mode, label]) => <button type="button" key={mode} className={selectedGoalMode === mode ? "is-selected" : ""} aria-pressed={selectedGoalMode === mode} onClick={() => setSelectedGoalMode(mode)}>{label}</button>)}
             </div>
           </div>
         </div>
