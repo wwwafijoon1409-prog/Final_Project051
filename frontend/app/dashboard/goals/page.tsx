@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 interface DailyGoals {
@@ -48,21 +49,7 @@ function getLocalDate() {
 }
 
 function TargetIllustration() {
-  return (
-    <svg className="goals-heroIllustration" viewBox="0 0 120 112" role="img" aria-label="هدف تغذیه روزانه">
-      <path d="m15 31 3 6 6 2-6 3-3 6-2-6-6-3 6-2 2-6Zm83-18 2 4 5 2-5 2-2 5-2-5-5-2 5-2 2-4Z" fill="#f6c84a" />
-      <circle cx="51" cy="59" r="35" fill="#fff" stroke="#29333d" strokeWidth="2" />
-      <circle cx="51" cy="59" r="26" fill="#f07368" stroke="#29333d" strokeWidth="2" />
-      <circle cx="51" cy="59" r="17" fill="#fff" stroke="#29333d" strokeWidth="2" />
-      <circle cx="51" cy="59" r="8" fill="#f6cf4b" stroke="#29333d" strokeWidth="2" />
-      <path d="m49 59 37-39 7 7-39 37" fill="#f7c34e" stroke="#29333d" strokeWidth="2" strokeLinejoin="round" />
-      <path d="m85 23 7-7 8 8-7 7" fill="#f07368" stroke="#29333d" strokeWidth="2" />
-      <path d="m90 20 11-11 5 5-11 11" fill="#e5a93e" stroke="#29333d" strokeWidth="2" />
-      <path d="M74 76h34l-5 25H79l-5-25Z" fill="#9dd851" stroke="#29333d" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M71 75h40v7H73l-2-7Zm16 9h7" fill="none" stroke="#29333d" strokeWidth="2" strokeLinecap="round" />
-      <path d="m87 73 5-6 5 6" fill="none" stroke="#4f8b43" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <Image className="goals-heroIllustration" src="/goals-target-reference.png" width={238} height={215} alt="" aria-hidden="true" priority />;
 }
 
 function GoalIcon({ kind }: { kind: string }) {
@@ -79,6 +66,7 @@ export default function GoalsPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [selectedGoalMode, setSelectedGoalMode] = useState("maintain");
 
   async function fetchGoals() {
     setLoading(true);
@@ -198,11 +186,11 @@ export default function GoalsPage() {
         <div className="goals-heroCopy">
           <h1 id="goals-title">تنظیم اهداف روزانه</h1>
           <p>با تعیین دقیق اهداف تغذیه‌ای، میزان مصرف روزانهٔ خود را با مقادیر هدف مقایسه کنید و روند تغذیهٔ خود را هوشمندانه مدیریت کنید.</p>
-          <div className="goals-heroTags" aria-label="اطلاعات تنظیم هدف">
-            <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>تنظیم بر اساس نیاز شما</span>
-            <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>هدف کالری روزانه</span>
-            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14 8 9l3 3 6-7M12 5h5v5"/></svg>مقادیر قابل تنظیم</span>
-            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 6 5 5 3-3 6 7M12 15h5v-5"/></svg>ثبت تغییرات</span>
+          <div className="goals-heroTags" role="group" aria-label="روش تنظیم هدف">
+            <button type="button" className={selectedGoalMode === "calculator" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "calculator"} onClick={() => setSelectedGoalMode("calculator")}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>محاسبه بر اساس وزن و فعالیت</button>
+            <button type="button" className={selectedGoalMode === "maintain" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "maintain"} onClick={() => setSelectedGoalMode("maintain")}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>هدف: تثبیت وزن</button>
+            <button type="button" className={selectedGoalMode === "gain" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "gain"} onClick={() => setSelectedGoalMode("gain")}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14 8 9l3 3 6-7M12 5h5v5"/></svg>افزایش حجم</button>
+            <button type="button" className={selectedGoalMode === "loss" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "loss"} onClick={() => setSelectedGoalMode("loss")}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 6 5 5 3-3 6 7M12 15h5v-5"/></svg>کاهش وزن</button>
           </div>
         </div>
         <button type="button" className="goals-backButton" onClick={() => router.push("/dashboard")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>بازگشت به داشبورد</button>
