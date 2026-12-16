@@ -2066,15 +2066,22 @@ a { color: inherit; text-decoration: none; }
 .goals-heroCopy { min-width: 0; flex: 1; }
 .goals-heroCopy h1 { margin: 0; color: #202a2d; font-size: 19px; font-weight: 800; }
 .goals-heroCopy p { max-width: 570px; margin: 4px 0 9px; color: #596864; font-size: 12px; line-height: 1.75; }
-.goals-heroTags { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
-.goals-heroTags > button { min-height: 27px; display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; border: 1px solid rgba(94, 124, 91, .08); border-radius: 99px; color: #45524f; background: rgba(255,255,255,.7); font: inherit; font-size: 10px; font-weight: 600; white-space: nowrap; direction: rtl; outline: none; filter: none; transform: none; transition: border-color .16s ease, background-color .16s ease, color .16s ease; }
-.goals-heroTags > button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.goals-heroTags > button.is-selected { border-color: #68934b; color: #455d39; background: rgba(255,255,255,.2); box-shadow: 0 0 0 1px rgba(104,147,75,.12); }
-.goals-heroTags > button:hover { border-color: #8eb96e; color: #405b35; background: rgba(255,255,255,.9); outline: none; filter: none; transform: none; }
-.goals-heroTags > button:focus-visible { outline: 2px solid #6d9d50; outline-offset: 2px; }
-.goals-heroTags > button:nth-child(3) { color: #526b36; }
-.goals-backButton { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(90, 115, 79, .34); border-radius: 11px; color: #28332f; background: rgba(255,255,255,.24); font-size: 11px; font-weight: 700; white-space: nowrap; }
-.goals-backButton svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.goals-heroTags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; direction: ltr; }
+.goals-heroTags button { min-height: 27px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; border: 1px solid rgba(94, 124, 91, .08); border-radius: 99px; color: #45524f; background: rgba(255,255,255,.7); font: inherit; font-size: 10px; font-weight: 600; white-space: nowrap; direction: rtl; outline: none; filter: none; transform: none; transition: border-color .16s ease, background-color .16s ease, color .16s ease; }
+.goals-heroTags button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.goals-heroTags .goals-calculateButton { color: #45524f; background: rgba(255,255,255,.7); }
+.goals-heroTags .goals-calculateButton:hover { border-color: #8eb96e; background: rgba(255,255,255,.9); outline: none; filter: none; transform: none; }
+.goals-methodDivider { width: 1px; height: 25px; margin: 0 3px; background: rgba(76, 94, 82, .22); }
+.goals-modeGroup { display: inline-flex; align-items: center; gap: 5px; direction: rtl; }
+.goals-modeLabel { margin-inline-start: 2px; color: #52615b; font-size: 10px; font-weight: 700; }
+.goals-heroTags .goals-modeGroup button { border-color: rgba(94,124,91,.12); background: rgba(255,255,255,.72); }
+.goals-heroTags .goals-modeGroup button.is-selected,
+.goals-heroTags .goals-modeGroup button.is-selected:hover { border-color: #4f9134; color: #fff; background: #4f9134; box-shadow: 0 2px 6px rgba(62,126,44,.2); }
+.goals-heroTags .goals-modeGroup button:not(.is-selected):hover { border-color: #8eb96e; color: #405b35; background: rgba(255,255,255,.95); outline: none; filter: none; transform: none; }
+.goals-heroTags .goals-modeGroup button:focus-visible { outline: 2px solid #6d9d50; outline-offset: 2px; }
+.goals-backButton { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(90, 115, 79, .34); border-radius: 11px; color: #28332f; background: rgba(255,255,255,.24); font-size: 11px; font-weight: 700; white-space: nowrap; direction: ltr; }
+.goals-backButton svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.goals-backButton > span { direction: rtl; }
 .goals-backButton:hover { background: rgba(255,255,255,.58); border-color: #789847; }
 .goals-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 33%); align-items: start; gap: 16px; direction: ltr; }
 .goals-editor, .goals-sideCard, .goals-loading { min-width: 0; border: 1px solid #e4e9e4; border-radius: 18px; background: var(--surface, #fff); box-shadow: 0 3px 12px rgba(37,44,54,.035); }
@@ -2166,7 +2173,7 @@ a { color: inherit; text-decoration: none; }
   .goals-heroIllustration { width: 76px; height: 80px; flex-basis: 76px; }
   .goals-heroCopy h1 { font-size: 16px; }
   .goals-heroCopy p { font-size: 11px; }
-  .goals-heroTags > button { min-height: 25px; padding-inline: 8px; font-size: 9px; }
+  .goals-heroTags button { min-height: 25px; padding-inline: 8px; font-size: 9px; }
   .goals-backButton { min-height: 36px; padding-inline: 9px; font-size: 9px; }
   .goals-layout { grid-template-columns: 1fr; }
   .goals-aside { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -2177,8 +2184,9 @@ a { color: inherit; text-decoration: none; }
   .goals-heroCopy h1 { font-size: 14px; }
   .goals-heroCopy p { margin-bottom: 7px; font-size: 10px; line-height: 1.6; }
   .goals-heroTags { gap: 4px; }
-  .goals-heroTags > button { min-height: 22px; gap: 3px; padding-inline: 6px; font-size: 8px; }
-  .goals-heroTags > button svg { width: 12px; height: 12px; }
+  .goals-heroTags button { min-height: 22px; gap: 3px; padding-inline: 6px; font-size: 8px; }
+  .goals-heroTags button svg { width: 12px; height: 12px; }
+  .goals-methodDivider { width: 100%; height: 1px; margin: 1px 0; }
   .goals-backButton { grid-column: 2; width: max-content; min-height: 30px; }
   .goals-editor { padding: 8px; }
   .goals-fieldGrid { grid-template-columns: 1fr; gap: 8px; }

@@ -186,14 +186,18 @@ export default function GoalsPage() {
         <div className="goals-heroCopy">
           <h1 id="goals-title">تنظیم اهداف روزانه</h1>
           <p>با تعیین دقیق اهداف تغذیه‌ای، میزان مصرف روزانهٔ خود را با مقادیر هدف مقایسه کنید و روند تغذیهٔ خود را هوشمندانه مدیریت کنید.</p>
-          <div className="goals-heroTags" role="group" aria-label="روش تنظیم هدف">
-            <button type="button" className={selectedGoalMode === "calculator" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "calculator"} onClick={() => setSelectedGoalMode("calculator")}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>محاسبه بر اساس وزن و فعالیت</button>
-            <button type="button" className={selectedGoalMode === "maintain" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "maintain"} onClick={() => setSelectedGoalMode("maintain")}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>هدف: تثبیت وزن</button>
-            <button type="button" className={selectedGoalMode === "gain" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "gain"} onClick={() => setSelectedGoalMode("gain")}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14 8 9l3 3 6-7M12 5h5v5"/></svg>افزایش حجم</button>
-            <button type="button" className={selectedGoalMode === "loss" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "loss"} onClick={() => setSelectedGoalMode("loss")}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 6 5 5 3-3 6 7M12 15h5v-5"/></svg>کاهش وزن</button>
+          <div className="goals-heroTags">
+            <button type="button" className="goals-calculateButton" onClick={() => document.getElementById("target_calories")?.focus()}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>محاسبه بر اساس وزن و فعالیت</button>
+            <span className="goals-methodDivider" aria-hidden="true" />
+            <div className="goals-modeGroup" role="group" aria-label="نوع هدف وزنی">
+              <span className="goals-modeLabel">هدف:</span>
+              <button type="button" className={selectedGoalMode === "maintain" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "maintain"} onClick={() => setSelectedGoalMode("maintain")}>تثبیت وزن</button>
+              <button type="button" className={selectedGoalMode === "gain" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "gain"} onClick={() => setSelectedGoalMode("gain")}>افزایش حجم</button>
+              <button type="button" className={selectedGoalMode === "loss" ? "is-selected" : ""} aria-pressed={selectedGoalMode === "loss"} onClick={() => setSelectedGoalMode("loss")}>کاهش وزن</button>
+            </div>
           </div>
         </div>
-        <button type="button" className="goals-backButton" onClick={() => router.push("/dashboard")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>بازگشت به داشبورد</button>
+        <button type="button" className="goals-backButton" onClick={() => router.push("/dashboard")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg><span>بازگشت به داشبورد</span></button>
       </section>
 
       {error && <div className="goals-notice is-error" role="alert">{error}</div>}
@@ -214,7 +218,7 @@ export default function GoalsPage() {
                     </header>
                     <div className="goal-inputRow">
                       <label className="goal-numberInput">
-                        <input type="number" min="0" step="any" value={value} onChange={(event) => handleChange(field.key, event.target.value)} aria-label={`${field.title} هدف روزانه`} required />
+                        <input id={field.kind === "calories" ? "target_calories" : undefined} type="number" min="0" step="any" value={value} onChange={(event) => handleChange(field.key, event.target.value)} aria-label={`${field.title} هدف روزانه`} required />
                         <span>{field.unit}</span>
                       </label>
                       {field.kind === "calories" ? (
