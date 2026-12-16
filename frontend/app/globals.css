@@ -2073,12 +2073,12 @@ a { color: inherit; text-decoration: none; }
 .goals-heroTags .goals-calculateButton:hover { border-color: #8eb96e; background: rgba(255,255,255,.9); outline: none; filter: none; transform: none; }
 .goals-methodDivider { width: 1px; height: 25px; margin: 0 3px; background: rgba(76, 94, 82, .22); }
 .goals-modeGroup { display: inline-flex; align-items: center; gap: 5px; direction: rtl; }
-.goals-modeLabel { margin-inline-start: 2px; color: #52615b; font-size: 10px; font-weight: 700; }
-.goals-heroTags .goals-modeGroup button { border-color: rgba(94,124,91,.12); background: rgba(255,255,255,.72); }
-.goals-heroTags .goals-modeGroup button.is-selected,
-.goals-heroTags .goals-modeGroup button.is-selected:hover { border-color: #4f9134; color: #fff; background: #4f9134; box-shadow: 0 2px 6px rgba(62,126,44,.2); }
-.goals-heroTags .goals-modeGroup button:not(.is-selected):hover { border-color: #8eb96e; color: #405b35; background: rgba(255,255,255,.95); outline: none; filter: none; transform: none; }
-.goals-heroTags .goals-modeGroup button:focus-visible { outline: 2px solid #6d9d50; outline-offset: 2px; }
+.goals-heroTags .goals-modeGroup button { border-color: rgba(94,124,91,.12); background: rgba(255,255,255,.82); }
+.goals-heroTags .goals-selectedMode,
+.goals-heroTags .goals-selectedMode:hover { border-color: #4f9134; color: #fff; background: #4f9134; box-shadow: 0 2px 6px rgba(62,126,44,.2); }
+.goals-heroTags .goals-modeGroup button:hover { border-color: #8eb96e; color: #405b35; background: rgba(255,255,255,.95); outline: none; filter: none; transform: none; }
+.goals-heroTags .goals-modeGroup button:focus-visible,
+.goals-heroTags .goals-selectedMode:focus-visible { outline: 2px solid #6d9d50; outline-offset: 2px; }
 .goals-backButton { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(90, 115, 79, .34); border-radius: 11px; color: #28332f; background: rgba(255,255,255,.24); font-size: 11px; font-weight: 700; white-space: nowrap; direction: ltr; }
 .goals-backButton svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .goals-backButton > span { direction: rtl; }
