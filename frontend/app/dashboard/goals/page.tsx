@@ -258,9 +258,9 @@ export default function GoalsPage() {
               <h2>توزیع درشت‌مغذی‌ها (ماکروها)</h2>
               <div className="goals-macroChartArea">
                 <div className="goals-macroNotes">
-                  <div><strong>کربوهیدرات</strong><span>{numberFormat.format(goals.target_carbohydrates)} گرم · {Math.round(carbsPct)}٪</span></div>
-                  <div><strong>چربی</strong><span>{numberFormat.format(goals.target_fat)} گرم · {Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span></div>
-                  <div><strong>پروتئین</strong><span>{numberFormat.format(goals.target_protein)} گرم · {Math.round(proteinPct)}٪</span></div>
+                  <div className="macro-carbs"><strong><i aria-hidden="true"/>کربوهیدرات</strong><span>{numberFormat.format(goals.target_carbohydrates)} گرم · {numberFormat.format(Math.round(carbsPct))}٪</span></div>
+                  <div className="macro-fat"><strong><i aria-hidden="true"/>چربی</strong><span>{numberFormat.format(goals.target_fat)} گرم · {numberFormat.format(Math.round(fatPct))}٪</span></div>
+                  <div className="macro-protein"><strong><i aria-hidden="true"/>پروتئین</strong><span>{numberFormat.format(goals.target_protein)} گرم · {numberFormat.format(Math.round(proteinPct))}٪</span></div>
                 </div>
                 <div className="goals-donut" style={macroDonut} role="img" aria-label={`توزیع اهداف: کربوهیدرات ${numberFormat.format(Math.round(carbsPct))} درصد، چربی ${numberFormat.format(Math.round(fatPct))} درصد، پروتئین ${numberFormat.format(Math.round(proteinPct))} درصد`}>
                   <div><strong>{numberFormat.format(goals.target_calories)}</strong><small>kcal روزانه</small></div>
