@@ -21,6 +21,12 @@ const defaultGoals: DailyGoals = {
 };
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
 
+function getDonutLabelPoint(offset: number, size: number) {
+  const angle = (offset + size / 2) * 3.6 - 90;
+  const radians = (angle * Math.PI) / 180;
+  return { x: 60 + 43 * Math.cos(radians), y: 60 + 43 * Math.sin(radians) };
+}
+
 type ApiResponse = { success?: boolean; message?: string; data?: unknown };
 
 async function readApiResponse(response: Response): Promise<ApiResponse> {
@@ -173,7 +179,11 @@ export default function GoalsPage() {
   const macroEnergyTotal = macroEnergy.protein + macroEnergy.carbohydrates + macroEnergy.fat || 1;
   const proteinPct = (macroEnergy.protein / macroEnergyTotal) * 100;
   const carbsPct = (macroEnergy.carbohydrates / macroEnergyTotal) * 100;
-  const macroDonut = { background: `conic-gradient(#55b9c8 0 ${carbsPct}%, #f1b93f ${carbsPct}% ${carbsPct + (macroEnergy.fat / macroEnergyTotal) * 100}%, #a3d942 ${carbsPct + (macroEnergy.fat / macroEnergyTotal) * 100}% 100%)` };
+  const fatPct = (macroEnergy.fat / macroEnergyTotal) * 100;
+  const fatLabelPoint = getDonutLabelPoint(0, fatPct);
+  const proteinLabelPoint = getDonutLabelPoint(fatPct, proteinPct);
+  const carbsLabelPoint = getDonutLabelPoint(fatPct + proteinPct, carbsPct);
+  const macroDonut = { background: `conic-gradient(#f1b93f 0 ${fatPct}%, #a3d942 ${fatPct}% ${fatPct + proteinPct}%, #55b9c8 ${fatPct + proteinPct}% 100%)` };
   const goalFields = [
     { key: "target_calories" as const, title: "کالری روزانه", unit: "کیلوکالری", kind: "calories", description: "میزان انرژی مورد نیاز روزانه", min: 1200, max: 3500, step: 50, tone: "calorie" },
     { key: "target_protein" as const, title: "پروتئین", unit: "گرم", kind: "protein", description: "هدف مصرف پروتئین روزانه", min: 0, max: 250, step: 5, tone: "protein" },
@@ -255,8 +265,13 @@ export default function GoalsPage() {
                   <div><strong>چربی</strong><span>{numberFormat.format(goals.target_fat)} گرم · {Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span></div>
                   <div><strong>پروتئین</strong><span>{numberFormat.format(goals.target_protein)} گرم · {Math.round(proteinPct)}٪</span></div>
                 </div>
-                <div className="goals-donut" style={macroDonut} role="img" aria-label={`توزیع اهداف: کربوهیدرات ${Math.round(carbsPct)} درصد، چربی ${Math.round((macroEnergy.fat / macroEnergyTotal) * 100)} درصد، پروتئین ${Math.round(proteinPct)} درصد`}>
+                <div className="goals-donut" style={macroDonut} role="img" aria-label={`توزیع اهداف: کربوهیدرات ${Math.round(carbsPct)} درصد، چربی ${Math.round(fatPct)} درصد، پروتئین ${Math.round(proteinPct)} درصد`}>
                   <div><strong>{numberFormat.format(goals.target_calories)}</strong><small>kcal روزانه</small></div>
+                  <svg className="goals-donutLabels" viewBox="0 0 120 120" aria-hidden="true">
+                    <text x={carbsLabelPoint.x} y={carbsLabelPoint.y}>{Math.round(carbsPct)}٪</text>
+                    <text x={fatLabelPoint.x} y={fatLabelPoint.y}>{Math.round(fatPct)}٪</text>
+                    <text x={proteinLabelPoint.x} y={proteinLabelPoint.y}>{Math.round(proteinPct)}٪</text>
+                  </svg>
                 </div>
                 <div className="goals-macroPercentages"><span>{Math.round(carbsPct)}٪</span><span>{Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span><span>{Math.round(proteinPct)}٪</span></div>
               </div>

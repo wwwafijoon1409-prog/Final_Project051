@@ -2195,3 +2195,8 @@ a { color: inherit; text-decoration: none; }
 .goal-fieldCard.tone-protein .goal-fieldIcon svg { fill: #f2c24c; stroke: #8f6727; }
 .goal-fieldCard.tone-carbs .goal-fieldIcon svg { fill: #d9ad65; stroke: #8d7044; }
 .goal-fieldCard.tone-fat .goal-fieldIcon svg { fill: #87b945; stroke: #527f32; }
+
+.goals-donut { position: relative; }
+.goals-donut > div { position: relative; z-index: 1; }
+.goals-donutLabels { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.goals-donutLabels text { fill: #253039; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
