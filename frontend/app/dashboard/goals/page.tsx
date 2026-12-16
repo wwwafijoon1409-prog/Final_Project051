@@ -21,6 +21,21 @@ const defaultGoals: DailyGoals = {
 };
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
 
+type ApiResponse = { success?: boolean; message?: string; data?: unknown };
+
+async function readApiResponse(response: Response): Promise<ApiResponse> {
+  const body = await response.text();
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw new Error(`پاسخ سرور JSON نیست (کد ${response.status}). اتصال بک‌اند یا آدرس API را بررسی کنید.`);
+  }
+  try {
+    return JSON.parse(body) as ApiResponse;
+  } catch {
+    throw new Error(`پاسخ سرور JSON معتبر نیست (کد ${response.status}).`);
+  }
+}
+
 function getLocalDate() {
   const today = new Date();
   return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
@@ -72,19 +87,20 @@ export default function GoalsPage() {
         method: "GET",
         headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
       });
-      const result = await response.json();
+      const result = await readApiResponse(response);
       if (!response.ok) throw new Error(result.message || "دریافت اهداف ناموفق بود.");
       let goalData = result.data;
       if (Array.isArray(goalData)) goalData = goalData.length > 0 ? goalData[0] : null;
-      if (goalData?.data && Array.isArray(goalData.data)) goalData = goalData.data[0] || null;
-      if (goalData) {
+      if (goalData && typeof goalData === "object" && "data" in goalData && Array.isArray(goalData.data)) goalData = goalData.data[0] || null;
+      if (goalData && typeof goalData === "object") {
+        const savedGoal = goalData as Partial<DailyGoals>;
         setGoals({
-          target_calories: Number(goalData.target_calories ?? 2000),
-          target_protein: Number(goalData.target_protein ?? 100),
-          target_carbohydrates: Number(goalData.target_carbohydrates ?? 250),
-          target_fat: Number(goalData.target_fat ?? 65),
-          start_date: goalData.start_date,
-          end_date: goalData.end_date,
+          target_calories: Number(savedGoal.target_calories ?? 2000),
+          target_protein: Number(savedGoal.target_protein ?? 100),
+          target_carbohydrates: Number(savedGoal.target_carbohydrates ?? 250),
+          target_fat: Number(savedGoal.target_fat ?? 65),
+          start_date: savedGoal.start_date,
+          end_date: savedGoal.end_date,
         });
       }
     } catch (err) {
@@ -135,11 +151,11 @@ export default function GoalsPage() {
           start_date: goals.start_date || getLocalDate(),
         }),
       });
-      const result = await response.json();
+      const result = await readApiResponse(response);
       if (!response.ok) throw new Error(result.message || "ذخیره اهداف ناموفق بود.");
       setSuccess("اهداف تغذیه‌ای با موفقیت ذخیره شدند. 🎉");
       if (result.data) {
-        const savedData = Array.isArray(result.data) ? result.data[0] : result.data;
+        const savedData = (Array.isArray(result.data) ? result.data[0] : result.data) as Partial<DailyGoals> | null | undefined;
         if (savedData?.start_date) setGoals((previous) => ({ ...previous, start_date: savedData.start_date }));
       }
     } catch (err) {
