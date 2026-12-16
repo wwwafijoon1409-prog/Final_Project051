@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 interface DailyGoals {
@@ -13,150 +12,121 @@ interface DailyGoals {
   end_date?: string | null;
 }
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/auth-api";
+const defaultGoals: DailyGoals = {
+  target_calories: 2000,
+  target_protein: 100,
+  target_carbohydrates: 250,
+  target_fat: 65,
+};
+const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
 
 function getLocalDate() {
   const today = new Date();
+  return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+}
 
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
+function TargetIllustration() {
+  return (
+    <svg className="goals-heroIllustration" viewBox="0 0 120 112" role="img" aria-label="هدف تغذیه روزانه">
+      <path d="m15 31 3 6 6 2-6 3-3 6-2-6-6-3 6-2 2-6Zm83-18 2 4 5 2-5 2-2 5-2-5-5-2 5-2 2-4Z" fill="#f6c84a" />
+      <circle cx="51" cy="59" r="35" fill="#fff" stroke="#29333d" strokeWidth="2" />
+      <circle cx="51" cy="59" r="26" fill="#f07368" stroke="#29333d" strokeWidth="2" />
+      <circle cx="51" cy="59" r="17" fill="#fff" stroke="#29333d" strokeWidth="2" />
+      <circle cx="51" cy="59" r="8" fill="#f6cf4b" stroke="#29333d" strokeWidth="2" />
+      <path d="m49 59 37-39 7 7-39 37" fill="#f7c34e" stroke="#29333d" strokeWidth="2" strokeLinejoin="round" />
+      <path d="m85 23 7-7 8 8-7 7" fill="#f07368" stroke="#29333d" strokeWidth="2" />
+      <path d="m90 20 11-11 5 5-11 11" fill="#e5a93e" stroke="#29333d" strokeWidth="2" />
+      <path d="M74 76h34l-5 25H79l-5-25Z" fill="#9dd851" stroke="#29333d" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M71 75h40v7H73l-2-7Zm16 9h7" fill="none" stroke="#29333d" strokeWidth="2" strokeLinecap="round" />
+      <path d="m87 73 5-6 5 6" fill="none" stroke="#4f8b43" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-  return `${year}-${month}-${day}`;
+function GoalIcon({ kind }: { kind: string }) {
+  if (kind === "calories") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.5c.7 3.3-.7 4.7-2 6.2-1.2 1.3-2.3 2.5-1.9 4.8.4-1 1.2-1.8 2.3-2.3-.2 2.1.5 3.2 1.4 4.1.3-1.8 1.3-2.9 2.6-4.4 2.5 2.5 3.4 5.1 2.4 7.7a6.6 6.6 0 0 1-12.7-2.4c0-4 2.7-7.6 7.9-13.7Z" /></svg>;
+  if (kind === "protein") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-1.3-2.1-1.6-4.6-.5-6.6.8-1.5 2.3-2.5 4.3-3l.6-4.8c.2-1.4 1.5-2.2 2.7-1.5.7.4 1 1.2.8 2l-.6 3.6c2.3-.3 4.4.5 5.3 2.1.9 1.6.3 3.4-1.1 4.6l-2.8 2.4c-2.1 1.8-5.7 2.3-8.7 1.2Z" /><path d="m11 12 4-1m-3 4 4-1" /></svg>;
+  if (kind === "carbs") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-2.6 5.5-7.2 9-7.2s6 4.6 9 7.2c-3 3.2-6 4.8-9 4.8S6 17.2 3 14Z" /><path d="M5 13c2.6.7 5 .7 7-.2 2.3-1 4.2-2.9 6.2-5" /><path d="M9 10c.2 1.6.8 2.8 1.9 3.5" /></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7.2 17.9 4 14.9 4 10.3 4 7 6.1 5 8.5 5c1.6 0 2.8.9 3.5 2.2C12.7 5.9 13.9 5 15.5 5 17.9 5 20 7 20 10.3c0 4.6-3.2 7.6-8 10.7Z" /><path d="M12 7c-2.2 2.5-2.9 5.2-1.6 8" /></svg>;
 }
 
 export default function GoalsPage() {
   const router = useRouter();
-
-  const [goals, setGoals] = useState<DailyGoals>({
-    target_calories: 2000,
-    target_protein: 100,
-    target_carbohydrates: 250,
-    target_fat: 65,
-  });
-
+  const [goals, setGoals] = useState<DailyGoals>(defaultGoals);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  useEffect(() => {
-    fetchGoals();
-  }, []);
-
   async function fetchGoals() {
     setLoading(true);
     setError("");
-
     const token = localStorage.getItem("smart_diet_token");
-
     if (!token) {
-      router.replace("/login");
+      router.replace("/auth/login");
       return;
     }
-
     try {
       const response = await fetch(`${API_URL}/daily-goals`, {
         method: "GET",
-        headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
       });
-
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "دریافت اهداف ناموفق بود."
-        );
-      }
-
+      if (!response.ok) throw new Error(result.message || "دریافت اهداف ناموفق بود.");
       let goalData = result.data;
-
-      if (Array.isArray(goalData)) {
-        goalData = goalData.length > 0 ? goalData[0] : null;
-      }
-
-      if (goalData?.data && Array.isArray(goalData.data)) {
-        goalData = goalData.data[0] || null;
-      }
-
+      if (Array.isArray(goalData)) goalData = goalData.length > 0 ? goalData[0] : null;
+      if (goalData?.data && Array.isArray(goalData.data)) goalData = goalData.data[0] || null;
       if (goalData) {
         setGoals({
-          target_calories: Number(
-            goalData.target_calories ?? 2000
-          ),
-          target_protein: Number(
-            goalData.target_protein ?? 100
-          ),
-          target_carbohydrates: Number(
-            goalData.target_carbohydrates ?? 250
-          ),
-          target_fat: Number(
-            goalData.target_fat ?? 65
-          ),
+          target_calories: Number(goalData.target_calories ?? 2000),
+          target_protein: Number(goalData.target_protein ?? 100),
+          target_carbohydrates: Number(goalData.target_carbohydrates ?? 250),
+          target_fat: Number(goalData.target_fat ?? 65),
           start_date: goalData.start_date,
           end_date: goalData.end_date,
         });
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در دریافت اهداف تغذیه‌ای"
-      );
+      setError(err instanceof Error ? err.message : "خطا در دریافت اهداف تغذیه‌ای");
     } finally {
       setLoading(false);
     }
   }
 
-  function handleChange(
-    field: keyof DailyGoals,
-    value: string
-  ) {
-    setGoals((previous) => ({
-      ...previous,
-      [field]: value === "" ? 0 : Number(value),
-    }));
+  useEffect(() => {
+    // Load remote data after mount; state is updated when the request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void fetchGoals();
+    // fetchGoals only runs on first render to load the current user's saved targets.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
+  function handleChange(field: keyof DailyGoals, value: string | number) {
+    setGoals((previous) => ({ ...previous, [field]: value === "" ? 0 : Number(value) }));
     setSuccess("");
   }
 
-  async function handleSave(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-
+  async function handleSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setSaving(true);
     setError("");
     setSuccess("");
-
     const token = localStorage.getItem("smart_diet_token");
-
     if (!token) {
-      router.replace("/login");
+      router.replace("/auth/login");
       setSaving(false);
       return;
     }
-
-    if (
-      goals.target_calories <= 0 ||
-      goals.target_protein < 0 ||
-      goals.target_carbohydrates < 0 ||
-      goals.target_fat < 0
-    ) {
+    if (goals.target_calories <= 0 || goals.target_protein < 0 || goals.target_carbohydrates < 0 || goals.target_fat < 0) {
       setError("لطفاً مقادیر معتبر وارد کنید.");
       setSaving(false);
       return;
     }
-
     try {
       const response = await fetch(`${API_URL}/daily-goals`, {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Accept: "application/json", "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({
           target_calories: goals.target_calories,
           target_protein: goals.target_protein,
@@ -165,211 +135,131 @@ export default function GoalsPage() {
           start_date: goals.start_date || getLocalDate(),
         }),
       });
-
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "ذخیره اهداف ناموفق بود."
-        );
-      }
-
-      setSuccess(
-        "اهداف تغذیه‌ای با موفقیت ذخیره شدند. 🎉"
-      );
-
+      if (!response.ok) throw new Error(result.message || "ذخیره اهداف ناموفق بود.");
+      setSuccess("اهداف تغذیه‌ای با موفقیت ذخیره شدند. 🎉");
       if (result.data) {
-        const savedData = Array.isArray(result.data)
-          ? result.data[0]
-          : result.data;
-
-        if (savedData?.start_date) {
-          setGoals((previous) => ({
-            ...previous,
-            start_date: savedData.start_date,
-          }));
-        }
+        const savedData = Array.isArray(result.data) ? result.data[0] : result.data;
+        if (savedData?.start_date) setGoals((previous) => ({ ...previous, start_date: savedData.start_date }));
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در ذخیره اهداف"
-      );
+      setError(err instanceof Error ? err.message : "خطا در ذخیره اهداف");
     } finally {
       setSaving(false);
     }
   }
 
+  const macroEnergy = useMemo(() => ({
+    protein: goals.target_protein * 4,
+    carbohydrates: goals.target_carbohydrates * 4,
+    fat: goals.target_fat * 9,
+  }), [goals.target_protein, goals.target_carbohydrates, goals.target_fat]);
+  const macroEnergyTotal = macroEnergy.protein + macroEnergy.carbohydrates + macroEnergy.fat || 1;
+  const proteinPct = (macroEnergy.protein / macroEnergyTotal) * 100;
+  const carbsPct = (macroEnergy.carbohydrates / macroEnergyTotal) * 100;
+  const macroDonut = { background: `conic-gradient(#55b9c8 0 ${carbsPct}%, #f1b93f ${carbsPct}% ${carbsPct + (macroEnergy.fat / macroEnergyTotal) * 100}%, #a3d942 ${carbsPct + (macroEnergy.fat / macroEnergyTotal) * 100}% 100%)` };
   const goalFields = [
-    {
-      key: "target_calories" as const,
-      title: "کالری روزانه",
-      unit: "کیلوکالری",
-      icon: "🔥",
-      description: "میزان انرژی موردنظر در روز",
-    },
-    {
-      key: "target_protein" as const,
-      title: "پروتئین",
-      unit: "گرم",
-      icon: "💪",
-      description: "هدف مصرف پروتئین روزانه",
-    },
-    {
-      key: "target_carbohydrates" as const,
-      title: "کربوهیدرات",
-      unit: "گرم",
-      icon: "🍚",
-      description: "هدف مصرف کربوهیدرات روزانه",
-    },
-    {
-      key: "target_fat" as const,
-      title: "چربی",
-      unit: "گرم",
-      icon: "🥑",
-      description: "هدف مصرف چربی روزانه",
-    },
+    { key: "target_calories" as const, title: "کالری روزانه", unit: "کیلوکالری", kind: "calories", description: "میزان انرژی مورد نیاز روزانه", min: 1200, max: 3500, step: 50, tone: "calorie" },
+    { key: "target_protein" as const, title: "پروتئین", unit: "گرم", kind: "protein", description: "هدف مصرف پروتئین روزانه", min: 0, max: 250, step: 5, tone: "protein" },
+    { key: "target_carbohydrates" as const, title: "کربوهیدرات", unit: "گرم", kind: "carbs", description: "هدف مصرف کربوهیدرات روزانه", min: 0, max: 500, step: 10, tone: "carbs" },
+    { key: "target_fat" as const, title: "چربی", unit: "گرم", kind: "fat", description: "هدف مصرف چربی روزانه", min: 0, max: 180, step: 5, tone: "fat" },
   ];
 
   return (
-    <main className="min-h-screen bg-background p-4 md:p-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-
-        {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-primary">
-              اهداف تغذیه‌ای
-            </h1>
-
-            <p className="mt-2 text-muted">
-              اهداف روزانه خود را تنظیم و مدیریت کنید.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard")}
-            className="rounded-xl border border-border bg-surface px-5 py-3 text-primary transition hover:opacity-80"
-          >
-            بازگشت به داشبورد
-          </button>
-        </div>
-
-        {/* Information */}
-        <div className="rounded-2xl border border-border bg-surface p-5">
-          <div className="flex items-start gap-3">
-            <span className="text-3xl">🎯</span>
-
-            <div>
-              <h2 className="font-bold text-primary">
-                تنظیم اهداف روزانه
-              </h2>
-
-              <p className="mt-2 text-sm leading-7 text-muted">
-                با تعیین اهداف تغذیه‌ای، میزان مصرف روزانه خود را
-                با مقادیر هدف مقایسه کنید و روند تغذیه خود را
-                بهتر مدیریت کنید.
-              </p>
-            </div>
+    <main className="nutritionGoals" dir="rtl">
+      <section className="goals-hero" aria-labelledby="goals-title">
+        <TargetIllustration />
+        <div className="goals-heroCopy">
+          <h1 id="goals-title">تنظیم اهداف روزانه</h1>
+          <p>با تعیین دقیق اهداف تغذیه‌ای، میزان مصرف روزانهٔ خود را با مقادیر هدف مقایسه کنید و روند تغذیهٔ خود را هوشمندانه مدیریت کنید.</p>
+          <div className="goals-heroTags" aria-label="اطلاعات تنظیم هدف">
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>تنظیم بر اساس نیاز شما</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>هدف کالری روزانه</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 14 8 9l3 3 6-7M12 5h5v5"/></svg>مقادیر قابل تنظیم</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 6 5 5 3-3 6 7M12 15h5v-5"/></svg>ثبت تغییرات</span>
           </div>
         </div>
+        <button type="button" className="goals-backButton" onClick={() => router.push("/dashboard")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>بازگشت به داشبورد</button>
+      </section>
 
-        {/* Loading */}
-        {loading ? (
-          <div className="rounded-2xl border border-border bg-surface p-10 text-center text-muted">
-            در حال دریافت اطلاعات...
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSave}
-            className="space-y-6"
-          >
-            {/* Goal Inputs */}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {goalFields.map((field) => (
-                <div
-                  key={field.key}
-                  className="rounded-2xl border border-border bg-surface p-5"
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="text-3xl">
-                      {field.icon}
-                    </span>
+      {error && <div className="goals-notice is-error" role="alert">{error}</div>}
+      {success && <div className="goals-notice is-success" role="status">{success}</div>}
 
-                    <div>
-                      <h3 className="font-bold text-primary">
-                        {field.title}
-                      </h3>
-
-                      <p className="text-sm text-muted">
-                        {field.description}
-                      </p>
+      {loading ? <div className="goals-loading" role="status">در حال دریافت اهداف تغذیه‌ای…</div> : (
+        <form className="goals-layout" onSubmit={handleSave}>
+          <section className="goals-editor" aria-label="مقادیر اهداف تغذیه‌ای">
+            <div className="goals-fieldGrid">
+              {goalFields.map((field) => {
+                const value = goals[field.key];
+                const progress = Math.max(0, Math.min(100, ((value - field.min) / (field.max - field.min)) * 100));
+                return (
+                  <article className={`goal-fieldCard tone-${field.tone}`} key={field.key}>
+                    <header className="goal-fieldHeading">
+                      <span className="goal-fieldIcon" aria-hidden="true"><GoalIcon kind={field.kind} /></span>
+                      <div><h2>{field.title}</h2><p>{field.description}</p></div>
+                    </header>
+                    <div className="goal-inputRow">
+                      <label className="goal-numberInput">
+                        <input type="number" min="0" step="any" value={value} onChange={(event) => handleChange(field.key, event.target.value)} aria-label={`${field.title} هدف روزانه`} required />
+                        <span>{field.unit}</span>
+                      </label>
+                      {field.kind === "calories" ? (
+                        <div className="goal-stepper" aria-label="تغییر کالری به میزان ۵۰">
+                          <button type="button" aria-label="افزایش ۵۰ کالری" onClick={() => handleChange(field.key, value + 50)}>＋</button>
+                          <button type="button" aria-label="کاهش ۵۰ کالری" onClick={() => handleChange(field.key, Math.max(1200, value - 50))}>−</button>
+                        </div>
+                      ) : (
+                        <div className="goal-stepper" aria-label={`تغییر ${field.title}`}>
+                          <button type="button" aria-label={`افزایش ${field.step} ${field.unit}`} onClick={() => handleChange(field.key, value + field.step)}>⌃</button>
+                          <button type="button" aria-label={`کاهش ${field.step} ${field.unit}`} onClick={() => handleChange(field.key, Math.max(0, value - field.step))}>⌄</button>
+                        </div>
+                      )}
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="number"
-                      min="0"
-                      step="any"
-                      value={goals[field.key]}
-                      onChange={(e) =>
-                        handleChange(
-                          field.key,
-                          e.target.value
-                        )
-                      }
-                      className="w-full rounded-xl border border-border bg-background p-3 text-primary outline-none transition focus:border-primary"
-                      required
-                    />
-
-                    <span className="whitespace-nowrap text-sm text-muted">
-                      {field.unit}
-                    </span>
-                  </div>
-                </div>
-              ))}
+                    <div className="goal-rangeCaption">
+                      {field.kind === "calories" ? <><span>{numberFormat.format(field.min)}</span><span>{numberFormat.format(field.max)}</span></> : <span className="goal-equivalent">معادل {Math.round((value * (field.kind === "fat" ? 9 : 4) / goals.target_calories) * 100)}٪ از کل کالری روزانه ({numberFormat.format(Math.round(value * (field.kind === "fat" ? 9 : 4)))} کیلوکالری)</span>}
+                    </div>
+                    <input className="goal-range" type="range" min={field.min} max={field.max} step={field.step} value={Math.min(field.max, Math.max(field.min, value))} style={{ "--goal-progress": `${progress}%` } as CSSProperties} onChange={(event) => handleChange(field.key, event.target.value)} aria-label={`تنظیم ${field.title}`} />
+                  </article>
+                );
+              })}
             </div>
+            <div className="goals-saveBar">
+              <button className="goals-saveButton" type="submit" disabled={saving}>
+                {saving ? "در حال ذخیره اهداف…" : "ذخیره اهداف تغذیه‌ای"}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+              </button>
+            </div>
+          </section>
 
-            {/* Error Message */}
-            {error && (
-              <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-700">
-                {error}
+          <aside className="goals-aside">
+            <section className="goals-sideCard goals-macroCard">
+              <h2>توزیع درشت‌مغذی‌ها (ماکروها)</h2>
+              <div className="goals-macroChartArea">
+                <div className="goals-macroNotes">
+                  <div><strong>کربوهیدرات</strong><span>{numberFormat.format(goals.target_carbohydrates)} گرم · {Math.round(carbsPct)}٪</span></div>
+                  <div><strong>چربی</strong><span>{numberFormat.format(goals.target_fat)} گرم · {Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span></div>
+                  <div><strong>پروتئین</strong><span>{numberFormat.format(goals.target_protein)} گرم · {Math.round(proteinPct)}٪</span></div>
+                </div>
+                <div className="goals-donut" style={macroDonut} role="img" aria-label={`توزیع اهداف: کربوهیدرات ${Math.round(carbsPct)} درصد، چربی ${Math.round((macroEnergy.fat / macroEnergyTotal) * 100)} درصد، پروتئین ${Math.round(proteinPct)} درصد`}>
+                  <div><strong>{numberFormat.format(goals.target_calories)}</strong><small>kcal روزانه</small></div>
+                </div>
+                <div className="goals-macroPercentages"><span>{Math.round(carbsPct)}٪</span><span>{Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span><span>{Math.round(proteinPct)}٪</span></div>
               </div>
-            )}
+              <div className="goals-totalLine"><span>مجموع هدف روزانه:</span><strong>{numberFormat.format(goals.target_calories)} kcal</strong></div>
+            </section>
 
-            {/* Success Message */}
-            {success && (
-              <div className="rounded-xl border border-green-300 bg-green-50 p-4 text-green-700">
-                {success}
-              </div>
-            )}
-
-            {/* Save Button */}
-            <button
-              type="submit"
-              disabled={saving}
-              className="w-full rounded-xl bg-primary px-6 py-4 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {saving
-                ? "در حال ذخیره..."
-                : "ذخیره اهداف تغذیه‌ای"}
-            </button>
-          </form>
-        )}
-
-        {/* Footer */}
-        <div className="rounded-2xl border border-border bg-surface p-5">
-          <p className="text-sm leading-7 text-muted">
-            مقادیر این صفحه صرفاً برای مدیریت اهداف تغذیه‌ای
-            سامانه استفاده می‌شوند. تعیین اهداف مناسب باید با
-            توجه به شرایط فردی و نیازهای بدن انجام شود.
-          </p>
-        </div>
-
-      </div>
+            <section className="goals-sideCard goals-adviceCard">
+              <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z"/><path d="M9 22h6m-4-15 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>مشخصات و توصیه‌های هوشمند</h2>
+              <div className="goals-statPills"><span>کالری هدف: <b>{numberFormat.format(goals.target_calories)}</b></span><span>پروتئین: <b>{numberFormat.format(goals.target_protein)} گرم</b></span><span>فعالیت: <b>قابل تنظیم</b></span></div>
+              <ul>
+                <li><span aria-hidden="true">✓</span>هدف پروتئین را در وعده‌های روزانه تقسیم کنید.</li>
+                <li><span aria-hidden="true">✓</span>برای انرژی پایدار، کربوهیدرات‌های پیچیده را انتخاب کنید.</li>
+                <li><span aria-hidden="true">✓</span>چربی‌های سالم مانند آجیل و آووکادو را در برنامه بگنجانید.</li>
+              </ul>
+            </section>
+          </aside>
+        </form>
+      )}
+      <p className="goals-footnote">اهداف تغذیه‌ای پیشنهادی را متناسب با شرایط فردی و نیازهای بدن خود تنظیم کنید.</p>
     </main>
   );
 }
