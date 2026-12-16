@@ -265,12 +265,12 @@ export default function GoalsPage() {
                   <div><strong>چربی</strong><span>{numberFormat.format(goals.target_fat)} گرم · {Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span></div>
                   <div><strong>پروتئین</strong><span>{numberFormat.format(goals.target_protein)} گرم · {Math.round(proteinPct)}٪</span></div>
                 </div>
-                <div className="goals-donut" style={macroDonut} role="img" aria-label={`توزیع اهداف: کربوهیدرات ${Math.round(carbsPct)} درصد، چربی ${Math.round(fatPct)} درصد، پروتئین ${Math.round(proteinPct)} درصد`}>
+                <div className="goals-donut" style={macroDonut} role="img" aria-label={`توزیع اهداف: کربوهیدرات ${numberFormat.format(Math.round(carbsPct))} درصد، چربی ${numberFormat.format(Math.round(fatPct))} درصد، پروتئین ${numberFormat.format(Math.round(proteinPct))} درصد`}>
                   <div><strong>{numberFormat.format(goals.target_calories)}</strong><small>kcal روزانه</small></div>
                   <svg className="goals-donutLabels" viewBox="0 0 120 120" aria-hidden="true">
-                    <text x={carbsLabelPoint.x} y={carbsLabelPoint.y}>{Math.round(carbsPct)}٪</text>
-                    <text x={fatLabelPoint.x} y={fatLabelPoint.y}>{Math.round(fatPct)}٪</text>
-                    <text x={proteinLabelPoint.x} y={proteinLabelPoint.y}>{Math.round(proteinPct)}٪</text>
+                    <text x={carbsLabelPoint.x} y={carbsLabelPoint.y}>{numberFormat.format(Math.round(carbsPct))}٪</text>
+                    <text x={fatLabelPoint.x} y={fatLabelPoint.y}>{numberFormat.format(Math.round(fatPct))}٪</text>
+                    <text x={proteinLabelPoint.x} y={proteinLabelPoint.y}>{numberFormat.format(Math.round(proteinPct))}٪</text>
                   </svg>
                 </div>
                 <div className="goals-macroPercentages"><span>{Math.round(carbsPct)}٪</span><span>{Math.round((macroEnergy.fat / macroEnergyTotal) * 100)}٪</span><span>{Math.round(proteinPct)}٪</span></div>
