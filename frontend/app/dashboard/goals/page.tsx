@@ -194,7 +194,7 @@ export default function GoalsPage() {
           <h1 id="goals-title">تنظیم اهداف روزانه</h1>
           <p>با تعیین دقیق اهداف تغذیه‌ای، میزان مصرف روزانهٔ خود را با مقادیر هدف مقایسه کنید و روند تغذیهٔ خود را هوشمندانه مدیریت کنید.</p>
           <div className="goals-heroTags">
-            <button type="button" className="goals-calculateButton" onClick={() => document.getElementById("target_calories")?.focus()}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>محاسبه بر اساس وزن و فعالیت</button>
+            <button type="button" className="goals-calculateButton" onClick={() => document.getElementById("target_calories")?.focus()}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="13" rx="1.8"/><path d="M7 2.8v3.5M13 2.8v3.5M3.5 8.5h13M7 11.5h.01M10 11.5h.01M13 11.5h.01M7 14.5h.01M10 14.5h.01"/></svg>محاسبه بر اساس وزن و فعالیت</button>
             <span className="goals-selectedMode" role="status" aria-label={`هدف انتخاب‌شده: ${goalModeLabels[selectedGoalMode]}`}><GoalModeIcon mode={selectedGoalMode} />هدف: {goalModeLabels[selectedGoalMode]}</span>
             <span className="goals-methodDivider" aria-hidden="true" />
             <div className="goals-modeGroup" role="group" aria-label="انتخاب هدف وزنی">
