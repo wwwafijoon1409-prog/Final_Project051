@@ -2066,17 +2066,17 @@ a { color: inherit; text-decoration: none; }
 .goals-heroCopy { min-width: 0; flex: 1; }
 .goals-heroCopy h1 { margin: 0; color: #202a2d; font-size: 19px; font-weight: 800; }
 .goals-heroCopy p { max-width: 570px; margin: 4px 0 9px; color: #596864; font-size: 12px; line-height: 1.75; }
-.goals-heroTags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; direction: ltr; }
+.goals-heroTags { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; direction: ltr; }
 .goals-heroTags button { min-height: 27px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; border: 1px solid rgba(94, 124, 91, .08); border-radius: 99px; color: #45524f; background: rgba(255,255,255,.7); font: inherit; font-size: 10px; font-weight: 600; white-space: nowrap; direction: rtl; outline: none; filter: none; transform: none; transition: border-color .16s ease, background-color .16s ease, color .16s ease; }
-.goals-heroTags button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.goals-heroTags button svg, .goals-heroTags .goals-selectedMode svg { width: 13px; height: 13px; flex: 0 0 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .goals-heroTags .goals-calculateButton { color: #45524f; background: rgba(255,255,255,.7); }
 .goals-heroTags .goals-calculateButton:hover { border-color: #8eb96e; background: rgba(255,255,255,.9); outline: none; filter: none; transform: none; }
 .goals-methodDivider { width: 1px; height: 25px; margin: 0 3px; background: rgba(76, 94, 82, .22); }
 .goals-modeGroup { display: inline-flex; align-items: center; gap: 5px; direction: rtl; }
 .goals-heroTags .goals-modeGroup button { border-color: rgba(94,124,91,.12); background: rgba(255,255,255,.82); }
-.goals-heroTags .goals-selectedMode { min-height: 27px; display: inline-flex; align-items: center; padding: 0 10px; border: 1px solid #6b984e; border-radius: 99px; color: #466b34; background: rgba(255,255,255,.36); font-size: 10px; font-weight: 700; white-space: nowrap; direction: rtl; }
+.goals-heroTags .goals-selectedMode { min-height: 27px; display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; border: 1px solid #7b9e5b; border-radius: 99px; color: #466b34; background: rgba(238,248,220,.8); font-size: 10px; font-weight: 700; white-space: nowrap; direction: rtl; }
 .goals-heroTags .goals-modeGroup button.is-selected,
-.goals-heroTags .goals-modeGroup button.is-selected:hover { border-color: #4f9134; color: #fff; background: #4f9134; box-shadow: 0 2px 6px rgba(62,126,44,.2); }
+.goals-heroTags .goals-modeGroup button.is-selected:hover { border-color: #789d50; color: #3f5e30; background: #eaf5d8; box-shadow: 0 0 0 1px rgba(104,147,75,.08); }
 .goals-heroTags .goals-modeGroup button:not(.is-selected):hover { border-color: #8eb96e; color: #405b35; background: rgba(255,255,255,.95); outline: none; filter: none; transform: none; }
 .goals-heroTags .goals-modeGroup button:focus-visible { outline: 2px solid #6d9d50; outline-offset: 2px; }
 .goals-backButton { min-height: 42px; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgba(90, 115, 79, .34); border-radius: 11px; color: #28332f; background: rgba(255,255,255,.24); font-size: 11px; font-weight: 700; white-space: nowrap; direction: ltr; }

@@ -53,6 +53,12 @@ function TargetIllustration() {
   return <Image className="goals-heroIllustration" src="/goals-target-reference.png" width={238} height={215} alt="" aria-hidden="true" priority />;
 }
 
+function GoalModeIcon({ mode }: { mode: string }) {
+  if (mode === "maintain") return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M5 6l-3 6h6L5 6Zm10 0-3 6h6l-3-6ZM10 6v9m-4 2h8" /></svg>;
+  if (mode === "gain") return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 15 5-5 3 3 6-7m-5 0h5v5" /></svg>;
+  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5 3-3 6 7m-5 0h5v-5" /></svg>;
+}
+
 function GoalIcon({ kind }: { kind: string }) {
   if (kind === "calories") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.5c.7 3.3-.7 4.7-2 6.2-1.2 1.3-2.3 2.5-1.9 4.8.4-1 1.2-1.8 2.3-2.3-.2 2.1.5 3.2 1.4 4.1.3-1.8 1.3-2.9 2.6-4.4 2.5 2.5 3.4 5.1 2.4 7.7a6.6 6.6 0 0 1-12.7-2.4c0-4 2.7-7.6 7.9-13.7Z" /></svg>;
   if (kind === "protein") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-1.3-2.1-1.6-4.6-.5-6.6.8-1.5 2.3-2.5 4.3-3l.6-4.8c.2-1.4 1.5-2.2 2.7-1.5.7.4 1 1.2.8 2l-.6 3.6c2.3-.3 4.4.5 5.3 2.1.9 1.6.3 3.4-1.1 4.6l-2.8 2.4c-2.1 1.8-5.7 2.3-8.7 1.2Z" /><path d="m11 12 4-1m-3 4 4-1" /></svg>;
@@ -189,10 +195,10 @@ export default function GoalsPage() {
           <p>با تعیین دقیق اهداف تغذیه‌ای، میزان مصرف روزانهٔ خود را با مقادیر هدف مقایسه کنید و روند تغذیهٔ خود را هوشمندانه مدیریت کنید.</p>
           <div className="goals-heroTags">
             <button type="button" className="goals-calculateButton" onClick={() => document.getElementById("target_calories")?.focus()}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M6 2.5v4M14 2.5v4M3 8h14"/></svg>محاسبه بر اساس وزن و فعالیت</button>
-            <span className="goals-selectedMode" role="status" aria-label={`هدف انتخاب‌شده: ${goalModeLabels[selectedGoalMode]}`}>هدف: {goalModeLabels[selectedGoalMode]}</span>
+            <span className="goals-selectedMode" role="status" aria-label={`هدف انتخاب‌شده: ${goalModeLabels[selectedGoalMode]}`}><GoalModeIcon mode={selectedGoalMode} />هدف: {goalModeLabels[selectedGoalMode]}</span>
             <span className="goals-methodDivider" aria-hidden="true" />
             <div className="goals-modeGroup" role="group" aria-label="انتخاب هدف وزنی">
-              {Object.entries(goalModeLabels).map(([mode, label]) => <button type="button" key={mode} className={selectedGoalMode === mode ? "is-selected" : ""} aria-pressed={selectedGoalMode === mode} onClick={() => setSelectedGoalMode(mode)}>{label}</button>)}
+              {Object.entries(goalModeLabels).map(([mode, label]) => <button type="button" key={mode} className={selectedGoalMode === mode ? "is-selected" : ""} aria-pressed={selectedGoalMode === mode} onClick={() => setSelectedGoalMode(mode)}><GoalModeIcon mode={mode} />{label}</button>)}
             </div>
           </div>
         </div>
