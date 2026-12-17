@@ -25,7 +25,9 @@ function SidebarIcon({ name }: { name: SidebarIconName }) {
         <circle cx="11.5" cy="14.5" r="8.1" />
         <circle cx="11.5" cy="14.5" r="5.2" />
         <circle cx="11.5" cy="14.5" r="2.2" />
-        <path d="m11.5 14.5 7.1-7.1m-3.5-1.6 5 1.4-1.3 4.8m-3.3-6.4c-.1-2.4 1.2-3.9 3.9-4.2.2 2.7-1.1 4.1-3.9 4.2Z" />
+        <path d="m11.5 14.5 8-8" strokeWidth={2.1} />
+        <path d="m20.8 5.1-4.7.3m4.7-.3-.3 4.7" strokeWidth={2.1} />
+        <path d="m13.6 12.4-1.4-2.3m2.2 1.5 2.3 1.4" strokeWidth={1.8} />
       </svg>
     );
   }
