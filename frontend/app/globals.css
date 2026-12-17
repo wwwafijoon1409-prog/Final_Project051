@@ -2615,6 +2615,17 @@ a { color: inherit; text-decoration: none; }
 .weightDelete { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border: 0; color: #b14545; background: transparent; font: inherit; font-size: 11px; font-weight: 700; }
 .weightDelete svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .weightDelete:hover { color: #8f2828; }
+.dashboard-shell .weightDelete,
+.dashboard-shell .weightDelete:hover,
+.dashboard-shell .weightDelete:focus-visible {
+  outline: none;
+  outline-offset: 0;
+  border: 0;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.dashboard-shell .weightDelete:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
 [data-theme="dark"] .weightPage { color: #eef3ef; }
 [data-theme="dark"] .weightMetricCard, [data-theme="dark"] .weightCard { border-color: rgba(235,245,239,.1); background: #252e36; }
 [data-theme="dark"] .weightMetricHeading, [data-theme="dark"] .weightMetricValue, [data-theme="dark"] .weightCard h2, [data-theme="dark"] .weightMetricValue small, [data-theme="dark"] .bmiDescription strong, [data-theme="dark"] .weightChartValue, [data-theme="dark"] .weightTable td strong { color: #f0f3ef; }
