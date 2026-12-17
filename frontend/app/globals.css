@@ -172,6 +172,7 @@ a { color: inherit; text-decoration: none; }
 }
 .topbar-heading { display: grid; gap: 6px; }
 .topbar-eyebrow { color: #879092; font-size: 11px; }
+.weight-topbar-greeting { color: #17191b; font-size: 22px; font-weight: 700; line-height: 1.35; }
 .topbar-title { font-size: 17px; font-weight: 700; }
 .topbar-actions { display: flex; align-items: center; gap: 13px; }
 .topbar-search { min-width: min(38vw, 440px); height: 52px; display: flex; align-items: center; gap: 13px; padding: 0 18px; color: #687277; background: #fff; border: 1px solid #edf0ec; border-radius: 28px; box-shadow: 0 4px 14px rgba(28, 43, 41, .025); }
@@ -426,7 +427,7 @@ a { color: inherit; text-decoration: none; }
   .dashboard-nav-link.is-home-active::before { width: 60px; height: 62px; }
   .dashboard-main { border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
   .dashboard-topbar { min-height: 72px; padding: 10px 15px; gap: 8px; }
-  .topbar-heading { gap: 3px; }.topbar-eyebrow { font-size: 9px; }.topbar-title { max-width: 145px; font-size: 11px; line-height: 1.6; }
+  .topbar-heading { gap: 3px; }.topbar-eyebrow { font-size: 9px; }.weight-topbar-greeting { font-size: 18px; }.topbar-title { max-width: 145px; font-size: 11px; line-height: 1.6; }
   .topbar-actions { gap: 7px; }.topbar-search { min-width: 0; width: clamp(112px, 35vw, 180px); height: 39px; gap: 7px; padding: 0 10px; }.topbar-search > span:first-child { font-size: 22px; }.topbar-search input { font-size: 10px; }.search-filter { display: none; }
   .notification-chip { width: 39px; height: 39px; flex-basis: 39px; border-radius: 12px; }.notification-chip svg { width: 23px; height: 23px; }.notification-chip i { top: 7px; right: 8px; }
   .theme-switch { width: 39px; height: 39px; justify-content: center; padding: 0; border-radius: 12px; }.theme-switch-label { display: none; }
@@ -2499,7 +2500,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Weight and body-measurement dashboard — reference layout */
+.weight-page-topbar, .weightPage { font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
 .weightPage { width: 100%; max-width: 1240px; min-height: calc(100vh - 190px); margin: 0 auto; padding: 0 22px 24px; color: #202a30; }
+.weightPage button, .weightPage input, .weight-page-topbar button, .weight-page-topbar input { font-family: inherit; }
 .weightVisuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .weightLoading { display: flex; min-height: 330px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6f7a77; font-size: 14px; font-weight: 700; }
 .weightLoadingMark { width: 28px; height: 28px; border: 3px solid #dfe9d7; border-top-color: #80b93d; border-radius: 50%; animation: weightSpin .8s linear infinite; }
@@ -2510,6 +2513,10 @@ a { color: inherit; text-decoration: none; }
 .weightMetrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
 .weightMetricCard, .weightCard { min-width: 0; border: 1px solid #e2e8e4; border-radius: 16px; background: var(--surface,#fff); box-shadow: 0 3px 12px rgba(37,44,54,.035); }
 .weightMetricCard { min-height: 126px; padding: 16px 18px 13px; direction: rtl; }
+.weightMetricCardLatest { min-height: 126px; padding: 14px 18px 12px; border-color: #e2e6e4; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(37,44,54,.04); }
+.weightMetricCardLatest .weightMetricHeading { color: #202629; font-size: 13px; font-weight: 700; }
+.weightMetricCardLatest .weightMetricValue { margin-top: 7px; font-size: 26px; line-height: 1.2; }
+.weightMetricCardLatest > p { margin-top: 5px; color: #687277; font-size: 11px; font-weight: 500; }
 .weightMetricHeading { display: flex; align-items: center; justify-content: flex-start; gap: 8px; direction: rtl; color: #293238; font-size: 13px; font-weight: 800; }
 .weightMetricIcon { width: 24px; height: 24px; display: grid; flex: 0 0 24px; place-items: center; color: #9f8a35; }
 .weightMetricIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -2619,7 +2626,9 @@ a { color: inherit; text-decoration: none; }
   .weightMetrics { gap: 9px; }
   .weightMetricCard { min-height: 112px; padding: 12px; }
   .weightMetricHeading { font-size: 11px; }
+  .weightMetricCardLatest .weightMetricHeading { font-size: 11px; }
   .weightMetricValue { font-size: 23px; }
+  .weightMetricCardLatest .weightMetricValue { font-size: 23px; }
   .weightMetricValue small { font-size: 11px; }
   .weightMetricFoot { align-items: flex-start; flex-direction: column; gap: 3px; }
   .weightMetricFoot p { font-size: 10px; }

@@ -417,7 +417,7 @@ export default function WeightPage() {
       )}
 
       <section className="weightMetrics" aria-label="خلاصه وضعیت وزن" dir="ltr">
-        <article className="weightMetricCard" dir="rtl">
+        <article className="weightMetricCard weightMetricCardLatest" dir="rtl">
           <div className="weightMetricHeading">
             <i className="weightMetricIcon is-weight" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.7" r="3.4"/><path d="M6.2 9.4h11.6a2.2 2.2 0 0 1 2.2 1.8l1.6 7.2a1.8 1.8 0 0 1-1.8 2.2H4.2a1.8 1.8 0 0 1-1.8-2.2L4 11.2a2.2 2.2 0 0 1 2.2-1.8Z"/></svg></i>
             <span>آخرین وزن ثبت‌شده</span>

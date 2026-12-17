@@ -99,11 +99,11 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="dashboard-main">
-        <header className="dashboard-topbar">
+        <header className={`dashboard-topbar${pathname === "/dashboard/weight" ? " weight-page-topbar" : ""}`}>
           <div className="topbar-heading">
             {pathname === "/dashboard/weight" ? (
               <>
-                <span className="topbar-eyebrow">سلام {userName} <span aria-hidden="true">🌱</span></span>
+                <span className="topbar-eyebrow weight-topbar-greeting">سلام {userName} <span aria-hidden="true">🌱</span></span>
                 <span className="topbar-title">مدیریت وزن، ثبت، پایش و تحلیل تغییرات ترکیب بدن</span>
               </>
             ) : (
