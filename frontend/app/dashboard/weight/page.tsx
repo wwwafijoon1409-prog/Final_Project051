@@ -426,7 +426,7 @@ export default function WeightPage() {
           <p>{latestMeasurement ? `ثبت‌شده در ${formatDate(latestMeasurement.measured_at)}` : "هنوز وزنی ثبت نشده"}</p>
         </article>
 
-        <article className="weightMetricCard" dir="rtl">
+        <article className="weightMetricCard weightMetricCardChange" dir="rtl">
           <div className="weightMetricHeading">
             <i className="weightMetricIcon is-change" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7M16 17h6v-6"/></svg></i>
             <span>تغییر نسبت به قبل</span>
