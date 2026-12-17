@@ -455,7 +455,7 @@ export default function WeightPage() {
 
         <article className="weightMetricCard" dir="rtl">
           <div className="weightMetricHeading">
-            <i className="weightMetricIcon is-count" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="16" rx="2.5"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="m7.5 11 1.2 1.2 1.8-2m2.5 1h3.5m-9 3.5 1.2 1.2 1.8-2m2.5 1h3.5"/></svg></i>
+            <i className="weightMetricIcon is-count" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="16" rx="2.4"/><path d="M9 3.5h6a1.5 1.5 0 0 1 1.5 1.5v2h-9v-2A1.5 1.5 0 0 1 9 3.5Z"/><path d="m7.3 11 1.2 1.2 1.8-2m2.2 1h4m-9.2 3.7 1.2 1.2 1.8-2m2.2 1h4"/></svg></i>
             <span>تعداد اندازه‌گیری‌ها</span>
           </div>
           <div className="weightMetricValue">{formatNumber(measurements.length)}<small>رکورد</small></div>
