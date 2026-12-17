@@ -545,11 +545,12 @@ export default function WeightPage() {
                 <text x="114" y="32" className="bmiRangeLabel">نرمال</text>
                 <text x="208" y="34" className="bmiRangeLabel">اضافه وزن</text>
                 <text x="276" y="118" className="bmiRangeLabel">چاقی</text>
-                <text x="84" y="121" className="bmiTickLabel">۱۸٫۵</text>
-                <text x="134" y="84" className="bmiTickLabel">۲۴٫۹</text>
-                <text x="178" y="84" className="bmiTickLabel">۲۵</text>
-                <text x="226" y="121" className="bmiTickLabel">۳۰</text>
+                <text x="87" y="127" transform="rotate(-74 87 127)" className="bmiTickLabel" direction="ltr" dominantBaseline="middle">&lt;18.5</text>
+                <text x="123" y="82" transform="rotate(-29 123 82)" className="bmiTickLabel" direction="ltr" dominantBaseline="middle">18.5-24.9</text>
+                <text x="197" y="82" transform="rotate(29 197 82)" className="bmiTickLabel" direction="ltr" dominantBaseline="middle">25-29.9</text>
+                <text x="233" y="127" transform="rotate(74 233 127)" className="bmiTickLabel" direction="ltr" dominantBaseline="middle">&gt;30</text>
                 <path d={needlePath} className="bmiNeedle" />
+                <circle cx={needlePoint.x} cy={needlePoint.y} r="2.5" className="bmiNeedleTip" />
                 <circle cx="160" cy="148" r="7" className="bmiNeedlePivot" />
               </svg>
             </div>
