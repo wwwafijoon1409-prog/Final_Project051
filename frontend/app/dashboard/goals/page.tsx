@@ -21,6 +21,8 @@ const defaultGoals: DailyGoals = {
   target_fat: 65,
 };
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
+const goalInputFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 });
+type GoalNumericField = "target_calories" | "target_protein" | "target_carbohydrates" | "target_fat";
 const goalModeLabels: Record<string, string> = { maintain: "تثبیت وزن", gain: "افزایش حجم", loss: "کاهش وزن" };
 
 function getDonutLabelPoint(offset: number, size: number) {
@@ -74,6 +76,7 @@ export default function GoalsPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [selectedGoalMode, setSelectedGoalMode] = useState("maintain");
+  const [inputDrafts, setInputDrafts] = useState<Partial<Record<GoalNumericField, string>>>({});
 
   async function fetchGoals() {
     setLoading(true);
@@ -119,9 +122,45 @@ export default function GoalsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function handleChange(field: keyof DailyGoals, value: string | number) {
-    setGoals((previous) => ({ ...previous, [field]: value === "" ? 0 : Number(value) }));
+  function handleChange(field: GoalNumericField, value: number) {
+    setGoals((previous) => ({ ...previous, [field]: value }));
+    setInputDrafts((previous) => {
+      const next = { ...previous };
+      delete next[field];
+      return next;
+    });
     setSuccess("");
+  }
+
+  function handleGoalInput(field: GoalNumericField, rawValue: string) {
+    setInputDrafts((previous) => ({ ...previous, [field]: rawValue }));
+    const normalized = rawValue
+      .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+      .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+      .replace(/[٬,]/g, "")
+      .replace(/٫/g, ".");
+    if (!/^\d*(\.\d*)?$/.test(normalized)) return;
+    if (normalized === "") setGoals((previous) => ({ ...previous, [field]: 0 }));
+    else if (/^\d+(\.\d+)?$/.test(normalized)) setGoals((previous) => ({ ...previous, [field]: Number(normalized) }));
+    setSuccess("");
+  }
+
+  function finishGoalInput(field: GoalNumericField) {
+    const draft = inputDrafts[field];
+    if (draft !== undefined) {
+      const normalized = draft
+        .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+        .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+        .replace(/[٬,]/g, "")
+        .replace(/٫/g, ".");
+      if (normalized === "") setGoals((previous) => ({ ...previous, [field]: 0 }));
+      else if (/^\d+(\.\d+)?$/.test(normalized)) setGoals((previous) => ({ ...previous, [field]: Number(normalized) }));
+    }
+    setInputDrafts((previous) => {
+      const next = { ...previous };
+      delete next[field];
+      return next;
+    });
   }
 
   async function handleSave(event: FormEvent<HTMLFormElement>) {
@@ -223,7 +262,7 @@ export default function GoalsPage() {
                     </header>
                     <div className="goal-inputRow">
                       <label className="goal-numberInput">
-                        <input id={field.kind === "calories" ? "target_calories" : undefined} type="number" min="0" step="any" value={value} onChange={(event) => handleChange(field.key, event.target.value)} aria-label={`${field.title} هدف روزانه`} required />
+                        <input id={field.kind === "calories" ? "target_calories" : undefined} type="text" inputMode="decimal" autoComplete="off" value={inputDrafts[field.key] ?? goalInputFormat.format(value)} onChange={(event) => handleGoalInput(field.key, event.target.value)} onBlur={() => finishGoalInput(field.key)} aria-label={`${field.title} هدف روزانه`} required />
                         <span>{field.unit}</span>
                       </label>
                       {field.kind === "calories" ? (
@@ -241,7 +280,7 @@ export default function GoalsPage() {
                     <div className="goal-rangeCaption">
                       {field.kind === "calories" ? <><span>{numberFormat.format(field.min)}</span><span>{numberFormat.format(field.max)}</span></> : <span className="goal-equivalent">معادل {Math.round((value * (field.kind === "fat" ? 9 : 4) / goals.target_calories) * 100)}٪ از کل کالری روزانه ({numberFormat.format(Math.round(value * (field.kind === "fat" ? 9 : 4)))} کیلوکالری)</span>}
                     </div>
-                    <input className="goal-range" type="range" min={field.min} max={field.max} step={field.step} value={Math.min(field.max, Math.max(field.min, value))} style={{ "--goal-progress": `${progress}%` } as CSSProperties} onChange={(event) => handleChange(field.key, event.target.value)} aria-label={`تنظیم ${field.title}`} />
+                    <input className="goal-range" type="range" min={field.min} max={field.max} step={field.step} value={Math.min(field.max, Math.max(field.min, value))} style={{ "--goal-progress": `${progress}%` } as CSSProperties} onChange={(event) => handleChange(field.key, Number(event.target.value))} aria-label={`تنظیم ${field.title}`} />
                   </article>
                 );
               })}
