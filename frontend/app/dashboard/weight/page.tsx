@@ -409,7 +409,13 @@ export default function WeightPage() {
   const needleLength = Math.hypot(needleDx, needleDy) || 1;
   const needleNormalX = -needleDy / needleLength;
   const needleNormalY = needleDx / needleLength;
-  const needlePath = `M ${160 + needleNormalX * 7} ${148 + needleNormalY * 7} L ${needlePoint.x} ${needlePoint.y} L ${160 - needleNormalX * 7} ${148 - needleNormalY * 7} Z`;
+  const needleDirectionX = needleDx / needleLength;
+  const needleDirectionY = needleDy / needleLength;
+  const needleTipStartX = needlePoint.x - needleDirectionX * 3 + needleNormalX * 2;
+  const needleTipStartY = needlePoint.y - needleDirectionY * 3 + needleNormalY * 2;
+  const needleTipEndX = needlePoint.x - needleDirectionX * 3 - needleNormalX * 2;
+  const needleTipEndY = needlePoint.y - needleDirectionY * 3 - needleNormalY * 2;
+  const needlePath = `M ${160 + needleNormalX * 7} ${148 + needleNormalY * 7} L ${needleTipStartX} ${needleTipStartY} Q ${needlePoint.x} ${needlePoint.y} ${needleTipEndX} ${needleTipEndY} L ${160 - needleNormalX * 7} ${148 - needleNormalY * 7} Z`;
 
   return (
     <main className="weightPage" dir="rtl">
@@ -537,10 +543,10 @@ export default function WeightPage() {
             <h2>تحلیل شاخص توده بدنی (BMI)</h2>
             <div className="bmiGauge">
               <svg viewBox="0 0 320 190" role="img" aria-label={currentBMI ? `شاخص توده بدنی ${formatNumber(currentBMI)}، ${getBMIGroup(currentBMI)}` : "نمایش شاخص توده بدنی"}>
-                <path d={describeGaugeArc(160, 148, 98, 180, 148.5)} className="bmiArc is-low" />
-                <path d={describeGaugeArc(160, 148, 98, 148.5, 90)} className="bmiArc is-normal" />
-                <path d={describeGaugeArc(160, 148, 98, 90, 45)} className="bmiArc is-over" />
-                <path d={describeGaugeArc(160, 148, 98, 45, 0)} className="bmiArc is-high" />
+                <path d={describeGaugeArc(160, 148, 98, 180, 150.5)} className="bmiArc is-low" />
+                <path d={describeGaugeArc(160, 148, 98, 146.5, 92)} className="bmiArc is-normal" />
+                <path d={describeGaugeArc(160, 148, 98, 88, 47)} className="bmiArc is-over" />
+                <path d={describeGaugeArc(160, 148, 98, 43, 0)} className="bmiArc is-high" />
                 <text x="22" y="118" className="bmiRangeLabel">کم‌وزن</text>
                 <text x="114" y="32" className="bmiRangeLabel">نرمال</text>
                 <text x="208" y="34" className="bmiRangeLabel">اضافه وزن</text>
@@ -550,7 +556,6 @@ export default function WeightPage() {
                 <text x="197" y="82" transform="rotate(29 197 82)" className="bmiTickLabel" direction="ltr" dominantBaseline="middle">25-29.9</text>
                 <text x="233" y="127" transform="rotate(74 233 127)" className="bmiTickLabel" direction="ltr" dominantBaseline="middle">&gt;30</text>
                 <path d={needlePath} className="bmiNeedle" />
-                <circle cx={needlePoint.x} cy={needlePoint.y} r="2.5" className="bmiNeedleTip" />
                 <circle cx="160" cy="148" r="7" className="bmiNeedlePivot" />
               </svg>
             </div>
