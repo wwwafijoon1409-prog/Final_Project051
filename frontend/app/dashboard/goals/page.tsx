@@ -62,7 +62,7 @@ function GoalModeIcon({ mode }: { mode: string }) {
 }
 
 function GoalIcon({ kind }: { kind: string }) {
-  if (kind === "calories") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.5c.7 3.3-.7 4.7-2 6.2-1.2 1.3-2.3 2.5-1.9 4.8.4-1 1.2-1.8 2.3-2.3-.2 2.1.5 3.2 1.4 4.1.3-1.8 1.3-2.9 2.6-4.4 2.5 2.5 3.4 5.1 2.4 7.7a6.6 6.6 0 0 1-12.7-2.4c0-4 2.7-7.6 7.9-13.7Z" /></svg>;
+  if (kind === "calories") return <Image src="/goals-calorie-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-calorieReferenceIcon" />;
   if (kind === "protein") return <Image src="/goals-protein-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-proteinReferenceIcon" />;
   if (kind === "carbs") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-2.6 5.5-7.2 9-7.2s6 4.6 9 7.2c-3 3.2-6 4.8-9 4.8S6 17.2 3 14Z" /><path d="M5 13c2.6.7 5 .7 7-.2 2.3-1 4.2-2.9 6.2-5" /><path d="M9 10c.2 1.6.8 2.8 1.9 3.5" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7.2 17.9 4 14.9 4 10.3 4 7 6.1 5 8.5 5c1.6 0 2.8.9 3.5 2.2C12.7 5.9 13.9 5 15.5 5 17.9 5 20 7 20 10.3c0 4.6-3.2 7.6-8 10.7Z" /><path d="M12 7c-2.2 2.5-2.9 5.2-1.6 8" /></svg>;
@@ -261,7 +261,7 @@ export default function GoalsPage() {
                       <div><h2>{field.title}</h2><p>{field.description}</p></div>
                     </header>
                     <div className="goal-inputRow">
-                      <label className="goal-numberInput">
+                      <label className={`goal-numberInput${field.kind === "calories" ? " is-calorie" : ""}`}>
                         <input id={field.kind === "calories" ? "target_calories" : undefined} type="text" inputMode="decimal" autoComplete="off" value={inputDrafts[field.key] ?? goalInputFormat.format(value)} onChange={(event) => handleGoalInput(field.key, event.target.value)} onBlur={() => finishGoalInput(field.key)} aria-label={`${field.title} هدف روزانه`} required />
                         <span>{field.unit}</span>
                       </label>
@@ -277,10 +277,11 @@ export default function GoalsPage() {
                         </div>
                       )}
                     </div>
-                    <div className="goal-rangeCaption">
-                      {field.kind === "calories" ? <><span>{numberFormat.format(field.min)}</span><span>{numberFormat.format(field.max)}</span></> : <span className="goal-equivalent">معادل {Math.round((value * (field.kind === "fat" ? 9 : 4) / goals.target_calories) * 100)}٪ از کل کالری روزانه ({numberFormat.format(Math.round(value * (field.kind === "fat" ? 9 : 4)))} کیلوکالری)</span>}
+                    <div className={`goal-rangeCaption${field.kind === "calories" ? " is-calorieRecommendation" : ""}`}>
+                      {field.kind === "calories" ? <span>توصیه شده بر اساس مشخصات شما: ۱٬۹۵۰ – ۲٬۱۰۰ kcal</span> : <span className="goal-equivalent">معادل {Math.round((value * (field.kind === "fat" ? 9 : 4) / goals.target_calories) * 100)}٪ از کل کالری روزانه ({numberFormat.format(Math.round(value * (field.kind === "fat" ? 9 : 4)))} کیلوکالری)</span>}
                     </div>
                     <input className="goal-range" type="range" min={field.min} max={field.max} step={field.step} value={Math.min(field.max, Math.max(field.min, value))} style={{ "--goal-progress": `${progress}%` } as CSSProperties} onChange={(event) => handleChange(field.key, Number(event.target.value))} aria-label={`تنظیم ${field.title}`} />
+                    {field.kind === "calories" && <div className="goal-rangeEnds"><span>{numberFormat.format(field.min)}</span><span>{numberFormat.format(field.max)}</span></div>}
                   </article>
                 );
               })}

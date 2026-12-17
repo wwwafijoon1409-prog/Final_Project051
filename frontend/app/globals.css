@@ -2305,3 +2305,18 @@ a { color: inherit; text-decoration: none; }
 .goal-stepper button svg { width: 14px; height: 14px; display: block; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .goal-stepper button { outline: none !important; box-shadow: none; }
 .goal-stepper button svg { stroke-width: 1.3; }
+
+/* Calorie field refinements matching the reference card. */
+.goal-fieldCard.tone-calorie .goal-fieldIcon { overflow: hidden; background: transparent; }
+.goal-calorieReferenceIcon { width: 42px; height: 42px; display: block; border-radius: 11px; object-fit: cover; }
+.goal-fieldCard.tone-calorie .goal-inputRow { border: 1px solid rgba(67,255,211,.9); box-shadow: 0 0 7px rgba(67,255,211,.32); }
+.goal-numberInput.is-calorie > span { min-width: 76px; justify-content: center; text-align: center; }
+.goal-rangeCaption.is-calorieRecommendation { min-height: 23px; justify-content: flex-start; direction: rtl; white-space: nowrap; font-size: 9px; }
+.goal-rangeEnds { display: flex; justify-content: space-between; direction: ltr; margin-top: -1px; color: #89928f; font-size: 9px; line-height: 1.2; }
+[data-theme="dark"] .goal-fieldCard.tone-calorie .goal-inputRow { border-color: rgba(67,255,211,.84); box-shadow: 0 0 7px rgba(67,255,211,.25); }
+@media (max-width: 560px) {
+  .goal-numberInput.is-calorie > span { min-width: 66px; }
+  .goal-rangeCaption.is-calorieRecommendation { font-size: 8px; }
+}
+.goal-numberInput > span { background: #f1f3f4; }
+[data-theme="dark"] .goal-numberInput > span { background: #303a42; }
