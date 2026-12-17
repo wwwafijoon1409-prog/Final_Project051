@@ -4,6 +4,12 @@ import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+interface ProfileSummary {
+  height: number | null;
+  weight: number | null;
+  activity: string | null;
+}
+
 interface DailyGoals {
   target_calories: number;
   target_protein: number;
@@ -24,6 +30,7 @@ const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }
 const goalInputFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 2 });
 type GoalNumericField = "target_calories" | "target_protein" | "target_carbohydrates" | "target_fat";
 const goalModeLabels: Record<string, string> = { maintain: "تثبیت وزن", gain: "افزایش حجم", loss: "کاهش وزن" };
+const activityLabels: Record<string, string> = { sedentary: "کم‌تحرک", light: "سبک", moderate: "متوسط", active: "زیاد", very_active: "خیلی زیاد" };
 
 function getDonutLabelPoint(offset: number, size: number) {
   const angle = (offset + size / 2) * 3.6 - 90;
@@ -77,6 +84,7 @@ export default function GoalsPage() {
   const [success, setSuccess] = useState("");
   const [selectedGoalMode, setSelectedGoalMode] = useState("maintain");
   const [inputDrafts, setInputDrafts] = useState<Partial<Record<GoalNumericField, string>>>({});
+  const [profileSummary, setProfileSummary] = useState<ProfileSummary>({ height: null, weight: null, activity: null });
 
   async function fetchGoals() {
     setLoading(true);
@@ -120,6 +128,32 @@ export default function GoalsPage() {
     void fetchGoals();
     // fetchGoals only runs on first render to load the current user's saved targets.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const token = localStorage.getItem("smart_diet_token");
+    if (!token) return;
+    let cancelled = false;
+    const headers = { Accept: "application/json", Authorization: `Bearer ${token}` };
+    void Promise.all([
+      fetch(`${API_URL}/profile`, { headers }).then(readApiResponse).catch(() => null),
+      fetch(`${API_URL}/body-measurements`, { headers }).then(readApiResponse).catch(() => null),
+    ]).then(([profileResponse, measurementsResponse]) => {
+      if (cancelled) return;
+      const profileData = profileResponse?.data as { height_cm?: number | string | null; activity_level?: string | null; profile?: { height_cm?: number | string | null; activity_level?: string | null } } | null | undefined;
+      const profile = profileData?.profile ?? profileData;
+      let measurements: unknown = measurementsResponse?.data;
+      if (measurements && typeof measurements === "object" && "data" in measurements) measurements = measurements.data;
+      const latest = Array.isArray(measurements) ? measurements[0] as { weight_kg?: number | string | null } | undefined : undefined;
+      const height = Number(profile?.height_cm);
+      const weight = Number(latest?.weight_kg);
+      setProfileSummary({
+        height: Number.isFinite(height) && height > 0 ? height : null,
+        weight: Number.isFinite(weight) && weight > 0 ? weight : null,
+        activity: profile?.activity_level || null,
+      });
+    });
+    return () => { cancelled = true; };
   }, []);
 
   function handleChange(field: GoalNumericField, value: number) {
@@ -316,12 +350,12 @@ export default function GoalsPage() {
             </section>
 
             <section className="goals-sideCard goals-adviceCard">
-              <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z"/><path d="M9 22h6m-4-15 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>مشخصات و توصیه‌های هوشمند</h2>
-              <div className="goals-statPills"><span>کالری هدف: <b>{numberFormat.format(goals.target_calories)}</b></span><span>پروتئین: <b>{numberFormat.format(goals.target_protein)} گرم</b></span><span>فعالیت: <b>قابل تنظیم</b></span></div>
+              <h2>مشخصات و توصیه‌های هوشمند</h2>
+              <div className="goals-statPills"><span>قد: <b>{profileSummary.height === null ? "ثبت نشده" : `${numberFormat.format(profileSummary.height)} سانتی‌متر`}</b></span><span>وزن: <b>{profileSummary.weight === null ? "ثبت نشده" : `${new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 }).format(profileSummary.weight)} کیلوگرم`}</b></span><span>فعالیت: <b>{profileSummary.activity ? activityLabels[profileSummary.activity] || profileSummary.activity : "ثبت نشده"}</b></span></div>
               <ul>
-                <li><span aria-hidden="true">✓</span>هدف پروتئین را در وعده‌های روزانه تقسیم کنید.</li>
-                <li><span aria-hidden="true">✓</span>برای انرژی پایدار، کربوهیدرات‌های پیچیده را انتخاب کنید.</li>
-                <li><span aria-hidden="true">✓</span>چربی‌های سالم مانند آجیل و آووکادو را در برنامه بگنجانید.</li>
+                <li><span className="goals-checkIcon" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="m5.7 9 2.1 2.1 4.6-4.6"/></svg></span>دریافت {numberFormat.format(goals.target_protein)} گرم پروتئین برای حفظ عضلات عالی است</li>
+                <li><span className="goals-checkIcon" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="m5.7 9 2.1 2.1 4.6-4.6"/></svg></span>مصرف کربوهیدرات پیچیده (غلات کامل) توصیه می‌شود</li>
+                <li><span className="goals-checkIcon" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="m5.7 9 2.1 2.1 4.6-4.6"/></svg></span>چربی‌های سالم (آجیل، زیتون) را در اولویت قرار دهید</li>
               </ul>
             </section>
           </aside>
