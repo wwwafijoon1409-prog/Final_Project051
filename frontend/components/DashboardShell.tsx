@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -37,6 +37,23 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [userName, setUserName] = useState("دوست من");
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem("smart_diet_user");
+    if (!savedUser) return;
+    try {
+      const user = JSON.parse(savedUser) as { name?: unknown };
+      if (typeof user.name === "string" && user.name.trim()) {
+        // Resolve the signed-in user's name after the browser mounts.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setUserName(user.name.trim());
+      }
+    } catch {
+      // Ignore malformed cached user data and keep the generic greeting.
+    }
+  }, []);
+
   function logout() {
     localStorage.removeItem("smart_diet_token");
     localStorage.removeItem("smart_diet_user");
@@ -84,8 +101,17 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       <div className="dashboard-main">
         <header className="dashboard-topbar">
           <div className="topbar-heading">
-            <span className="topbar-eyebrow">Smart Diet · همراه سبک زندگی سالم</span>
-            <span className="topbar-title">امروز را با یک انتخاب خوب شروع کن 🌱</span>
+            {pathname === "/dashboard/weight" ? (
+              <>
+                <span className="topbar-eyebrow">سلام {userName} <span aria-hidden="true">🌱</span></span>
+                <span className="topbar-title">مدیریت وزن، ثبت، پایش و تحلیل تغییرات ترکیب بدن</span>
+              </>
+            ) : (
+              <>
+                <span className="topbar-eyebrow">Smart Diet · همراه سبک زندگی سالم</span>
+                <span className="topbar-title">امروز را با یک انتخاب خوب شروع کن 🌱</span>
+              </>
+            )}
           </div>
           <div className="topbar-actions">
             <label className="topbar-search">
