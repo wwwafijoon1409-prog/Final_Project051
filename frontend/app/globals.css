@@ -2345,3 +2345,62 @@ a { color: inherit; text-decoration: none; }
   border-color: #91b64b;
   box-shadow: 0 0 7px rgba(179,222,91,.42), inset 0 0 3px rgba(179,222,91,.15);
 }
+
+/* Improve readability across the nutrition goals page; gray helper copy is larger and bolder. */
+.nutritionGoals .goals-heroCopy h1 { font-size: 22px; }
+.nutritionGoals .goals-heroCopy p { font-size: 14px; font-weight: 700; }
+.nutritionGoals .goals-heroTags button,
+.nutritionGoals .goals-heroTags .goals-selectedMode { font-size: 12px; font-weight: 800; }
+.nutritionGoals .goals-backButton { font-size: 13px; }
+.nutritionGoals .goal-fieldHeading h2,
+.nutritionGoals .goals-sideCard > h2 { font-size: 16px; }
+.nutritionGoals .goal-fieldHeading p { color: #66716f; font-size: 12px; font-weight: 700; }
+.nutritionGoals .goal-numberInput input { font-size: 18px; }
+.nutritionGoals .goal-numberInput > span { color: #606b6b; font-size: 13px; font-weight: 700; }
+.nutritionGoals .goal-rangeCaption { color: #626e6b; font-size: 11px; font-weight: 700; }
+.nutritionGoals .goal-rangeEnds { color: #68736f; font-size: 11px; font-weight: 700; }
+.nutritionGoals .goal-rangeCaption.is-calorieRecommendation { font-size: 11px; }
+.nutritionGoals .goals-saveButton { font-size: 15px; }
+.nutritionGoals .goals-macroNotes strong { font-size: 13px; }
+.nutritionGoals .goals-macroNotes span { color: #626d6a; font-size: 12px; font-weight: 700; }
+.nutritionGoals .goals-donut strong { font-size: 15px; }
+.nutritionGoals .goals-donut small { color: #626d6a; font-size: 10px; font-weight: 700; }
+.nutritionGoals .goals-totalLine { color: #5e6966; font-size: 13px; font-weight: 800; }
+.nutritionGoals .goals-statPills span { color: #4f5c57; font-size: 11px; font-weight: 800; }
+.nutritionGoals .goals-statPills b { font-weight: 900; }
+.nutritionGoals .goals-adviceCard li { color: #3f4b47; font-size: 12px; font-weight: 700; line-height: 1.8; }
+.nutritionGoals .goals-notice,
+.nutritionGoals .goals-loading { font-size: 15px; font-weight: 700; }
+.nutritionGoals .goals-footnote { color: #626e69; font-size: 12px; font-weight: 700; }
+.nutritionGoals .goals-donutLabels text { font-size: 11px; }
+[data-theme="dark"] .nutritionGoals .goal-fieldHeading p,
+[data-theme="dark"] .nutritionGoals .goal-numberInput > span,
+[data-theme="dark"] .nutritionGoals .goal-rangeCaption,
+[data-theme="dark"] .nutritionGoals .goal-rangeEnds,
+[data-theme="dark"] .nutritionGoals .goals-macroNotes span,
+[data-theme="dark"] .nutritionGoals .goals-donut small,
+[data-theme="dark"] .nutritionGoals .goals-totalLine,
+[data-theme="dark"] .nutritionGoals .goals-statPills span,
+[data-theme="dark"] .nutritionGoals .goals-footnote { color: #d4ddd7; }
+@media (max-width: 760px) {
+  .nutritionGoals .goals-heroCopy h1 { font-size: 19px; }
+  .nutritionGoals .goals-heroCopy p { font-size: 13px; }
+  .nutritionGoals .goals-heroTags button,
+  .nutritionGoals .goals-heroTags .goals-selectedMode { font-size: 11px; }
+  .nutritionGoals .goals-backButton { font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .nutritionGoals .goals-heroCopy h1 { font-size: 17px; }
+  .nutritionGoals .goals-heroCopy p { font-size: 12px; }
+  .nutritionGoals .goals-heroTags button,
+  .nutritionGoals .goals-heroTags .goals-selectedMode { font-size: 10px; }
+  .nutritionGoals .goals-backButton { font-size: 11px; }
+  .nutritionGoals .goal-fieldHeading h2,
+  .nutritionGoals .goals-sideCard > h2 { font-size: 15px; }
+  .nutritionGoals .goal-fieldHeading p { font-size: 11px; }
+  .nutritionGoals .goal-rangeCaption { font-size: 10px; }
+  .nutritionGoals .goal-rangeCaption.is-calorieRecommendation { font-size: 10px; }
+  .nutritionGoals .goals-macroNotes strong { font-size: 12px; }
+  .nutritionGoals .goals-macroNotes span { font-size: 11px; }
+  .nutritionGoals .goals-adviceCard li { font-size: 11px; }
+}
