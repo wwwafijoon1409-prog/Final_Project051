@@ -61,7 +61,7 @@ function GoalModeIcon({ mode }: { mode: string }) {
 
 function GoalIcon({ kind }: { kind: string }) {
   if (kind === "calories") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.5c.7 3.3-.7 4.7-2 6.2-1.2 1.3-2.3 2.5-1.9 4.8.4-1 1.2-1.8 2.3-2.3-.2 2.1.5 3.2 1.4 4.1.3-1.8 1.3-2.9 2.6-4.4 2.5 2.5 3.4 5.1 2.4 7.7a6.6 6.6 0 0 1-12.7-2.4c0-4 2.7-7.6 7.9-13.7Z" /></svg>;
-  if (kind === "protein") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-1.3-2.1-1.6-4.6-.5-6.6.8-1.5 2.3-2.5 4.3-3l.6-4.8c.2-1.4 1.5-2.2 2.7-1.5.7.4 1 1.2.8 2l-.6 3.6c2.3-.3 4.4.5 5.3 2.1.9 1.6.3 3.4-1.1 4.6l-2.8 2.4c-2.1 1.8-5.7 2.3-8.7 1.2Z" /><path d="m11 12 4-1m-3 4 4-1" /></svg>;
+  if (kind === "protein") return <Image src="/goals-protein-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-proteinReferenceIcon" />;
   if (kind === "carbs") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-2.6 5.5-7.2 9-7.2s6 4.6 9 7.2c-3 3.2-6 4.8-9 4.8S6 17.2 3 14Z" /><path d="M5 13c2.6.7 5 .7 7-.2 2.3-1 4.2-2.9 6.2-5" /><path d="M9 10c.2 1.6.8 2.8 1.9 3.5" /></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7.2 17.9 4 14.9 4 10.3 4 7 6.1 5 8.5 5c1.6 0 2.8.9 3.5 2.2C12.7 5.9 13.9 5 15.5 5 17.9 5 20 7 20 10.3c0 4.6-3.2 7.6-8 10.7Z" /><path d="M12 7c-2.2 2.5-2.9 5.2-1.6 8" /></svg>;
 }
@@ -233,8 +233,8 @@ export default function GoalsPage() {
                         </div>
                       ) : (
                         <div className="goal-stepper" aria-label={`تغییر ${field.title}`}>
-                          <button type="button" aria-label={`افزایش ${field.step} ${field.unit}`} onClick={() => handleChange(field.key, value + field.step)}>⌃</button>
-                          <button type="button" aria-label={`کاهش ${field.step} ${field.unit}`} onClick={() => handleChange(field.key, Math.max(0, value - field.step))}>⌄</button>
+                          <button type="button" aria-label={`افزایش ${field.step} ${field.unit}`} onClick={() => handleChange(field.key, value + field.step)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 12 4-4 4 4" /></svg></button>
+                          <button type="button" aria-label={`کاهش ${field.step} ${field.unit}`} onClick={() => handleChange(field.key, Math.max(0, value - field.step))}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg></button>
                         </div>
                       )}
                     </div>
