@@ -2516,6 +2516,7 @@ a { color: inherit; text-decoration: none; }
 .weightMetricCardLatest { min-height: 126px; padding: 14px 18px 12px; border-color: #e2e6e4; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgba(37,44,54,.04); }
 .weightMetricCardLatest .weightMetricHeading { color: #202629; font-size: 13px; font-weight: 700; }
 .weightMetricCardLatest .weightMetricValue { margin-top: 7px; font-size: 26px; line-height: 1.2; }
+.weightMetricCardLatest .weightMetricValue small { color: inherit; font-size: inherit; font-weight: 800; }
 .weightMetricCardLatest > p { margin-top: 5px; color: #687277; font-size: 11px; font-weight: 500; }
 .weightMetricHeading { display: flex; align-items: center; justify-content: flex-start; gap: 8px; direction: rtl; color: #293238; font-size: 13px; font-weight: 800; }
 .weightMetricIcon { width: 24px; height: 24px; display: grid; flex: 0 0 24px; place-items: center; color: #9f8a35; }
