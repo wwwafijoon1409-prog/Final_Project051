@@ -62,8 +62,6 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                 href={link.href}
                 className={`dashboard-nav-link${active ? " is-active" : ""}${link.exact && active ? " is-home-active" : ""}`}
                 aria-label={link.label}
-                title={link.label}
-                data-label={link.label}
                 aria-current={active ? "page" : undefined}
               >
                 <span className={`nav-icon nav-icon-${link.icon}`} aria-hidden="true"><SidebarIcon name={link.icon} /></span>
