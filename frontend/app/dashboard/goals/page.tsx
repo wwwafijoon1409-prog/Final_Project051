@@ -64,8 +64,8 @@ function GoalModeIcon({ mode }: { mode: string }) {
 function GoalIcon({ kind }: { kind: string }) {
   if (kind === "calories") return <Image src="/goals-calorie-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-calorieReferenceIcon" />;
   if (kind === "protein") return <Image src="/goals-protein-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-proteinReferenceIcon" />;
-  if (kind === "carbs") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-2.6 5.5-7.2 9-7.2s6 4.6 9 7.2c-3 3.2-6 4.8-9 4.8S6 17.2 3 14Z" /><path d="M5 13c2.6.7 5 .7 7-.2 2.3-1 4.2-2.9 6.2-5" /><path d="M9 10c.2 1.6.8 2.8 1.9 3.5" /></svg>;
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C7.2 17.9 4 14.9 4 10.3 4 7 6.1 5 8.5 5c1.6 0 2.8.9 3.5 2.2C12.7 5.9 13.9 5 15.5 5 17.9 5 20 7 20 10.3c0 4.6-3.2 7.6-8 10.7Z" /><path d="M12 7c-2.2 2.5-2.9 5.2-1.6 8" /></svg>;
+  if (kind === "carbs") return <Image src="/goals-carbs-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-carbsReferenceIcon" />;
+  return <Image src="/goals-fat-reference.png" alt="" aria-hidden="true" width={42} height={42} className="goal-fatReferenceIcon" />;
 }
 
 export default function GoalsPage() {
