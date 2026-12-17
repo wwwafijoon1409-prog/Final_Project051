@@ -21,7 +21,7 @@ type SidebarIconName = (typeof links)[number]["icon"];
 
 function SidebarIcon({ name }: { name: SidebarIconName }) {
   if (name !== "home") {
-    const iconPath = name === "dumbbell" ? "/sidebar-icons/goals-target-icon.png" : name === "exercise" ? "/sidebar-icons/dumbbell.png" : `/sidebar-icons/${name}.png`;
+    const iconPath = name === "dumbbell" ? "/sidebar-icons/goals-target-icon-centered.png" : name === "exercise" ? "/sidebar-icons/dumbbell.png" : `/sidebar-icons/${name}.png`;
     return <Image src={iconPath} alt="" width={40} height={40} className="sidebar-reference-icon" />;
   }
 
