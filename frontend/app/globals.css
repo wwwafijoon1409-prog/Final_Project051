@@ -126,7 +126,7 @@ a { color: inherit; text-decoration: none; }
 .dashboard-brand { width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 0 38px; color: #fff; }
 .dashboard-brand-image { display: block; width: 100%; max-width: 94px; height: auto; object-fit: contain; }
 .sidebar-caption { display: none; }
-.dashboard-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(126,241,198,.68) rgba(255,255,255,.06); }
+.dashboard-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(126,241,198,.68) rgba(255,255,255,.06); }
 .dashboard-nav::-webkit-scrollbar { width: 3px; }
 .dashboard-nav::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(126,241,198,.68); }
 .dashboard-nav::-webkit-scrollbar-track { background: rgba(255,255,255,.06); }
@@ -140,8 +140,8 @@ a { color: inherit; text-decoration: none; }
 .dashboard-nav-link.is-active:not(.is-home-active)::before { content: ""; width: 54px; height: 56px; position: absolute; top: 50%; left: 50%; z-index: 0; transform: translate(-50%, -50%); background: url("/sidebar-icons/active-icon-frame.png") center / 100% 100% no-repeat; pointer-events: none; }
 .dashboard-nav-link.is-active:not(.is-home-active) .nav-icon { position: relative; z-index: 1; filter: brightness(0) saturate(100%) opacity(.78); }
 .dashboard-nav-link.is-home-active { border: 0; background: transparent; box-shadow: none; }
-.dashboard-nav-link.is-home-active::before { content: ""; width: 66px; height: 68px; position: absolute; top: 50%; left: 50%; z-index: 0; transform: translate(-50%, -50%); background: url("/sidebar-icons/home-active.png") center / 100% 100% no-repeat; pointer-events: none; }
-.dashboard-nav-link.is-home-active .nav-icon { visibility: hidden; width: 32px; height: 32px; }
+.dashboard-nav-link.is-home-active::before { content: ""; width: 66px; height: 68px; position: absolute; top: 50%; left: 50%; z-index: 0; transform: translate(-50%, -50%); background: url("/sidebar-icons/active-icon-frame.png") center / 100% 100% no-repeat; pointer-events: none; }
+.dashboard-nav-link.is-home-active .nav-icon { position: relative; z-index: 1; visibility: visible; width: 32px; height: 32px; filter: brightness(0) saturate(100%) opacity(.78); }
 .nav-icon { width: 32px; height: 32px; display: grid; place-items: center; line-height: 1; }
 .nav-icon svg, .nav-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .nav-icon-dumbbell { width: 38px; height: 32px; }
