@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = "/auth-api";
 
 type Measurement = {
   id: number;
@@ -15,10 +15,6 @@ type Measurement = {
   notes: string | null;
   created_at: string;
   updated_at: string;
-};
-
-type Profile = {
-  height_cm?: number | string | null;
 };
 
 const numberFormat = new Intl.NumberFormat("fa-IR", {
@@ -68,6 +64,24 @@ function getBMIStatus(bmi: number) {
   return "محدوده بالاتر";
 }
 
+function getBMIGroup(bmi: number) {
+  if (bmi < 18.5) return "کمبود وزن";
+  if (bmi < 25) return "وزن طبیعی";
+  if (bmi < 30) return "اضافه وزن";
+  return "چاقی";
+}
+
+function polarPoint(cx: number, cy: number, radius: number, angle: number) {
+  const radians = (angle * Math.PI) / 180;
+  return { x: cx + radius * Math.cos(radians), y: cy - radius * Math.sin(radians) };
+}
+
+function describeGaugeArc(cx: number, cy: number, radius: number, start: number, end: number) {
+  const first = polarPoint(cx, cy, radius, start);
+  const last = polarPoint(cx, cy, radius, end);
+  return `M ${first.x} ${first.y} A ${radius} ${radius} 0 0 1 ${last.x} ${last.y}`;
+}
+
 export default function WeightPage() {
   const router = useRouter();
 
@@ -86,6 +100,8 @@ export default function WeightPage() {
 
   useEffect(() => {
     const today = getToday();
+    // Seed the date-only control after the client mounts.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeasurementDate(today);
 
     const token = localStorage.getItem("smart_diet_token");
@@ -205,8 +221,7 @@ export default function WeightPage() {
       const x =
         sortedMeasurements.length === 1
           ? width / 2
-          : width -
-            padding -
+          : padding +
             (index / (sortedMeasurements.length - 1)) *
               (width - padding * 2);
 
@@ -225,11 +240,15 @@ export default function WeightPage() {
     });
   }, [sortedMeasurements]);
 
-  const chartPath = chartPoints
-    .map((point, index) =>
-      `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
-    )
-    .join(" ");
+  const chartPath = chartPoints.reduce((path, point, index) => {
+    if (index === 0) return `M ${point.x} ${point.y}`;
+    const previous = chartPoints[index - 1];
+    const middleX = (previous.x + point.x) / 2;
+    return `${path} C ${middleX} ${previous.y}, ${middleX} ${point.y}, ${point.x} ${point.y}`;
+  }, "");
+  const chartAreaPath = chartPoints.length > 0
+    ? `${chartPath} L ${chartPoints[chartPoints.length - 1].x} 210 L ${chartPoints[0].x} 210 Z`
+    : "";
 
   async function handleAddMeasurement(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -374,411 +393,193 @@ export default function WeightPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-background">
-        <p className="text-muted">در حال بارگذاری اطلاعات وزن...</p>
+      <main className="weightPage weightLoading" dir="rtl" aria-live="polite">
+        <span className="weightLoadingMark" aria-hidden="true" />
+        <p>در حال بارگذاری اطلاعات وزن...</p>
       </main>
     );
   }
 
+  const gaugeValue = currentBMI ?? 22.5;
+  const clampedBMI = Math.min(35, Math.max(15, gaugeValue));
+  const bmiAngle = 180 - ((clampedBMI - 15) / 20) * 180;
+  const needlePoint = polarPoint(160, 148, 66, bmiAngle);
+  const bmiMarker = polarPoint(160, 148, 97, bmiAngle);
+
   return (
-    <main className="min-h-screen bg-background p-4 sm:p-6 lg:p-8" dir="rtl">
-      <div className="max-w-7xl mx-auto">
+    <main className="weightPage" dir="rtl">
+      <h1 className="weightVisuallyHidden">مدیریت وزن و اندازه‌گیری</h1>
 
-        {/* Header */}
-        <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-primary">
-              مدیریت وزن
-            </h1>
-            <p className="text-muted mt-2">
-              ثبت و بررسی روند تغییرات وزن بدن
-            </p>
+      {(error || success) && (
+        <div className={`weightNotice${error ? " is-error" : " is-success"}`} role={error ? "alert" : "status"}>
+          <span aria-hidden="true">{error ? "!" : "✓"}</span>{error || success}
+        </div>
+      )}
+
+      <section className="weightMetrics" aria-label="خلاصه وضعیت وزن" dir="ltr">
+        <article className="weightMetricCard" dir="rtl">
+          <div className="weightMetricHeading">
+            <span>آخرین وزن ثبت‌شده</span>
+            <i className="weightMetricIcon is-weight" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 7.8V6.5a4.8 4.8 0 0 1 9.6 0v1.3M5.5 8h13a2 2 0 0 1 2 2v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V10a2 2 0 0 1 2-2Z"/></svg></i>
           </div>
+          <div className="weightMetricValue">{latestMeasurement ? formatNumber(Number(latestMeasurement.weight_kg)) : "—"}<small>{latestMeasurement ? "کیلوگرم" : ""}</small></div>
+          <p>{latestMeasurement ? `ثبت‌شده در ${formatDate(latestMeasurement.measured_at)}` : "هنوز وزنی ثبت نشده"}</p>
+        </article>
 
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard")}
-            className="rounded-xl border border-border px-5 py-3 hover:bg-surface transition"
-          >
-            بازگشت به داشبورد
-          </button>
-        </header>
-
-        {/* Messages */}
-        {error && (
-          <div className="mb-6 rounded-2xl border border-red-300 bg-red-50 text-red-700 p-4">
-            {error}
+        <article className="weightMetricCard" dir="rtl">
+          <div className="weightMetricHeading">
+            <span>تغییر نسبت به قبل</span>
+            <i className="weightMetricIcon is-change" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 7 6 6 4-4 6 7M14 16h6v-6"/></svg></i>
           </div>
-        )}
-
-        {success && (
-          <div className="mb-6 rounded-2xl border border-green-300 bg-green-50 text-green-700 p-4">
-            {success}
+          <div className={`weightMetricValue${weightDifference !== null && weightDifference > 0 ? " is-up" : " is-down"}`}>
+            {weightDifference === null ? "—" : `${weightDifference > 0 ? "+" : ""}${formatNumber(weightDifference)}`}
+            {weightDifference !== null && <small>کیلوگرم</small>}
           </div>
-        )}
-
-        {/* Summary cards */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-
-          {/* Current weight */}
-          <div className="bg-surface border border-border rounded-2xl p-6">
-            <div className="text-3xl mb-3">⚖️</div>
-            <p className="text-muted text-sm mb-2">آخرین وزن ثبت‌شده</p>
-
-            <h2 className="text-3xl font-bold text-primary">
-              {latestMeasurement
-                ? formatNumber(Number(latestMeasurement.weight_kg))
-                : "—"}
-              {latestMeasurement && (
-                <span className="text-base mr-2 text-muted">کیلوگرم</span>
-              )}
-            </h2>
-
-            {latestMeasurement && (
-              <p className="text-muted text-xs mt-3">
-                {formatDate(latestMeasurement.measured_at)}
-              </p>
-            )}
+          <div className="weightMetricFoot">
+            <span className={`weightTrendPill${weightDifference !== null && weightDifference > 0 ? " is-warning" : ""}`}>{weightDifference === null ? "نیاز به ثبت قبلی" : weightDifference <= 0 ? "روند مثبت" : "روند افزایشی"}</span>
+            <p>{previousMeasurement ? (weightDifference !== null && weightDifference > 0 ? "افزایش وزن در بازه اخیر" : "کاهش وزن در بازه اخیر") : "برای مقایسه، دو ثبت لازم است"}</p>
           </div>
+        </article>
 
-          {/* Weight difference */}
-          <div className="bg-surface border border-border rounded-2xl p-6">
-            <div className="text-3xl mb-3">📈</div>
-            <p className="text-muted text-sm mb-2">تغییر نسبت به ثبت قبلی</p>
-
-            <h2 className="text-3xl font-bold">
-              {weightDifference === null
-                ? "—"
-                : `${weightDifference > 0 ? "+" : ""}${formatNumber(weightDifference)}`}
-              {weightDifference !== null && (
-                <span className="text-base mr-2 text-muted">کیلوگرم</span>
-              )}
-            </h2>
-
-            <p className="text-muted text-xs mt-3">
-              {previousMeasurement
-                ? "مقایسه با اندازه‌گیری قبلی"
-                : "برای مقایسه، حداقل دو رکورد لازم است"}
-            </p>
+        <article className="weightMetricCard" dir="rtl">
+          <div className="weightMetricHeading">
+            <span>شاخص توده بدنی (BMI)</span>
+            <i className="weightMetricIcon is-bmi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14v13H5zM8 15l3-3 2 2 3-4"/><path d="M8 8.5h.01"/></svg></i>
           </div>
-
-          {/* BMI */}
-          <div className="bg-surface border border-border rounded-2xl p-6">
-            <div className="text-3xl mb-3">🧮</div>
-            <p className="text-muted text-sm mb-2">شاخص توده بدنی (BMI)</p>
-
-            <h2 className="text-3xl font-bold">
-              {currentBMI ? formatNumber(currentBMI) : "—"}
-            </h2>
-
-            <p className="text-muted text-xs mt-3">
-              {currentBMI
-                ? getBMIStatus(currentBMI)
-                : height
-                  ? "ابتدا وزن ثبت کن"
-                  : "قد را در پروفایل ثبت کن"}
-            </p>
+          <div className="weightMetricValue">{currentBMI ? formatNumber(currentBMI) : "—"}</div>
+          <div className="weightMetricFoot">
+            <span className="bmiStatusPill">{currentBMI ? getBMIGroup(currentBMI) : "قد لازم است"}</span>
+            <p>{currentBMI ? getBMIStatus(currentBMI) : height ? "ابتدا وزن ثبت کن" : "قد را در پروفایل ثبت کن"}</p>
           </div>
+        </article>
 
-          {/* Total measurements */}
-          <div className="bg-surface border border-border rounded-2xl p-6">
-            <div className="text-3xl mb-3">📋</div>
-            <p className="text-muted text-sm mb-2">تعداد اندازه‌گیری‌ها</p>
-
-            <h2 className="text-3xl font-bold">
-              {formatNumber(measurements.length)}
-            </h2>
-
-            <p className="text-muted text-xs mt-3">
-              رکورد ذخیره‌شده
-            </p>
+        <article className="weightMetricCard" dir="rtl">
+          <div className="weightMetricHeading">
+            <span>تعداد اندازه‌گیری‌ها</span>
+            <i className="weightMetricIcon is-count" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 3v3m6-3v3M8.5 10h7m-7 4h7m-7 4h4"/></svg></i>
           </div>
-        </section>
+          <div className="weightMetricValue">{formatNumber(measurements.length)}<small>رکورد</small></div>
+          <p>تاریخچه اندازه‌گیری‌ها</p>
+        </article>
+      </section>
 
-        {/* Add measurement form */}
-        <section className="bg-surface border border-border rounded-2xl p-6 mb-8">
-          <h2 className="text-xl font-bold mb-6">
-            ثبت اندازه‌گیری جدید
-          </h2>
-
-          <form onSubmit={handleAddMeasurement}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  وزن (کیلوگرم) *
+      <div className="weightMainGrid" dir="ltr">
+        <div className="weightColumn" dir="rtl">
+          <section className="weightCard weightAddCard">
+            <h2><span className="weightPlusIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>ثبت اندازه‌گیری جدید</h2>
+            <form onSubmit={handleAddMeasurement} className="weightForm">
+              <div className="weightFormGrid" dir="ltr">
+                <label dir="rtl">تاریخ اندازه‌گیری <b>*</b>
+                  <input type="date" required value={measurementDate} onChange={(event) => setMeasurementDate(event.target.value)} />
                 </label>
-
-                <input
-                  type="number"
-                  step="0.01"
-                  min="1"
-                  max="500"
-                  required
-                  value={weight}
-                  onChange={(e) => setWeight(e.target.value)}
-                  placeholder="مثلاً 70.5"
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  درصد چربی بدن (اختیاری)
+                <label dir="rtl">درصد چربی بدن <span>(اختیاری)</span>
+                  <input type="number" step="0.01" min="0" max="100" value={bodyFat} onChange={(event) => setBodyFat(event.target.value)} placeholder="مثلاً ۲۲٪" />
                 </label>
-
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  max="100"
-                  value={bodyFat}
-                  onChange={(e) => setBodyFat(e.target.value)}
-                  placeholder="مثلاً 22"
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  تاریخ اندازه‌گیری *
+                <label className="weightNotesField" dir="rtl">یادداشت
+                  <input type="text" value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="اختیاری (مثلاً بعد از تمرین)" />
                 </label>
-
-                <input
-                  type="date"
-                  required
-                  value={measurementDate}
-                  onChange={(e) => setMeasurementDate(e.target.value)}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  یادداشت
+                <label dir="rtl">وزن (کیلوگرم) <b>*</b>
+                  <input type="number" step="0.01" min="1" max="500" required value={weight} onChange={(event) => setWeight(event.target.value)} placeholder="مثلاً ۷۲" />
                 </label>
-
-                <input
-                  type="text"
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="اختیاری"
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 outline-none focus:border-primary"
-                />
               </div>
+              <button className="weightSubmit" type="submit" disabled={saving}>
+                {saving ? "در حال ثبت…" : "ثبت وزن و اندازه‌گیری"}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              </button>
+            </form>
+          </section>
+
+          <section className="weightCard weightChartCard">
+            <div className="weightChartHeading">
+              <div>
+                <h2>نمودار تغییرات وزن</h2>
+                <p>روند وزن ثبت‌شده در طول زمان</p>
+              </div>
+              {latestMeasurement && <span className="weightLatestPill">آخرین وزن: {formatNumber(Number(latestMeasurement.weight_kg))} کیلوگرم</span>}
             </div>
-
-            <button
-              type="submit"
-              disabled={saving}
-              className="mt-6 rounded-xl bg-primary text-white px-6 py-3 font-semibold hover:opacity-90 transition disabled:opacity-50"
-            >
-              {saving ? "در حال ثبت..." : "ثبت وزن"}
-            </button>
-          </form>
-        </section>
-
-        {/* Weight chart */}
-        <section className="bg-surface border border-border rounded-2xl p-6 mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-            <div>
-              <h2 className="text-xl font-bold">
-                نمودار تغییرات وزن
-              </h2>
-              <p className="text-muted text-sm mt-1">
-                روند وزن ثبت‌شده در طول زمان
-              </p>
-            </div>
-
-            {latestMeasurement && (
-              <div className="text-primary font-bold">
-                آخرین وزن: {formatNumber(Number(latestMeasurement.weight_kg))} کیلوگرم
+            {chartPoints.length === 0 ? (
+              <div className="weightChartEmpty"><span aria-hidden="true">⌁</span><p>هنوز داده‌ای برای نمایش نمودار وجود ندارد.</p><small>اولین وزن خود را ثبت کن تا نمودار ساخته شود.</small></div>
+            ) : (
+              <div className="weightChartWrap">
+                <svg viewBox="0 0 700 250" className="weightChartSvg" role="img" aria-label="نمودار تغییرات وزن">
+                  <defs>
+                    <linearGradient id="weightAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#b8e749" stopOpacity=".72"/><stop offset="100%" stopColor="#dff2a3" stopOpacity=".16"/></linearGradient>
+                    <linearGradient id="weightLineFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#b7df50"/><stop offset="100%" stopColor="#80c82d"/></linearGradient>
+                  </defs>
+                  <line x1="25" y1="210" x2="675" y2="210" className="weightChartBaseline" />
+                  <path d={chartAreaPath} fill="url(#weightAreaFill)" />
+                  {chartPoints.length > 1 && <path d={chartPath} className="weightChartLine" />}
+                  {chartPoints.map((point, index) => (
+                    <g key={`${point.date}-${index}`}>
+                      <circle cx={point.x} cy={point.y} r="7" className="weightChartPoint" />
+                      <circle cx={point.x} cy={point.y} r="3.2" className="weightChartPointCore" />
+                      {(index === 0 || index === chartPoints.length - 1) && <text x={point.x} y={point.y - 18} className="weightChartValue" textAnchor={index === 0 ? "start" : index === chartPoints.length - 1 ? "end" : "middle"}>{formatNumber(point.weight)} کیلوگرم</text>}
+                    </g>
+                  ))}
+                </svg>
+                <div className="weightChartDates" dir="ltr">
+                  <span>{formatDateShort(sortedMeasurements[0].measured_at)}</span>
+                  {sortedMeasurements.length > 2 && <span>{formatDateShort(sortedMeasurements[Math.floor((sortedMeasurements.length - 1) / 2)].measured_at)}</span>}
+                  {sortedMeasurements.length > 1 && <span>{formatDateShort(sortedMeasurements[sortedMeasurements.length - 1].measured_at)}</span>}
+                </div>
               </div>
             )}
-          </div>
+          </section>
+        </div>
 
-          {chartPoints.length === 0 ? (
-            <div className="py-16 text-center text-muted">
-              <div className="text-5xl mb-4">📊</div>
-              <p>هنوز داده‌ای برای نمایش نمودار وجود ندارد.</p>
-              <p className="text-sm mt-2">
-                اولین وزن خود را ثبت کن تا نمودار ساخته شود.
-              </p>
-            </div>
-          ) : (
-            <div className="w-full overflow-x-auto">
-              <svg
-                viewBox="0 0 700 250"
-                className="w-full min-w-[500px]"
-                role="img"
-                aria-label="نمودار تغییرات وزن"
-              >
-                {/* Grid */}
-                {[50, 100, 150, 200].map((y) => (
-                  <line
-                    key={y}
-                    x1="20"
-                    y1={y}
-                    x2="680"
-                    y2={y}
-                    stroke="currentColor"
-                    opacity="0.08"
-                    strokeDasharray="5 5"
-                  />
-                ))}
-
-                {/* Chart line */}
-                {chartPoints.length > 1 && (
-                  <path
-                    d={chartPath}
-                    fill="none"
-                    stroke="var(--color-primary, #315f4c)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                )}
-
-                {/* Points */}
-                {chartPoints.map((point, index) => (
-                  <g key={index}>
-                    <circle
-                      cx={point.x}
-                      cy={point.y}
-                      r="7"
-                      fill="var(--color-primary, #315f4c)"
-                    />
-
-                    <text
-                      x={point.x}
-                      y={point.y - 15}
-                      textAnchor="middle"
-                      fontSize="13"
-                      fill="currentColor"
-                    >
-                      {formatNumber(point.weight)}
-                    </text>
-                  </g>
-                ))}
+        <div className="weightColumn" dir="rtl">
+          <section className="weightCard bmiCard">
+            <h2>تحلیل شاخص توده بدنی (BMI)</h2>
+            <div className="bmiGauge">
+              <svg viewBox="0 0 320 190" role="img" aria-label={currentBMI ? `شاخص توده بدنی ${formatNumber(currentBMI)}، ${getBMIGroup(currentBMI)}` : "نمایش شاخص توده بدنی"}>
+                <path d={describeGaugeArc(160, 148, 98, 180, 148.5)} className="bmiArc is-low" />
+                <path d={describeGaugeArc(160, 148, 98, 148.5, 90)} className="bmiArc is-normal" />
+                <path d={describeGaugeArc(160, 148, 98, 90, 45)} className="bmiArc is-over" />
+                <path d={describeGaugeArc(160, 148, 98, 45, 0)} className="bmiArc is-high" />
+                <text x="22" y="118" className="bmiRangeLabel">کم‌وزن</text>
+                <text x="114" y="32" className="bmiRangeLabel">نرمال</text>
+                <text x="208" y="34" className="bmiRangeLabel">اضافه وزن</text>
+                <text x="276" y="118" className="bmiRangeLabel">چاقی</text>
+                <text x="84" y="127" className="bmiTickLabel">۱۸٫۵</text>
+                <text x="134" y="58" className="bmiTickLabel">۲۴٫۹</text>
+                <text x="178" y="58" className="bmiTickLabel">۲۵</text>
+                <text x="226" y="127" className="bmiTickLabel">۳۰</text>
+                {currentBMI && <circle cx={bmiMarker.x} cy={bmiMarker.y} r="5.5" className="bmiNeedleMarker" />}
+                <path d={`M 160 148 L ${needlePoint.x} ${needlePoint.y}`} className="bmiNeedle" />
+                <circle cx="160" cy="148" r="7" className="bmiNeedlePivot" />
               </svg>
-
-              <div className="flex justify-between text-xs text-muted mt-2">
-                <span>
-                  {formatDateShort(sortedMeasurements[0].measured_at)}
-                </span>
-
-                <span>
-                  {formatDateShort(
-                    sortedMeasurements[sortedMeasurements.length - 1]
-                      .measured_at
-                  )}
-                </span>
-              </div>
             </div>
-          )}
-        </section>
-
-        {/* History */}
-        <section className="bg-surface border border-border rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold">
-              تاریخچه اندازه‌گیری‌ها
-            </h2>
-          </div>
-
-          {measurements.length === 0 ? (
-            <div className="text-center py-12 text-muted">
-              <div className="text-5xl mb-4">⚖️</div>
-              <p>هنوز هیچ اندازه‌گیری ثبت نشده است.</p>
+            <div className="bmiDescription">
+              <strong>درباره BMI:</strong>
+              <p>شاخص توده بدنی (BMI) معیاری کلی برای سنجش تناسب وزن بر اساس قد است. برای بررسی دقیق‌تر ترکیب بدن، درصد چربی و توده عضلانی را پایش کنید.</p>
+              {!height && <button type="button" onClick={() => router.push("/dashboard/profile")}>ثبت قد در پروفایل <span aria-hidden="true">←</span></button>}
             </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[650px] text-right">
-                <thead>
-                  <tr className="border-b border-border text-muted text-sm">
-                    <th className="py-4 px-3">تاریخ</th>
-                    <th className="py-4 px-3">وزن</th>
-                    <th className="py-4 px-3">چربی بدن</th>
-                    <th className="py-4 px-3">یادداشت</th>
-                    <th className="py-4 px-3">عملیات</th>
-                  </tr>
-                </thead>
+          </section>
 
-                <tbody>
-                  {[...measurements]
-                    .sort(
-                      (a, b) =>
-                        new Date(b.measured_at).getTime() -
-                        new Date(a.measured_at).getTime()
-                    )
-                    .map((measurement) => (
-                      <tr
-                        key={measurement.id}
-                        className="border-b border-border last:border-0 hover:bg-background transition"
-                      >
-                        <td className="py-4 px-3 whitespace-nowrap">
-                          {formatDate(measurement.measured_at)}
-                        </td>
-
-                        <td className="py-4 px-3 font-bold">
-                          {formatNumber(Number(measurement.weight_kg))}
-                          <span className="text-muted text-xs mr-1">
-                            کیلوگرم
-                          </span>
-                        </td>
-
-                        <td className="py-4 px-3">
-                          {measurement.body_fat_percentage !== null
-                            ? `${formatNumber(Number(measurement.body_fat_percentage))}٪`
-                            : "—"}
-                        </td>
-
-                        <td className="py-4 px-3 max-w-[200px] truncate">
-                          {measurement.notes || "—"}
-                        </td>
-
-                        <td className="py-4 px-3">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleDeleteMeasurement(measurement.id)
-                            }
-                            className="text-red-500 hover:text-red-700 transition"
-                          >
-                            حذف
-                          </button>
-                        </td>
+          <section className="weightCard weightHistoryCard">
+            <h2>تاریخچه اندازه‌گیری‌ها</h2>
+            {measurements.length === 0 ? (
+              <div className="weightHistoryEmpty"><span aria-hidden="true">▤</span><p>هنوز هیچ اندازه‌گیری ثبت نشده است.</p></div>
+            ) : (
+              <div className="weightTableWrap">
+                <table className="weightTable">
+                  <thead><tr><th>تاریخ</th><th>وزن</th><th>چربی بدن</th><th>یادداشت</th><th>عملیات</th></tr></thead>
+                  <tbody>
+                    {[...measurements].sort((a, b) => new Date(b.measured_at).getTime() - new Date(a.measured_at).getTime()).map((measurement) => (
+                      <tr key={measurement.id}>
+                        <td>{formatDate(measurement.measured_at)}</td>
+                        <td><strong>{formatNumber(Number(measurement.weight_kg))}</strong> کیلوگرم</td>
+                        <td>{measurement.body_fat_percentage !== null ? `${formatNumber(Number(measurement.body_fat_percentage))}٪` : "—"}</td>
+                        <td className="weightTableNote">{measurement.notes || "—"}</td>
+                        <td><button type="button" className="weightDelete" onClick={() => void handleDeleteMeasurement(measurement.id)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-10 0V4h4v3m-8 0 1 13h10l1-13M10 11v5m4-5v5"/></svg>حذف</button></td>
                       </tr>
                     ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-
-        {/* BMI information */}
-        <section className="mt-8 bg-surface border border-border rounded-2xl p-6">
-          <h2 className="font-bold text-lg mb-3">
-            درباره شاخص توده بدنی
-          </h2>
-
-          <p className="text-muted text-sm leading-8">
-            شاخص توده بدنی (BMI) از تقسیم وزن بر مجذور قد بر حسب متر
-            محاسبه می‌شود. این شاخص یک معیار کلی است و به‌تنهایی
-            وضعیت سلامت یا ترکیب بدن را مشخص نمی‌کند.
-          </p>
-
-          {!height && (
-            <button
-              type="button"
-              onClick={() => router.push("/dashboard/profile")}
-              className="mt-4 text-primary font-semibold hover:underline"
-            >
-              تکمیل قد در پروفایل ←
-            </button>
-          )}
-        </section>
-
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        </div>
       </div>
     </main>
   );

@@ -2497,3 +2497,140 @@ a { color: inherit; text-decoration: none; }
   .exerciseDelete { grid-column: 3; grid-row: 1 / span 2; }
   .exerciseLogMark { width: 34px; height: 34px; grid-row: 1 / span 2; }
 }
+
+/* Weight and body-measurement dashboard — reference layout */
+.weightPage { width: 100%; max-width: 1240px; min-height: calc(100vh - 190px); margin: 0 auto; padding: 0 22px 24px; color: #202a30; }
+.weightVisuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.weightLoading { display: flex; min-height: 330px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6f7a77; font-size: 14px; font-weight: 700; }
+.weightLoadingMark { width: 28px; height: 28px; border: 3px solid #dfe9d7; border-top-color: #80b93d; border-radius: 50%; animation: weightSpin .8s linear infinite; }
+@keyframes weightSpin { to { transform: rotate(360deg); } }
+.weightNotice { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; padding: 10px 13px; border: 1px solid #d5e6cb; border-radius: 11px; color: #43752f; background: #f3faed; font-size: 12px; font-weight: 700; }
+.weightNotice > span { width: 21px; height: 21px; display: grid; flex: 0 0 21px; place-items: center; border-radius: 50%; color: #4c8335; background: #e5f2d9; font-size: 12px; font-weight: 900; }
+.weightNotice.is-error { border-color: #f1cfca; color: #a3443b; background: #fff5f3; }
+.weightMetrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+.weightMetricCard, .weightCard { min-width: 0; border: 1px solid #e2e8e4; border-radius: 16px; background: var(--surface,#fff); box-shadow: 0 3px 12px rgba(37,44,54,.035); }
+.weightMetricCard { min-height: 126px; padding: 16px 18px 13px; direction: rtl; }
+.weightMetricHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #293238; font-size: 13px; font-weight: 800; }
+.weightMetricIcon { width: 24px; height: 24px; display: grid; flex: 0 0 24px; place-items: center; color: #9f8a35; }
+.weightMetricIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.weightMetricIcon.is-change { color: #5a9c43; }
+.weightMetricIcon.is-bmi { color: #af9b4c; }
+.weightMetricIcon.is-count { color: #ad9b4d; }
+.weightMetricValue { display: flex; align-items: baseline; gap: 8px; margin-top: 7px; color: #11191d; font-size: 27px; font-weight: 900; line-height: 1.2; }
+.weightMetricValue small { color: #39434a; font-size: 14px; font-weight: 800; }
+.weightMetricValue.is-up { color: #a04d3e; }
+.weightMetricValue.is-down { color: #151e22; }
+.weightMetricCard > p { margin: 5px 0 0; color: #687277; font-size: 11px; font-weight: 600; }
+.weightMetricFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.weightMetricFoot p { margin: 0; color: #687277; font-size: 11px; font-weight: 600; }
+.weightTrendPill, .bmiStatusPill { padding: 4px 8px; border-radius: 99px; color: #397746; background: #e4f7e9; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.weightTrendPill.is-warning { color: #886623; background: #fff1ca; }
+.bmiStatusPill { color: #805f23; background: #fff0c6; }
+.weightMainGrid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 18px; margin-top: 18px; }
+.weightColumn { min-width: 0; display: grid; align-content: start; gap: 16px; }
+.weightCard { padding: 17px 19px; direction: rtl; }
+.weightCard h2 { display: flex; align-items: center; gap: 8px; margin: 0; color: #182126; font-size: 16px; font-weight: 900; }
+.weightAddCard { min-height: 188px; }
+.weightPlusIcon { width: 23px; height: 23px; display: grid; place-items: center; color: #28333a; }
+.weightPlusIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.weightForm { margin-top: 15px; }
+.weightFormGrid { display: grid; grid-template-columns: minmax(110px,.86fr) minmax(115px,.86fr) minmax(160px,1.65fr) minmax(120px,1fr); align-items: end; gap: 10px; }
+.weightFormGrid label { min-width: 0; display: grid; gap: 6px; color: #46514f; font-size: 11px; font-weight: 700; }
+.weightFormGrid label > b { display: inline; color: #9c554a; }
+.weightFormGrid label > span { color: #7a8581; font-weight: 500; }
+.weightFormGrid input { width: 100%; min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #d9dfdc; border-radius: 10px; outline: none; color: #273138; background: #fff; font: inherit; font-size: 12px; font-weight: 600; }
+.weightFormGrid input:focus { border-color: #8fbf57; box-shadow: 0 0 0 2px rgba(143,191,87,.12); }
+.weightFormGrid input::placeholder { color: #939c99; font-size: 11px; font-weight: 400; }
+.weightSubmit { min-height: 37px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; padding: 0 13px; border: 1px solid rgba(67,255,211,.7); border-radius: 9px; color: #fff; background: linear-gradient(100deg,#4c922c,#398322); font: inherit; font-size: 11px; font-weight: 800; box-shadow: 0 0 5px rgba(67,255,211,.18); }
+.weightSubmit svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.weightSubmit:hover { filter: brightness(1.05); }
+.weightSubmit:disabled { cursor: wait; opacity: .65; }
+.weightChartCard { min-height: 280px; padding-bottom: 13px; }
+.weightChartHeading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.weightChartHeading h2 { display: block; }
+.weightChartHeading p { margin: 4px 0 0; color: #76817e; font-size: 11px; font-weight: 600; }
+.weightLatestPill { padding: 5px 9px; border: 1px solid #e2e8e4; border-radius: 99px; color: #4d5956; background: #fafbfa; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.weightChartWrap { margin-top: 10px; }
+.weightChartSvg { display: block; width: 100%; height: 194px; overflow: visible; }
+.weightChartBaseline { stroke: #aeb6b2; stroke-width: 1.2; stroke-dasharray: 4 5; }
+.weightChartLine { fill: none; stroke: url(#weightLineFill); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.weightChartPoint { fill: #a5d43d; stroke: #fff; stroke-width: 2.5; }
+.weightChartPointCore { fill: #80b735; }
+.weightChartValue { fill: #222b30; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; }
+.weightChartDates { display: flex; justify-content: space-between; gap: 8px; margin: -1px 9px 0; color: #737d7a; font-size: 10px; font-weight: 600; }
+.weightChartEmpty, .weightHistoryEmpty { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #6d7875; text-align: center; }
+.weightChartEmpty > span, .weightHistoryEmpty > span { color: #a3c374; font-size: 35px; }
+.weightChartEmpty p, .weightHistoryEmpty p { margin: 0; color: #46524e; font-size: 13px; font-weight: 800; }
+.weightChartEmpty small { font-size: 11px; }
+.bmiCard { min-height: 276px; padding-bottom: 14px; }
+.bmiCard > h2 { justify-content: flex-start; }
+.bmiGauge { width: min(100%, 350px); height: 154px; margin: 0 auto; }
+.bmiGauge svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bmiArc { fill: none; stroke-width: 16; }
+.bmiArc.is-low { stroke: #50b85a; }
+.bmiArc.is-normal { stroke: #9fd43f; }
+.bmiArc.is-over { stroke: #efbb37; }
+.bmiArc.is-high { stroke: #e95252; }
+.bmiRangeLabel { fill: #1f282e; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 13px; font-weight: 900; text-anchor: middle; }
+.bmiTickLabel { fill: #75807d; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 9px; font-weight: 700; text-anchor: middle; }
+.bmiNeedle { stroke: #27323a; stroke-width: 7; stroke-linecap: round; }
+.bmiNeedlePivot { fill: #27323a; }
+.bmiNeedleMarker { fill: #27323a; stroke: #fff; stroke-width: 3; }
+.bmiDescription { padding: 10px 13px; border: 1px solid #e2e6e7; border-radius: 10px; color: #495451; background: #f8f9f8; font-size: 11px; line-height: 1.65; }
+.bmiDescription strong { color: #202a30; font-size: 12px; font-weight: 900; }
+.bmiDescription p { margin: 3px 0 0; }
+.bmiDescription button { margin-top: 5px; padding: 0; border: 0; color: #4d8438; background: transparent; font: inherit; font-weight: 800; }
+.weightHistoryCard { min-height: 188px; }
+.weightHistoryCard h2 { margin-bottom: 12px; }
+.weightTableWrap { width: 100%; overflow-x: auto; }
+.weightTable { width: 100%; min-width: 520px; border-collapse: collapse; text-align: right; font-size: 11px; }
+.weightTable thead { background: #f4f6f5; }
+.weightTable th { padding: 8px 9px; color: #66716e; font-weight: 800; white-space: nowrap; }
+.weightTable td { padding: 9px; border-top: 1px solid #ebefec; color: #303a3e; white-space: nowrap; }
+.weightTable td strong { color: #172126; font-weight: 900; }
+.weightTableNote { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+.weightDelete { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border: 0; color: #b14545; background: transparent; font: inherit; font-size: 11px; font-weight: 700; }
+.weightDelete svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.weightDelete:hover { color: #8f2828; }
+[data-theme="dark"] .weightPage { color: #eef3ef; }
+[data-theme="dark"] .weightMetricCard, [data-theme="dark"] .weightCard { border-color: rgba(235,245,239,.1); background: #252e36; }
+[data-theme="dark"] .weightMetricHeading, [data-theme="dark"] .weightMetricValue, [data-theme="dark"] .weightCard h2, [data-theme="dark"] .weightMetricValue small, [data-theme="dark"] .bmiDescription strong, [data-theme="dark"] .weightChartValue, [data-theme="dark"] .weightTable td strong { color: #f0f3ef; }
+[data-theme="dark"] .weightMetricCard > p, [data-theme="dark"] .weightMetricFoot p, [data-theme="dark"] .weightChartHeading p, [data-theme="dark"] .weightFormGrid label, [data-theme="dark"] .weightChartDates { color: #c3ccc7; }
+[data-theme="dark"] .weightFormGrid input { border-color: rgba(235,245,239,.13); color: #f0f3ef; background: #202830; }
+[data-theme="dark"] .weightLatestPill, [data-theme="dark"] .bmiDescription { border-color: rgba(235,245,239,.1); color: #d4ddd7; background: #202830; }
+[data-theme="dark"] .bmiRangeLabel, [data-theme="dark"] .weightTable td { fill: #e5ebe7; color: #e5ebe7; }
+[data-theme="dark"] .weightTable thead { background: #303a42; }
+[data-theme="dark"] .weightTable td { border-color: rgba(235,245,239,.1); }
+@media (max-width: 1100px) {
+  .weightPage { padding-inline: 16px; }
+  .weightMetrics { gap: 12px; }
+  .weightMetricCard { padding-inline: 14px; }
+  .weightFormGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .weightNotesField { grid-column: span 1; }
+}
+@media (max-width: 820px) {
+  .weightMetrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .weightMainGrid { grid-template-columns: 1fr; }
+  .weightMainGrid > .weightColumn:first-child { order: 1; }
+  .weightMainGrid > .weightColumn:last-child { order: 2; }
+}
+@media (max-width: 560px) {
+  .weightPage { padding: 0 14px 20px; }
+  .weightMetrics { gap: 9px; }
+  .weightMetricCard { min-height: 112px; padding: 12px; }
+  .weightMetricHeading { font-size: 11px; }
+  .weightMetricValue { font-size: 23px; }
+  .weightMetricValue small { font-size: 11px; }
+  .weightMetricFoot { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .weightMetricFoot p { font-size: 10px; }
+  .weightCard { padding: 14px 12px; }
+  .weightCard h2 { font-size: 14px; }
+  .weightFormGrid { grid-template-columns: 1fr; gap: 9px; }
+  .weightFormGrid label { font-size: 11px; }
+  .weightFormGrid input { height: 40px; }
+  .weightSubmit { width: 100%; }
+  .weightChartSvg { height: 165px; }
+  .bmiGauge { height: 145px; }
+  .weightHistoryCard { padding-inline: 10px; }
+  .weightTable { font-size: 10px; }
+}
