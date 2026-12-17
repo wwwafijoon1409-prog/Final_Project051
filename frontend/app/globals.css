@@ -2601,13 +2601,15 @@ a { color: inherit; text-decoration: none; }
 .bmiDescription strong { color: #202a30; font-size: 13px; font-weight: 900; }
 .bmiDescription p { margin: 3px 0 0; }
 .bmiDescription button { margin-top: 5px; padding: 0; border: 0; color: #4d8438; background: transparent; font: inherit; font-weight: 800; }
-.weightHistoryCard { min-height: 188px; }
-.weightHistoryCard h2 { margin-bottom: 12px; }
-.weightTableWrap { width: 100%; overflow-x: auto; }
-.weightTable { width: 100%; min-width: 520px; border-collapse: collapse; text-align: right; font-size: 11px; }
-.weightTable thead { background: #f4f6f5; }
-.weightTable th { padding: 8px 9px; color: #66716e; font-weight: 800; white-space: nowrap; }
-.weightTable td { padding: 9px; border-top: 1px solid #ebefec; color: #303a3e; white-space: nowrap; }
+.weightHistoryCard { min-height: 188px; padding: 17px 19px 13px; }
+.weightHistoryCard h2 { margin-bottom: 14px; }
+.weightTableWrap { width: 100%; overflow-x: auto; border-radius: 9px 9px 0 0; }
+.weightTable { width: 100%; min-width: 520px; table-layout: fixed; border-collapse: separate; border-spacing: 0; text-align: right; font-size: 11px; }
+.weightTable thead { background: #f6f7f7; }
+.weightTable th { padding: 8px 9px; color: #4d5862; background: #f6f7f7; font-weight: 800; white-space: nowrap; }
+.weightTable th:first-child { border-top-right-radius: 9px; }
+.weightTable th:last-child { border-top-left-radius: 9px; }
+.weightTable td { padding: 9px; border-top: 1px solid #e4e8e6; color: #303a3e; white-space: nowrap; }
 .weightTable td strong { color: #172126; font-weight: 900; }
 .weightTableNote { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
 .weightDelete { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px; border: 0; color: #b14545; background: transparent; font: inherit; font-size: 11px; font-weight: 700; }
