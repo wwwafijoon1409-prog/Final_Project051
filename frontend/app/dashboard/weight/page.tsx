@@ -49,6 +49,10 @@ function formatDateShort(date: string) {
   });
 }
 
+function formatMonth(date: string) {
+  return new Date(date).toLocaleDateString("fa-IR", { month: "long" });
+}
+
 function getBMI(weight: number, heightCm: number) {
   const heightInMeters = heightCm / 100;
 
@@ -211,11 +215,12 @@ export default function WeightPage() {
     const minWeight = Math.min(...weights);
     const maxWeight = Math.max(...weights);
 
-    const range = maxWeight - minWeight || 1;
+    const range = maxWeight - minWeight;
 
     const width = 700;
-    const height = 220;
     const padding = 25;
+    const plotTop = 85;
+    const plotBottom = 145;
 
     return sortedMeasurements.map((item, index) => {
       const x =
@@ -224,12 +229,8 @@ export default function WeightPage() {
           : padding +
             (index / (sortedMeasurements.length - 1)) *
               (width - padding * 2);
-
-      const y =
-        height -
-        padding -
-        ((Number(item.weight_kg) - minWeight) / range) *
-          (height - padding * 2);
+      const progress = range > 0 ? (Number(item.weight_kg) - minWeight) / range : 0.5;
+      const y = plotBottom - progress * (plotBottom - plotTop);
 
       return {
         x,
@@ -249,6 +250,9 @@ export default function WeightPage() {
   const chartAreaPath = chartPoints.length > 0
     ? `${chartPath} L ${chartPoints[chartPoints.length - 1].x} 210 L ${chartPoints[0].x} 210 Z`
     : "";
+  const chartDateIndexes = sortedMeasurements.length <= 4
+    ? sortedMeasurements.map((_, index) => index)
+    : [0, Math.round((sortedMeasurements.length - 1) / 3), Math.round(2 * (sortedMeasurements.length - 1) / 3), sortedMeasurements.length - 1];
 
   async function handleAddMeasurement(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -517,21 +521,26 @@ export default function WeightPage() {
                     <linearGradient id="weightAreaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#b8e749" stopOpacity=".72"/><stop offset="100%" stopColor="#dff2a3" stopOpacity=".16"/></linearGradient>
                     <linearGradient id="weightLineFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="#b7df50"/><stop offset="100%" stopColor="#80c82d"/></linearGradient>
                   </defs>
-                  <line x1="25" y1="210" x2="675" y2="210" className="weightChartBaseline" />
                   <path d={chartAreaPath} fill="url(#weightAreaFill)" />
+                  <line x1="25" y1="210" x2="675" y2="210" className="weightChartBaseline" />
                   {chartPoints.length > 1 && <path d={chartPath} className="weightChartLine" />}
                   {chartPoints.map((point, index) => (
                     <g key={`${point.date}-${index}`}>
+                      {(index === 0 || index === chartPoints.length - 1) && (
+                        <>
+                          <text x={point.x} y={point.y - 38} className="weightChartValue" textAnchor={index === 0 ? "start" : "end"}>{formatNumber(point.weight)} کیلوگرم</text>
+                          <text x={point.x} y={point.y - 18} className="weightChartDateLabel" textAnchor={index === 0 ? "start" : "end"}>{formatDateShort(point.date)}</text>
+                        </>
+                      )}
                       <circle cx={point.x} cy={point.y} r="7" className="weightChartPoint" />
                       <circle cx={point.x} cy={point.y} r="3.2" className="weightChartPointCore" />
-                      {(index === 0 || index === chartPoints.length - 1) && <text x={point.x} y={point.y - 18} className="weightChartValue" textAnchor={index === 0 ? "start" : index === chartPoints.length - 1 ? "end" : "middle"}>{formatNumber(point.weight)} کیلوگرم</text>}
                     </g>
                   ))}
                 </svg>
                 <div className="weightChartDates" dir="ltr">
-                  <span>{formatDateShort(sortedMeasurements[0].measured_at)}</span>
-                  {sortedMeasurements.length > 2 && <span>{formatDateShort(sortedMeasurements[Math.floor((sortedMeasurements.length - 1) / 2)].measured_at)}</span>}
-                  {sortedMeasurements.length > 1 && <span>{formatDateShort(sortedMeasurements[sortedMeasurements.length - 1].measured_at)}</span>}
+                  {chartDateIndexes.map((index) => (
+                    <span key={`${sortedMeasurements[index].measured_at}-${index}`}>{formatMonth(sortedMeasurements[index].measured_at)}</span>
+                  ))}
                 </div>
               </div>
             )}
