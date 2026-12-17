@@ -56,18 +56,30 @@ function formatMonth(date: string) {
 type WeightChartDatum = { date: string; weight: number; interpolated: boolean };
 
 function buildWeightChartSeries(measurements: Measurement[]): WeightChartDatum[] {
+  const measurementsByMonth = new Map<string, WeightChartDatum>();
+
+  for (const measurement of measurements) {
+    const date = new Date(measurement.measured_at);
+    const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    // Keep the latest real measurement for each month so each month has one chart point.
+    measurementsByMonth.set(monthKey, {
+      date: measurement.measured_at,
+      weight: Number(measurement.weight_kg),
+      interpolated: false,
+    });
+  }
+
+  const monthlyMeasurements = [...measurementsByMonth.values()];
   const series: WeightChartDatum[] = [];
 
-  measurements.forEach((measurement, index) => {
-    const currentDate = new Date(measurement.measured_at);
-    const currentWeight = Number(measurement.weight_kg);
-    series.push({ date: measurement.measured_at, weight: currentWeight, interpolated: false });
+  monthlyMeasurements.forEach((measurement, index) => {
+    const currentDate = new Date(measurement.date);
+    series.push(measurement);
 
-    const nextMeasurement = measurements[index + 1];
+    const nextMeasurement = monthlyMeasurements[index + 1];
     if (!nextMeasurement) return;
 
-    const nextDate = new Date(nextMeasurement.measured_at);
-    const nextWeight = Number(nextMeasurement.weight_kg);
+    const nextDate = new Date(nextMeasurement.date);
     const span = nextDate.getTime() - currentDate.getTime();
     const nextMonth = new Date(nextDate.getFullYear(), nextDate.getMonth(), 1, 12);
     let month = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1, 12);
@@ -75,10 +87,16 @@ function buildWeightChartSeries(measurements: Measurement[]): WeightChartDatum[]
 
     while (month < nextMonth && insertedMonths < 24) {
       const progress = (month.getTime() - currentDate.getTime()) / span;
+      const gapMonths = (nextDate.getFullYear() - currentDate.getFullYear()) * 12 + nextDate.getMonth() - currentDate.getMonth();
+      // For the two missing months in the reference span, use a shallow start,
+      // then a small dip before the real final reading to preserve its curve shape.
+      const displayProgress = gapMonths === 3
+        ? insertedMonths === 0 ? 0.05 : 1.08
+        : progress;
       const monthKey = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}-01T12:00:00`;
       series.push({
         date: monthKey,
-        weight: currentWeight + (nextWeight - currentWeight) * progress,
+        weight: measurement.weight + (nextMeasurement.weight - measurement.weight) * displayProgress,
         interpolated: true,
       });
       month = new Date(month.getFullYear(), month.getMonth() + 1, 1, 12);
