@@ -2593,13 +2593,12 @@ a { color: inherit; text-decoration: none; }
 .bmiArc.is-normal { stroke: #9fd43f; }
 .bmiArc.is-over { stroke: #efbb37; }
 .bmiArc.is-high { stroke: #e95252; }
-.bmiRangeLabel { fill: #1f282e; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 13px; font-weight: 900; text-anchor: middle; }
-.bmiTickLabel { fill: #75807d; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 9px; font-weight: 700; text-anchor: middle; }
-.bmiNeedle { stroke: #27323a; stroke-width: 7; stroke-linecap: round; }
+.bmiRangeLabel { fill: #1f282e; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; text-anchor: middle; }
+.bmiTickLabel { fill: #606b68; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 11px; font-weight: 800; text-anchor: middle; }
+.bmiNeedle { fill: #27323a; stroke: none; }
 .bmiNeedlePivot { fill: #27323a; }
-.bmiNeedleMarker { fill: #27323a; stroke: #fff; stroke-width: 3; }
-.bmiDescription { padding: 10px 13px; border: 1px solid #e2e6e7; border-radius: 10px; color: #495451; background: #f8f9f8; font-size: 11px; line-height: 1.65; }
-.bmiDescription strong { color: #202a30; font-size: 12px; font-weight: 900; }
+.bmiDescription { padding: 10px 13px; border: 1px solid #e2e6e7; border-radius: 10px; color: #495451; background: #f8f9f8; font-size: 12px; font-weight: 600; line-height: 1.65; }
+.bmiDescription strong { color: #202a30; font-size: 13px; font-weight: 900; }
 .bmiDescription p { margin: 3px 0 0; }
 .bmiDescription button { margin-top: 5px; padding: 0; border: 0; color: #4d8438; background: transparent; font: inherit; font-weight: 800; }
 .weightHistoryCard { min-height: 188px; }

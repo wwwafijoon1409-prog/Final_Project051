@@ -404,7 +404,12 @@ export default function WeightPage() {
   const clampedBMI = Math.min(35, Math.max(15, gaugeValue));
   const bmiAngle = 180 - ((clampedBMI - 15) / 20) * 180;
   const needlePoint = polarPoint(160, 148, 66, bmiAngle);
-  const bmiMarker = polarPoint(160, 148, 97, bmiAngle);
+  const needleDx = needlePoint.x - 160;
+  const needleDy = needlePoint.y - 148;
+  const needleLength = Math.hypot(needleDx, needleDy) || 1;
+  const needleNormalX = -needleDy / needleLength;
+  const needleNormalY = needleDx / needleLength;
+  const needlePath = `M ${160 + needleNormalX * 7} ${148 + needleNormalY * 7} L ${needlePoint.x} ${needlePoint.y} L ${160 - needleNormalX * 7} ${148 - needleNormalY * 7} Z`;
 
   return (
     <main className="weightPage" dir="rtl">
@@ -540,12 +545,11 @@ export default function WeightPage() {
                 <text x="114" y="32" className="bmiRangeLabel">نرمال</text>
                 <text x="208" y="34" className="bmiRangeLabel">اضافه وزن</text>
                 <text x="276" y="118" className="bmiRangeLabel">چاقی</text>
-                <text x="84" y="127" className="bmiTickLabel">۱۸٫۵</text>
-                <text x="134" y="58" className="bmiTickLabel">۲۴٫۹</text>
-                <text x="178" y="58" className="bmiTickLabel">۲۵</text>
-                <text x="226" y="127" className="bmiTickLabel">۳۰</text>
-                {currentBMI && <circle cx={bmiMarker.x} cy={bmiMarker.y} r="5.5" className="bmiNeedleMarker" />}
-                <path d={`M 160 148 L ${needlePoint.x} ${needlePoint.y}`} className="bmiNeedle" />
+                <text x="84" y="121" className="bmiTickLabel">۱۸٫۵</text>
+                <text x="134" y="84" className="bmiTickLabel">۲۴٫۹</text>
+                <text x="178" y="84" className="bmiTickLabel">۲۵</text>
+                <text x="226" y="121" className="bmiTickLabel">۳۰</text>
+                <path d={needlePath} className="bmiNeedle" />
                 <circle cx="160" cy="148" r="7" className="bmiNeedlePivot" />
               </svg>
             </div>
