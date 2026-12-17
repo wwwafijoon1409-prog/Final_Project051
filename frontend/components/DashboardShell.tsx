@@ -19,6 +19,17 @@ const links = [
 type SidebarIconName = (typeof links)[number]["icon"];
 
 function SidebarIcon({ name }: { name: SidebarIconName }) {
+  if (name === "dumbbell") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="11.5" cy="14.5" r="8.1" />
+        <circle cx="11.5" cy="14.5" r="5.2" />
+        <circle cx="11.5" cy="14.5" r="2.2" />
+        <path d="m11.5 14.5 7.1-7.1m-3.5-1.6 5 1.4-1.3 4.8m-3.3-6.4c-.1-2.4 1.2-3.9 3.9-4.2.2 2.7-1.1 4.1-3.9 4.2Z" />
+      </svg>
+    );
+  }
+
   if (name !== "home") {
     return <Image src={`/sidebar-icons/${name}.png`} alt="" width={40} height={40} className="sidebar-reference-icon" />;
   }
