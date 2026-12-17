@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\MealLogController;
 use App\Http\Controllers\Api\DailySummaryController;
 use App\Http\Controllers\Api\DailyGoalController;
 use App\Http\Controllers\Api\BodyMeasurementController;
+use App\Http\Controllers\Api\ExerciseLogController;
 
 
 // ========================================
@@ -70,6 +71,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/body-measurements', [BodyMeasurementController::class, 'store']);
     Route::get('/body-measurements/{id}', [BodyMeasurementController::class, 'show']);
     Route::delete('/body-measurements/{id}', [BodyMeasurementController::class, 'destroy']);
+
+    // ثبت و مدیریت فعالیت‌های ورزشی
+    Route::get('/exercise-logs', [ExerciseLogController::class, 'index']);
+    Route::post('/exercise-logs', [ExerciseLogController::class, 'store']);
+    Route::delete('/exercise-logs/{id}', [ExerciseLogController::class, 'destroy']);
 
 });
 

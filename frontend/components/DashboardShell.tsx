@@ -11,6 +11,7 @@ const links = [
   { href: "/dashboard/meals/new", label: "ثبت وعده", icon: "calendar" },
   { href: "/dashboard/meals/history", label: "تاریخچه وعده‌ها", icon: "activity" },
   { href: "/dashboard/goals", label: "اهداف تغذیه", icon: "dumbbell" },
+  { href: "/dashboard/exercise", label: "ورزش", icon: "dumbbell" },
   { href: "/dashboard/weight", label: "وزن و اندازه‌گیری", icon: "messages" },
   { href: "/dashboard/reports", label: "گزارش‌ها", icon: "activity" },
   { href: "/dashboard/profile", label: "پروفایل من", icon: "hexagon" },
