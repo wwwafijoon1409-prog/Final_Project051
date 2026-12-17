@@ -441,7 +441,7 @@ export default function WeightPage() {
           </div>
         </article>
 
-        <article className="weightMetricCard" dir="rtl">
+        <article className="weightMetricCard weightMetricCardBMI" dir="rtl">
           <div className="weightMetricHeading">
             <i className="weightMetricIcon is-bmi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"/><path d="M7.2 9.6a6.5 4.9 0 0 1 9.6 0l-2.1 3.1a.9.9 0 0 1-1.3.2l-1.1-.8a.6.6 0 0 0-.7 0l-1.1.8a.9.9 0 0 1-1.3-.2L7.2 9.6Z"/></svg></i>
             <span>شاخص توده بدنی (BMI)</span>

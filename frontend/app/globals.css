@@ -2523,6 +2523,10 @@ a { color: inherit; text-decoration: none; }
 .weightMetricCardChange .weightMetricValue small { color: inherit; font-size: inherit; font-weight: 800; }
 .weightMetricCardChange .weightMetricFoot { direction: ltr; }
 .weightMetricCardChange .weightMetricFoot p { direction: rtl; text-align: right; }
+.weightMetricCardBMI .weightMetricHeading { color: #202629; font-size: 13px; font-weight: 700; }
+.weightMetricCardBMI .weightMetricValue { margin-top: 7px; font-size: 26px; line-height: 1.2; }
+.weightMetricCardBMI .weightMetricFoot { direction: ltr; }
+.weightMetricCardBMI .weightMetricFoot p { direction: rtl; text-align: right; }
 .weightMetricHeading { display: flex; align-items: center; justify-content: flex-start; gap: 8px; direction: rtl; color: #293238; font-size: 13px; font-weight: 800; }
 .weightMetricIcon { width: 24px; height: 24px; display: grid; flex: 0 0 24px; place-items: center; color: #9f8a35; }
 .weightMetricIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -2638,6 +2642,9 @@ a { color: inherit; text-decoration: none; }
   .weightMetricCardChange .weightMetricHeading { font-size: 11px; }
   .weightMetricCardChange .weightMetricValue { font-size: 23px; }
   .weightMetricCardChange .weightMetricFoot { direction: rtl; align-items: flex-start; }
+  .weightMetricCardBMI .weightMetricHeading { font-size: 11px; }
+  .weightMetricCardBMI .weightMetricValue { font-size: 23px; }
+  .weightMetricCardBMI .weightMetricFoot { direction: rtl; align-items: flex-start; }
   .weightMetricValue small { font-size: 11px; }
   .weightMetricFoot { align-items: flex-start; flex-direction: column; gap: 3px; }
   .weightMetricFoot p { font-size: 10px; }
