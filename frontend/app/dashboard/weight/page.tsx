@@ -419,8 +419,8 @@ export default function WeightPage() {
       <section className="weightMetrics" aria-label="خلاصه وضعیت وزن" dir="ltr">
         <article className="weightMetricCard" dir="rtl">
           <div className="weightMetricHeading">
-            <span>آخرین وزن ثبت‌شده</span>
             <i className="weightMetricIcon is-weight" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 7.8V6.5a4.8 4.8 0 0 1 9.6 0v1.3M5.5 8h13a2 2 0 0 1 2 2v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V10a2 2 0 0 1 2-2Z"/></svg></i>
+            <span>آخرین وزن ثبت‌شده</span>
           </div>
           <div className="weightMetricValue">{latestMeasurement ? formatNumber(Number(latestMeasurement.weight_kg)) : "—"}<small>{latestMeasurement ? "کیلوگرم" : ""}</small></div>
           <p>{latestMeasurement ? `ثبت‌شده در ${formatDate(latestMeasurement.measured_at)}` : "هنوز وزنی ثبت نشده"}</p>
@@ -428,8 +428,8 @@ export default function WeightPage() {
 
         <article className="weightMetricCard" dir="rtl">
           <div className="weightMetricHeading">
-            <span>تغییر نسبت به قبل</span>
             <i className="weightMetricIcon is-change" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 7 6 6 4-4 6 7M14 16h6v-6"/></svg></i>
+            <span>تغییر نسبت به قبل</span>
           </div>
           <div className={`weightMetricValue${weightDifference !== null && weightDifference > 0 ? " is-up" : " is-down"}`}>
             {weightDifference === null ? "—" : `${weightDifference > 0 ? "+" : ""}${formatNumber(weightDifference)}`}
@@ -443,8 +443,8 @@ export default function WeightPage() {
 
         <article className="weightMetricCard" dir="rtl">
           <div className="weightMetricHeading">
-            <span>شاخص توده بدنی (BMI)</span>
             <i className="weightMetricIcon is-bmi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14v13H5zM8 15l3-3 2 2 3-4"/><path d="M8 8.5h.01"/></svg></i>
+            <span>شاخص توده بدنی (BMI)</span>
           </div>
           <div className="weightMetricValue">{currentBMI ? formatNumber(currentBMI) : "—"}</div>
           <div className="weightMetricFoot">
@@ -455,8 +455,8 @@ export default function WeightPage() {
 
         <article className="weightMetricCard" dir="rtl">
           <div className="weightMetricHeading">
-            <span>تعداد اندازه‌گیری‌ها</span>
             <i className="weightMetricIcon is-count" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 3v3m6-3v3M8.5 10h7m-7 4h7m-7 4h4"/></svg></i>
+            <span>تعداد اندازه‌گیری‌ها</span>
           </div>
           <div className="weightMetricValue">{formatNumber(measurements.length)}<small>رکورد</small></div>
           <p>تاریخچه اندازه‌گیری‌ها</p>

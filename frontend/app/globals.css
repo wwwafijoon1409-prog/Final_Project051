@@ -2510,7 +2510,7 @@ a { color: inherit; text-decoration: none; }
 .weightMetrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
 .weightMetricCard, .weightCard { min-width: 0; border: 1px solid #e2e8e4; border-radius: 16px; background: var(--surface,#fff); box-shadow: 0 3px 12px rgba(37,44,54,.035); }
 .weightMetricCard { min-height: 126px; padding: 16px 18px 13px; direction: rtl; }
-.weightMetricHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #293238; font-size: 13px; font-weight: 800; }
+.weightMetricHeading { display: flex; align-items: center; justify-content: flex-start; gap: 8px; direction: rtl; color: #293238; font-size: 13px; font-weight: 800; }
 .weightMetricIcon { width: 24px; height: 24px; display: grid; flex: 0 0 24px; place-items: center; color: #9f8a35; }
 .weightMetricIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .weightMetricIcon.is-change { color: #5a9c43; }
