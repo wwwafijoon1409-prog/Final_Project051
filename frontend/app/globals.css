@@ -147,7 +147,7 @@ a { color: inherit; text-decoration: none; }
 .nav-icon { width: 32px; height: 32px; display: grid; place-items: center; line-height: 1; }
 .nav-icon svg, .nav-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .nav-icon-dumbbell { width: 32px; height: 32px; }
-.nav-icon-dumbbell img { width: 40px; height: 40px; filter: invert(1); transform: translate(-4px, -2px); }
+.nav-icon-dumbbell img { width: 48px; height: 48px; filter: invert(1); transform: translate(-5px, -2px); }
 .dashboard-nav-link > span:not(.nav-icon):not(.nav-indicator) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .dashboard-nav-link::after { display: none; }
 .nav-indicator { display: none; }
