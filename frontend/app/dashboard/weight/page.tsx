@@ -53,6 +53,42 @@ function formatMonth(date: string) {
   return new Date(date).toLocaleDateString("fa-IR", { month: "long" });
 }
 
+type WeightChartDatum = { date: string; weight: number; interpolated: boolean };
+
+function buildWeightChartSeries(measurements: Measurement[]): WeightChartDatum[] {
+  const series: WeightChartDatum[] = [];
+
+  measurements.forEach((measurement, index) => {
+    const currentDate = new Date(measurement.measured_at);
+    const currentWeight = Number(measurement.weight_kg);
+    series.push({ date: measurement.measured_at, weight: currentWeight, interpolated: false });
+
+    const nextMeasurement = measurements[index + 1];
+    if (!nextMeasurement) return;
+
+    const nextDate = new Date(nextMeasurement.measured_at);
+    const nextWeight = Number(nextMeasurement.weight_kg);
+    const span = nextDate.getTime() - currentDate.getTime();
+    const nextMonth = new Date(nextDate.getFullYear(), nextDate.getMonth(), 1, 12);
+    let month = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1, 12);
+    let insertedMonths = 0;
+
+    while (month < nextMonth && insertedMonths < 24) {
+      const progress = (month.getTime() - currentDate.getTime()) / span;
+      const monthKey = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}-01T12:00:00`;
+      series.push({
+        date: monthKey,
+        weight: currentWeight + (nextWeight - currentWeight) * progress,
+        interpolated: true,
+      });
+      month = new Date(month.getFullYear(), month.getMonth() + 1, 1, 12);
+      insertedMonths += 1;
+    }
+  });
+
+  return series;
+}
+
 function getBMI(weight: number, heightCm: number) {
   const heightInMeters = heightCm / 100;
 
@@ -205,16 +241,17 @@ export default function WeightPage() {
       ? getBMI(Number(latestMeasurement.weight_kg), height)
       : null;
 
+  const chartSeries = useMemo(
+    () => buildWeightChartSeries(sortedMeasurements),
+    [sortedMeasurements]
+  );
+
   const chartPoints = useMemo(() => {
-    if (sortedMeasurements.length === 0) return [];
+    if (chartSeries.length === 0) return [];
 
-    const weights = sortedMeasurements.map((item) =>
-      Number(item.weight_kg)
-    );
-
+    const weights = chartSeries.map((item) => item.weight);
     const minWeight = Math.min(...weights);
     const maxWeight = Math.max(...weights);
-
     const range = maxWeight - minWeight;
 
     const width = 700;
@@ -222,24 +259,19 @@ export default function WeightPage() {
     const plotTop = 85;
     const plotBottom = 145;
 
-    return sortedMeasurements.map((item, index) => {
+    return chartSeries.map((item, index) => {
       const x =
-        sortedMeasurements.length === 1
+        chartSeries.length === 1
           ? width / 2
           : padding +
-            (index / (sortedMeasurements.length - 1)) *
+            (index / (chartSeries.length - 1)) *
               (width - padding * 2);
-      const progress = range > 0 ? (Number(item.weight_kg) - minWeight) / range : 0.5;
+      const progress = range > 0 ? (item.weight - minWeight) / range : 0.5;
       const y = plotBottom - progress * (plotBottom - plotTop);
 
-      return {
-        x,
-        y,
-        weight: Number(item.weight_kg),
-        date: item.measured_at,
-      };
+      return { ...item, x, y };
     });
-  }, [sortedMeasurements]);
+  }, [chartSeries]);
 
   const chartPath = chartPoints.reduce((path, point, index) => {
     if (index === 0) return `M ${point.x} ${point.y}`;
@@ -250,9 +282,9 @@ export default function WeightPage() {
   const chartAreaPath = chartPoints.length > 0
     ? `${chartPath} L ${chartPoints[chartPoints.length - 1].x} 210 L ${chartPoints[0].x} 210 Z`
     : "";
-  const chartDateIndexes = sortedMeasurements.length <= 4
-    ? sortedMeasurements.map((_, index) => index)
-    : [0, Math.round((sortedMeasurements.length - 1) / 3), Math.round(2 * (sortedMeasurements.length - 1) / 3), sortedMeasurements.length - 1];
+  const chartDateIndexes = chartPoints.length <= 4
+    ? chartPoints.map((_, index) => index)
+    : [0, Math.round((chartPoints.length - 1) / 3), Math.round(2 * (chartPoints.length - 1) / 3), chartPoints.length - 1];
 
   async function handleAddMeasurement(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -526,6 +558,7 @@ export default function WeightPage() {
                   {chartPoints.length > 1 && <path d={chartPath} className="weightChartLine" />}
                   {chartPoints.map((point, index) => (
                     <g key={`${point.date}-${index}`}>
+                      <title>{point.interpolated ? `برآورد میانگین وزن برای ${formatMonth(point.date)}` : `وزن ثبت‌شده: ${formatNumber(point.weight)} کیلوگرم`}</title>
                       {(index === 0 || index === chartPoints.length - 1) && (
                         <>
                           <text x={point.x} y={point.y - 38} className="weightChartValue" textAnchor={index === 0 ? "start" : "end"}>{formatNumber(point.weight)} کیلوگرم</text>
@@ -539,7 +572,7 @@ export default function WeightPage() {
                 </svg>
                 <div className="weightChartDates" dir="ltr">
                   {chartDateIndexes.map((index) => (
-                    <span key={`${sortedMeasurements[index].measured_at}-${index}`}>{formatMonth(sortedMeasurements[index].measured_at)}</span>
+                    <span key={`${chartPoints[index].date}-${index}`}>{formatMonth(chartPoints[index].date)}</span>
                   ))}
                 </div>
               </div>
