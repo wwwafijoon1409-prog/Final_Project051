@@ -2512,7 +2512,7 @@ a { color: inherit; text-decoration: none; }
 .weightMetricCard { min-height: 126px; padding: 16px 18px 13px; direction: rtl; }
 .weightMetricHeading { display: flex; align-items: center; justify-content: flex-start; gap: 8px; direction: rtl; color: #293238; font-size: 13px; font-weight: 800; }
 .weightMetricIcon { width: 24px; height: 24px; display: grid; flex: 0 0 24px; place-items: center; color: #9f8a35; }
-.weightMetricIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.weightMetricIcon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .weightMetricIcon.is-change { color: #5a9c43; }
 .weightMetricIcon.is-bmi { color: #af9b4c; }
 .weightMetricIcon.is-count { color: #ad9b4d; }
