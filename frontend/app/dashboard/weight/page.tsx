@@ -566,16 +566,20 @@ export default function WeightPage() {
             <h2><span className="weightPlusIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>ثبت اندازه‌گیری جدید</h2>
             <form onSubmit={handleAddMeasurement} className="weightForm">
               <div className="weightFormGrid" dir="ltr">
-                <label dir="rtl">تاریخ اندازه‌گیری <b>*</b>
+                <label dir="rtl">
+                  <span className="weightFieldLabel">تاریخ اندازه‌گیری <b>*</b></span>
                   <input type="date" required value={measurementDate} onChange={(event) => setMeasurementDate(event.target.value)} />
                 </label>
-                <label dir="rtl">درصد چربی بدن <span>(اختیاری)</span>
+                <label dir="rtl">
+                  <span className="weightFieldLabel">درصد چربی بدن <span>(اختیاری)</span></span>
                   <input type="number" step="0.01" min="0" max="100" value={bodyFat} onChange={(event) => setBodyFat(event.target.value)} placeholder="مثلاً ۲۲٪" />
                 </label>
-                <label className="weightNotesField" dir="rtl">یادداشت
+                <label className="weightNotesField" dir="rtl">
+                  <span className="weightFieldLabel">یادداشت</span>
                   <input type="text" value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="اختیاری (مثلاً بعد از تمرین)" />
                 </label>
-                <label dir="rtl">وزن (کیلوگرم) <b>*</b>
+                <label dir="rtl">
+                  <span className="weightFieldLabel">وزن (کیلوگرم) <b>*</b></span>
                   <input type="number" step="0.01" min="1" max="500" required value={weight} onChange={(event) => setWeight(event.target.value)} placeholder="مثلاً ۷۲" />
                 </label>
               </div>
