@@ -4,24 +4,41 @@ import { useTheme } from "./ThemeProvider";
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const isNight = theme === "dark";
 
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={
-        theme === "dark"
-          ? "فعال کردن حالت روشن"
-          : "فعال کردن حالت تاریک"
-      }
-      title={
-        theme === "dark"
-          ? "حالت روشن"
-          : "حالت تاریک"
-      }
-      className="fixed top-5 left-5 z-[100] flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-2xl shadow-lg transition-all duration-300 hover:scale-110"
-    >
-      {theme === "dark" ? "☀️" : "🌙"}
-    </button>
+    <div className={`theme-switch-widget${isNight ? " is-night" : " is-day"}`} dir="ltr">
+      <span className="theme-switch-caption" aria-hidden="true">
+        {isNight ? "NIGHT MODE" : "DAY MODE"}
+      </span>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isNight}
+        onClick={toggleTheme}
+        aria-label={isNight ? "فعال کردن حالت روز" : "فعال کردن حالت شب"}
+        title={isNight ? "حالت روز" : "حالت شب"}
+        className="theme-switch-control"
+      >
+        <span className="theme-switch-stars" aria-hidden="true" />
+        <span className="theme-switch-cloud theme-switch-cloud-one" aria-hidden="true" />
+        <span className="theme-switch-cloud theme-switch-cloud-two" aria-hidden="true" />
+        <span className="theme-switch-orb" aria-hidden="true">
+          {isNight ? (
+            <svg className="theme-switch-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.1 15.2A8.1 8.1 0 0 1 8.8 4.9 8.4 8.4 0 1 0 19.1 15.2Z" />
+            </svg>
+          ) : (
+            <svg className="theme-switch-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+          )}
+        </span>
+        <span className="theme-switch-hint" aria-hidden="true">
+          {isNight ? "شب" : "روز"}
+        </span>
+      </button>
+    </div>
   );
 }
