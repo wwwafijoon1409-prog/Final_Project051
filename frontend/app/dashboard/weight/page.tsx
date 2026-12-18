@@ -625,7 +625,7 @@ export default function WeightPage() {
             <h2><span className="weightPlusIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>ثبت اندازه‌گیری جدید</h2>
             <form onSubmit={handleAddMeasurement} className="weightForm">
               <div className="weightFormGrid" dir="ltr">
-                <div className="weightFormField weightDateField" dir="rtl">
+                <div className="weightFormField" dir="rtl">
                   <span className="weightFieldLabel">تاریخ اندازه‌گیری <b>*</b></span>
                   <div className="calendar-date-picker weightDatePicker">
                     <button

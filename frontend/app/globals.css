@@ -2558,9 +2558,8 @@ a { color: inherit; text-decoration: none; }
 .weightFormGrid { display: grid; grid-template-columns: minmax(110px,.86fr) minmax(115px,.86fr) minmax(160px,1.65fr) minmax(120px,1fr); align-items: end; gap: 10px; }
 .weightFormGrid label, .weightFormField { min-width: 0; display: grid; gap: 6px; color: #46514f; font-size: 11px; font-weight: 700; }
 .weightFieldLabel { min-width: 0; display: flex; align-items: center; gap: 3px; color: inherit; font-size: inherit; font-weight: inherit; white-space: nowrap; }
-.weightDateField > .weightFieldLabel { position: relative; top: 3px; }
 .weightFieldLabel b { color: #9c554a; font-weight: 900; }
-.weightFieldLabel > span { color: #7a8581; font-weight: 500; }
+.weightFieldLabel > span { color: inherit; font-weight: inherit; }
 .weightDatePicker { width: 100%; }
 .weightDatePicker .jalali-picker-trigger { width: 100%; min-height: 38px; justify-content: space-between; padding: 0 10px; border-radius: 10px; color: #273138; font-size: 12px; text-align: right; }
 .weightDatePicker .jalali-picker-trigger svg { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
