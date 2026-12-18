@@ -57,12 +57,67 @@ const persianMonthFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
   year: "numeric",
   month: "numeric",
 });
+const jalaliMonthTitleFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  month: "long",
+  year: "numeric",
+});
+const jalaliDateFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
+const jalaliWeekdays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 function getPersianMonthKey(date: Date) {
   const parts = persianMonthFormatter.formatToParts(date);
   const year = parts.find((part) => part.type === "year")?.value ?? "";
   const month = parts.find((part) => part.type === "month")?.value ?? "";
   return `${year}-${month}`;
+}
+
+function toIsoDate(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function getJalaliMonthStart(date: Date) {
+  const start = new Date(date);
+  start.setHours(12, 0, 0, 0);
+  const monthKey = getPersianMonthKey(start);
+  for (let count = 0; count < 31; count += 1) {
+    const previous = new Date(start);
+    previous.setDate(start.getDate() - 1);
+    if (getPersianMonthKey(previous) !== monthKey) break;
+    start.setTime(previous.getTime());
+  }
+  return start;
+}
+
+function getJalaliCalendarDays(monthDate: string) {
+  if (!monthDate) return { title: "", offset: 0, days: [] as { value: string; number: string }[] };
+  const start = getJalaliMonthStart(new Date(`${monthDate}T12:00:00`));
+  const monthKey = getPersianMonthKey(start);
+  const days: { value: string; number: string }[] = [];
+  const current = new Date(start);
+  while (getPersianMonthKey(current) === monthKey) {
+    days.push({ value: toIsoDate(current), number: jalaliDayFormatter.format(current) });
+    current.setDate(current.getDate() + 1);
+  }
+  return {
+    title: jalaliMonthTitleFormatter.format(start),
+    offset: (start.getDay() + 1) % 7,
+    days,
+  };
+}
+
+function shiftJalaliMonth(monthDate: string, amount: number) {
+  const current = getJalaliMonthStart(new Date(`${monthDate}T12:00:00`));
+  current.setDate(current.getDate() + (amount < 0 ? -1 : 35));
+  return toIsoDate(getJalaliMonthStart(current));
+}
+
+function formatJalaliDate(date: string) {
+  return jalaliDateFormatter.format(new Date(`${date}T12:00:00`));
 }
 
 function nextPersianMonthStart(date: Date) {
@@ -181,7 +236,11 @@ export default function WeightPage() {
   const [weight, setWeight] = useState("");
   const [bodyFat, setBodyFat] = useState("");
   const [measurementDate, setMeasurementDate] = useState("");
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
+  const [pickerMonth, setPickerMonth] = useState("");
   const [notes, setNotes] = useState("");
+
+  const jalaliCalendar = useMemo(() => getJalaliCalendarDays(pickerMonth), [pickerMonth]);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -566,10 +625,51 @@ export default function WeightPage() {
             <h2><span className="weightPlusIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>ثبت اندازه‌گیری جدید</h2>
             <form onSubmit={handleAddMeasurement} className="weightForm">
               <div className="weightFormGrid" dir="ltr">
-                <label dir="rtl">
+                <div className="weightFormField" dir="rtl">
                   <span className="weightFieldLabel">تاریخ اندازه‌گیری <b>*</b></span>
-                  <input type="date" required value={measurementDate} onChange={(event) => setMeasurementDate(event.target.value)} />
-                </label>
+                  <div className="calendar-date-picker weightDatePicker">
+                    <button
+                      type="button"
+                      className="jalali-picker-trigger"
+                      aria-label="انتخاب تاریخ اندازه‌گیری شمسی"
+                      aria-haspopup="dialog"
+                      aria-expanded={datePickerOpen}
+                      onClick={() => {
+                        setPickerMonth(measurementDate || getToday());
+                        setDatePickerOpen((open) => !open);
+                      }}
+                    >
+                      <span>{measurementDate ? formatJalaliDate(measurementDate) : "انتخاب تاریخ"}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16"/></svg>
+                    </button>
+                    {datePickerOpen && (
+                      <div className="jalali-picker" role="dialog" aria-label="تقویم شمسی">
+                        <div className="jalali-picker-heading">
+                          <button type="button" aria-label="ماه قبل" onClick={() => setPickerMonth((month) => shiftJalaliMonth(month, -1))}>‹</button>
+                          <strong>{jalaliCalendar.title}</strong>
+                          <button type="button" aria-label="ماه بعد" onClick={() => setPickerMonth((month) => shiftJalaliMonth(month, 1))}>›</button>
+                        </div>
+                        <div className="jalali-picker-grid jalali-picker-weekdays" aria-hidden="true">
+                          {jalaliWeekdays.map((day, index) => <span key={`${day}-${index}`}>{day}</span>)}
+                        </div>
+                        <div className="jalali-picker-grid">
+                          {Array.from({ length: jalaliCalendar.offset }, (_, index) => <span className="jalali-picker-empty" key={`empty-${index}`} />)}
+                          {jalaliCalendar.days.map((day) => (
+                            <button
+                              type="button"
+                              key={day.value}
+                              className={day.value === measurementDate ? "selected" : ""}
+                              aria-pressed={day.value === measurementDate}
+                              onClick={() => { setMeasurementDate(day.value); setDatePickerOpen(false); }}
+                            >
+                              {day.number}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
                 <label dir="rtl">
                   <span className="weightFieldLabel">درصد چربی بدن <span>(اختیاری)</span></span>
                   <input type="number" step="0.01" min="0" max="100" value={bodyFat} onChange={(event) => setBodyFat(event.target.value)} placeholder="مثلاً ۲۲٪" />
@@ -584,8 +684,8 @@ export default function WeightPage() {
                 </label>
               </div>
               <button className="weightSubmit" type="submit" disabled={saving}>
-                {saving ? "در حال ثبت…" : "ثبت وزن و اندازه‌گیری"}
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                <span>{saving ? "در حال ثبت…" : "ثبت وزن و اندازه‌گیری"}</span>
               </button>
             </form>
           </section>
