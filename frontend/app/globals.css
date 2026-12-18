@@ -2789,6 +2789,17 @@ a { color: inherit; text-decoration: none; }
   -webkit-tap-highlight-color: transparent;
 }
 
+.theme-switch-control::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  background: linear-gradient(115deg, #19112f 0%, #302044 58%, #514078 100%);
+  opacity: 0;
+  transition: opacity .65s ease;
+}
+
 .theme-switch-control:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 4px;
@@ -2796,12 +2807,14 @@ a { color: inherit; text-decoration: none; }
 
 .theme-switch-widget.is-night .theme-switch-control {
   border-color: rgba(235, 212, 252, .42);
-  background: linear-gradient(115deg, #19112f 0%, #302044 58%, #514078 100%);
   box-shadow: 0 8px 26px rgba(23, 17, 45, .42), inset 0 0 14px rgba(206, 152, 250, .18);
 }
 
+.theme-switch-widget.is-night .theme-switch-control::before { opacity: 1; }
+
 .theme-switch-stars {
   position: absolute;
+  z-index: 1;
   inset: 0;
   opacity: 0;
   background-image: radial-gradient(circle, #fff 1px, transparent 1.5px), radial-gradient(circle, #e8d8ff 1px, transparent 1.7px), radial-gradient(circle, #fff3b0 1px, transparent 1.6px);
@@ -2839,6 +2852,36 @@ a { color: inherit; text-decoration: none; }
 .theme-switch-cloud-two { right: 12px; bottom: 3px; transform: scale(.72); opacity: .76; }
 .theme-switch-widget.is-night .theme-switch-cloud { opacity: .24; transform: translateY(5px) scale(.9); }
 .theme-switch-widget.is-night .theme-switch-cloud-two { opacity: .12; transform: translateY(7px) scale(.65); }
+.theme-switch-widget.is-day .theme-switch-cloud-one { animation: theme-cloud-drift 4.8s ease-in-out infinite alternate; }
+.theme-switch-widget.is-day .theme-switch-cloud-two { animation: theme-cloud-drift 6.4s ease-in-out infinite alternate-reverse; }
+.theme-switch-widget.is-night .theme-switch-cloud-one { animation: theme-night-cloud 5.6s ease-in-out infinite alternate; }
+
+@keyframes theme-cloud-drift {
+  from { margin-left: -4px; }
+  to { margin-left: 5px; }
+}
+
+@keyframes theme-night-cloud {
+  from { margin-left: -3px; opacity: .14; }
+  to { margin-left: 4px; opacity: .3; }
+}
+
+@keyframes theme-star-twinkle {
+  from { opacity: .45; background-position: 12px 8px, 29px 21px, 48px 5px; }
+  to { opacity: 1; background-position: 17px 3px, 24px 26px, 54px 10px; }
+}
+
+@keyframes theme-sun-spin { to { transform: rotate(360deg); } }
+@keyframes theme-moon-float { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+.theme-switch-widget.is-night .theme-switch-stars { animation: theme-star-twinkle 2.2s ease-in-out infinite alternate; }
+.theme-switch-sun { animation: theme-sun-spin 16s linear infinite; }
+.theme-switch-moon { animation: theme-moon-float 2.8s ease-in-out infinite alternate; }
+
+@keyframes theme-orb-bob {
+  from { margin-top: 0; }
+  to { margin-top: -1px; }
+}
 
 .theme-switch-orb {
   position: absolute;
@@ -2855,6 +2898,7 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(circle at 35% 30%, #fff 0%, #fffdf2 56%, #f9edc7 100%);
   box-shadow: 0 2px 13px rgba(255, 248, 215, .85), 0 2px 8px rgba(64, 64, 105, .16);
   transition: transform .58s cubic-bezier(.2,.85,.25,1.2), background .35s ease, color .35s ease, box-shadow .35s ease;
+  animation: theme-orb-bob 3.4s ease-in-out infinite alternate;
 }
 
 .theme-switch-widget.is-day .theme-switch-orb { transform: translateX(100px); }
@@ -2889,5 +2933,5 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch-control, .theme-switch-orb, .theme-switch-cloud, .theme-switch-stars, .theme-switch-hint { transition: none; }
+  .theme-switch-control, .theme-switch-control::before, .theme-switch-orb, .theme-switch-cloud, .theme-switch-stars, .theme-switch-hint { transition: none; animation: none; }
 }
