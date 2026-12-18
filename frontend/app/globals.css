@@ -2663,6 +2663,43 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] .bmiRangeLabel, [data-theme="dark"] .weightTable td { fill: #e5ebe7; color: #e5ebe7; }
 [data-theme="dark"] .weightTable thead { background: #303a42; }
 [data-theme="dark"] .weightTable td { border-color: rgba(235,245,239,.1); }
+
+/* Keep muted copy readable and give every weight-dashboard panel a consistent neon outline. */
+.weightPage .weightMetricCard,
+.weightPage .weightCard,
+.weightPage .bmiDescription,
+.weightPage .weightLatestPill,
+.weightPage .weightTableWrap,
+.weightPage .weightFormGrid input,
+.weightPage .weightDatePicker .jalali-picker-trigger {
+  border: 1px solid rgba(67,255,211,.78);
+  box-shadow: 0 0 7px rgba(67,255,211,.2);
+}
+.weightPage .weightMetricCardLatest { border-color: rgba(67,255,211,.78); }
+.weightPage .weightMetricCard > p,
+.weightPage .weightMetricFoot p,
+.weightPage .weightChartHeading p,
+.weightPage .weightChartDates,
+.weightPage .weightChartEmpty,
+.weightPage .weightHistoryEmpty,
+.weightPage .bmiDescription,
+.weightPage .weightTable th,
+.weightPage .weightTable td,
+.weightPage .weightLatestPill,
+.weightPage .weightFormGrid input::placeholder {
+  font-weight: 700;
+}
+.weightPage .weightDatePicker .jalali-picker-trigger { box-shadow: 0 0 7px rgba(67,255,211,.2); }
+[data-theme="dark"] .weightPage .weightMetricCard,
+[data-theme="dark"] .weightPage .weightCard,
+[data-theme="dark"] .weightPage .bmiDescription,
+[data-theme="dark"] .weightPage .weightLatestPill,
+[data-theme="dark"] .weightPage .weightTableWrap,
+[data-theme="dark"] .weightPage .weightFormGrid input,
+[data-theme="dark"] .weightPage .weightDatePicker .jalali-picker-trigger {
+  border-color: rgba(67,255,211,.78);
+  box-shadow: 0 0 7px rgba(67,255,211,.2);
+}
 @media (max-width: 1100px) {
   .weightPage { padding-inline: 16px; }
   .bmiCard { height: auto; }
