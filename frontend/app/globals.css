@@ -2579,7 +2579,7 @@ a { color: inherit; text-decoration: none; }
 .weightChartPointCore { fill: #80b735; }
 .weightChartValue { fill: #222b30; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; }
 .weightChartDateLabel { fill: #7b8582; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 11px; font-weight: 600; }
-.weightChartDates { display: flex; justify-content: space-between; gap: 8px; margin: 0 9px; padding-top: 8px; border-top: 1px solid #e0e5e2; color: #626d69; font-size: 11px; font-weight: 600; }
+.weightChartDates { display: flex; flex-direction: row; direction: ltr; justify-content: space-between; gap: 8px; margin: 0 9px; padding-top: 8px; border-top: 1px solid #e0e5e2; color: #626d69; font-size: 11px; font-weight: 600; }
 .weightChartEmpty, .weightHistoryEmpty { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #6d7875; text-align: center; }
 .weightChartEmpty > span, .weightHistoryEmpty > span { color: #a3c374; font-size: 35px; }
 .weightChartEmpty p, .weightHistoryEmpty p { margin: 0; color: #46524e; font-size: 13px; font-weight: 800; }

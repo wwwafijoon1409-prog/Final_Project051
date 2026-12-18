@@ -53,6 +53,38 @@ function formatMonth(date: string) {
   return new Date(date).toLocaleDateString("fa-IR", { month: "long" });
 }
 
+const persianMonthFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  year: "numeric",
+  month: "numeric",
+});
+
+function getPersianMonthKey(date: Date) {
+  const parts = persianMonthFormatter.formatToParts(date);
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  return `${year}-${month}`;
+}
+
+function nextPersianMonthStart(date: Date) {
+  const currentKey = getPersianMonthKey(date);
+  const cursor = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1, 12);
+  while (getPersianMonthKey(cursor) === currentKey) {
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return cursor;
+}
+
+function getPersianMonthDistance(start: Date, end: Date) {
+  const endKey = getPersianMonthKey(end);
+  let cursor = new Date(start);
+  let distance = 0;
+  while (getPersianMonthKey(cursor) !== endKey && distance < 24) {
+    cursor = nextPersianMonthStart(cursor);
+    distance += 1;
+  }
+  return distance;
+}
+
 type WeightChartDatum = { date: string; weight: number; interpolated: boolean };
 
 function buildWeightChartSeries(measurements: Measurement[]): WeightChartDatum[] {
@@ -60,8 +92,8 @@ function buildWeightChartSeries(measurements: Measurement[]): WeightChartDatum[]
 
   for (const measurement of measurements) {
     const date = new Date(measurement.measured_at);
-    const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-    // Keep the latest real measurement for each month so each month has one chart point.
+    const monthKey = getPersianMonthKey(date);
+    // Keep the latest real measurement for each Persian month so each month has one chart point.
     measurementsByMonth.set(monthKey, {
       date: measurement.measured_at,
       weight: Number(measurement.weight_kg),
@@ -81,25 +113,25 @@ function buildWeightChartSeries(measurements: Measurement[]): WeightChartDatum[]
 
     const nextDate = new Date(nextMeasurement.date);
     const span = nextDate.getTime() - currentDate.getTime();
-    const nextMonth = new Date(nextDate.getFullYear(), nextDate.getMonth(), 1, 12);
-    let month = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1, 12);
+    const nextMonthKey = getPersianMonthKey(nextDate);
+    const gapMonths = getPersianMonthDistance(currentDate, nextDate);
+    let month = nextPersianMonthStart(currentDate);
     let insertedMonths = 0;
 
-    while (month < nextMonth && insertedMonths < 24) {
+    while (getPersianMonthKey(month) !== nextMonthKey && insertedMonths < 24) {
       const progress = (month.getTime() - currentDate.getTime()) / span;
-      const gapMonths = (nextDate.getFullYear() - currentDate.getFullYear()) * 12 + nextDate.getMonth() - currentDate.getMonth();
       // For the two missing months in the reference span, use a shallow start,
       // then a small dip before the real final reading to preserve its curve shape.
       const displayProgress = gapMonths === 3
         ? insertedMonths === 0 ? 0.05 : 1.08
         : progress;
-      const monthKey = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}-01T12:00:00`;
+      const monthKey = `${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}-${String(month.getDate()).padStart(2, "0")}T12:00:00`;
       series.push({
         date: monthKey,
         weight: measurement.weight + (nextMeasurement.weight - measurement.weight) * displayProgress,
         interpolated: true,
       });
-      month = new Date(month.getFullYear(), month.getMonth() + 1, 1, 12);
+      month = nextPersianMonthStart(month);
       insertedMonths += 1;
     }
   });
