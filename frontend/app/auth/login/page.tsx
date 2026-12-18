@@ -1,162 +1,175 @@
-
 "use client";
 
-import { useState } from "react";
+import Image from "next/image";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+
+type AuthResponse = {
+  message?: string;
+  token?: string;
+  user?: { id: number; name: string; email: string };
+  errors?: Record<string, string[]>;
+};
 
 export default function LoginPage() {
   const router = useRouter();
-
   const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [isRegistering, setIsRegistering] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [resetNotice, setResetNotice] = useState(false);
 
-  async function handleLogin(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    setLoading(true);
     setError("");
+    setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/api/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "ایمیل یا رمز عبور اشتباه است."
-        );
+      const response = await fetch(`/auth-api/${isRegistering ? "register" : "login"}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(isRegistering
+          ? { name, email, password, password_confirmation: passwordConfirmation }
+          : { email, password }),
+      });
+      const result = (await response.json()) as AuthResponse;
+      if (!response.ok || !result.token || !result.user) {
+        const validationMessage = result.errors ? Object.values(result.errors).flat()[0] : undefined;
+        throw new Error(validationMessage || result.message || (isRegistering ? "ثبت‌نام انجام نشد." : "ایمیل یا رمز عبور نادرست است."));
       }
 
-      // ذخیره اطلاعات کاربر و توکن
-      localStorage.setItem(
-        "smart_diet_token",
-        result.token
-      );
-
-      localStorage.setItem(
-        "smart_diet_user",
-        JSON.stringify(result.user)
-      );
-
-      // انتقال به داشبورد
+      localStorage.setItem("smart_diet_token", result.token);
+      localStorage.setItem("smart_diet_user", JSON.stringify(result.user));
       router.push("/dashboard");
-
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "ارتباط با سرور برقرار نشد."
-      );
+      setError(err instanceof Error ? err.message : "ارتباط با سرور برقرار نشد.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-12">
+    <main className="glassLogin__page">
+      <span className="glassLogin__shape glassLogin__shapeTopLeft" aria-hidden="true" />
+      <span className="glassLogin__shape glassLogin__shapeTopRight" aria-hidden="true" />
+      <span className="glassLogin__shape glassLogin__shapeBottomRight" aria-hidden="true" />
+      <span className="glassLogin__shape glassLogin__shapeBottomLeft" aria-hidden="true" />
 
-      <div className="w-full max-w-md rounded-3xl border border-border bg-white p-8 shadow-xl">
+      <div className={`glassLogin__showcase${isRegistering ? " is-registering" : ""}`}>
+        <section className={`glassLogin__card${isRegistering ? " is-registering" : ""}`} aria-labelledby="login-title">
+          <Image
+            className="glassLogin__logo"
+            src="/smart-diet-logo.png"
+            alt="Smart Diet"
+            width={665}
+            height={589}
+            priority
+          />
+          <h1 id="login-title" className="glassLogin__title">{isRegistering ? "ساخت حساب کاربری" : "ورود به حساب"}</h1>
 
-        {/* لوگو و عنوان */}
-        <div className="mb-8 text-center">
-
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-light text-3xl">
-            🥗
-          </div>
-
-          <h1 className="text-2xl font-extrabold text-foreground">
-            ورود به Smart Diet
-          </h1>
-
-          <p className="mt-3 text-sm text-muted">
-            برای مدیریت هوشمند تغذیه خود وارد شوید.
-          </p>
-
-        </div>
-
-        {/* فرم ورود */}
-        <form onSubmit={handleLogin} className="space-y-5">
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold">
-              ایمیل
+          <form className="glassLogin__form" onSubmit={handleSubmit}>
+            {isRegistering && (
+              <label className="glassLogin__field">
+                <span className="glassLogin__fieldLabel">نام و نام خانوادگی</span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder="نام خود را وارد کنید"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+            )}
+            <label className="glassLogin__field">
+              <span className="glassLogin__fieldLabel">ایمیل</span>
+              <input
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="example@email.com"
+                autoComplete="email"
+                required
+              />
             </label>
-
-            <input
-              type="email"
-              value={email}
-              onChange={(event) =>
-                setEmail(event.target.value)
-              }
-              placeholder="example@email.com"
-              required
-              autoComplete="email"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 outline-none transition focus:border-primary"
-            />
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-semibold">
-              رمز عبور
+            <label className="glassLogin__field">
+              <span className="glassLogin__fieldLabel">رمز عبور</span>
+              <span className="glassLogin__passwordBox">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="رمز عبور خود را وارد کنید"
+                  autoComplete={isRegistering ? "new-password" : "current-password"}
+                  minLength={isRegistering ? 8 : undefined}
+                  required
+                />
+                <button
+                  type="button"
+                  className="glassLogin__eye"
+                  onClick={() => setShowPassword((shown) => !shown)}
+                  aria-label={showPassword ? "پنهان کردن رمز عبور" : "نمایش رمز عبور"}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>
+                </button>
+              </span>
             </label>
+            {isRegistering && (
+              <label className="glassLogin__field">
+                <span className="glassLogin__fieldLabel">تکرار رمز عبور</span>
+                <input
+                  type="password"
+                  value={passwordConfirmation}
+                  onChange={(event) => setPasswordConfirmation(event.target.value)}
+                  placeholder="رمز عبور را دوباره وارد کنید"
+                  autoComplete="new-password"
+                  minLength={8}
+                  required
+                />
+              </label>
+            )}
 
-            <input
-              type="password"
-              value={password}
-              onChange={(event) =>
-                setPassword(event.target.value)
-              }
-              placeholder="رمز عبور خود را وارد کنید"
-              required
-              autoComplete="current-password"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 outline-none transition focus:border-primary"
-            />
-          </div>
+            {error && <p className="glassLogin__message" role="alert">{error}</p>}
+            {!isRegistering && resetNotice && <p className="glassLogin__message">برای بازیابی رمز عبور، با پشتیبانی Smart Diet تماس بگیرید.</p>}
 
-          {/* پیام خطا */}
-          {error && (
-            <div className="rounded-xl bg-red-50 p-3 text-sm text-red-600">
-              {error}
-            </div>
-          )}
+            {!isRegistering && (
+              <p className="glassLogin__forgot">
+                رمز عبورت را فراموش کرده‌ای؟{" "}
+                <button type="button" onClick={() => setResetNotice((shown) => !shown)}>اینجا کلیک کن</button>
+              </p>
+            )}
+            <button className="glassLogin__submit" type="submit" disabled={loading}>
+              {loading ? (isRegistering ? "در حال ثبت‌نام..." : "در حال ورود...") : (isRegistering ? "ثبت‌نام" : "ورود")}
+            </button>
+            <button
+              className="glassLogin__secondary"
+              type="button"
+              onClick={() => {
+                setIsRegistering((registering) => !registering);
+                setError("");
+                setResetNotice(false);
+              }}
+            >
+              {isRegistering ? "بازگشت به ورود" : "ایجاد حساب کاربری"}
+            </button>
+          </form>
+        </section>
 
-          {/* دکمه ورود */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-primary py-3.5 font-bold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {loading
-              ? "در حال ورود..."
-              : "ورود به حساب"}
-          </button>
-
-        </form>
-
-        {/* پایین صفحه */}
-        <p className="mt-6 text-center text-xs text-muted">
-          Smart Diet | مدیریت هوشمند تغذیه
-        </p>
-
+        <aside className="glassLogin__poster" aria-label="روتین صبحگاهی برای سلامتی">
+          <Image
+            src="/login-morning-routine.jpg"
+            alt="روتین صبحگاهی برای سلامتی و شادابی"
+            fill
+            priority
+            sizes="(max-width: 700px) 90vw, 38vw"
+            className="glassLogin__posterImage"
+          />
+        </aside>
       </div>
-
     </main>
   );
 }
