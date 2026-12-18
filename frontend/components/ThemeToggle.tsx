@@ -21,6 +21,14 @@ export default function ThemeToggle() {
         className="theme-switch-control"
       >
         <span className="theme-switch-stars" aria-hidden="true" />
+        <span className="theme-switch-birds" aria-hidden="true">
+          <svg viewBox="0 0 54 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 8c3-4 6-4 9 0 3-4 6-4 9 0" />
+            <path d="M19 13c2.4-3.2 4.8-3.2 7.2 0 2.4-3.2 4.8-3.2 7.2 0" />
+            <path d="M37 6c2-2.8 4-2.8 6 0 2-2.8 4-2.8 6 0" />
+          </svg>
+        </span>
+        <span className="theme-switch-meteor" aria-hidden="true" />
         <span className="theme-switch-cloud theme-switch-cloud-one" aria-hidden="true" />
         <span className="theme-switch-cloud theme-switch-cloud-two" aria-hidden="true" />
         <span className="theme-switch-orb" aria-hidden="true">

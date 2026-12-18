@@ -2755,8 +2755,8 @@ a { color: inherit; text-decoration: none; }
 /* Animated day/night theme switch, available globally across the app. */
 .theme-switch-widget {
   position: relative;
-  width: 154px;
-  flex: 0 0 154px;
+  width: 190px;
+  flex: 0 0 190px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2775,8 +2775,8 @@ a { color: inherit; text-decoration: none; }
 
 .theme-switch-control {
   position: relative;
-  width: 154px;
-  height: 50px;
+  width: 190px;
+  height: 62px;
   overflow: hidden;
   padding: 0;
   border: 2px solid rgba(255, 255, 255, .82);
@@ -2855,6 +2855,7 @@ a { color: inherit; text-decoration: none; }
 .theme-switch-widget.is-day .theme-switch-cloud-one { animation: theme-cloud-drift 4.8s ease-in-out infinite alternate; }
 .theme-switch-widget.is-day .theme-switch-cloud-two { animation: theme-cloud-drift 6.4s ease-in-out infinite alternate-reverse; }
 .theme-switch-widget.is-night .theme-switch-cloud-one { animation: theme-night-cloud 5.6s ease-in-out infinite alternate; }
+.theme-switch-widget.is-night .theme-switch-cloud-two { animation: theme-night-cloud-two 6.2s ease-in-out infinite alternate-reverse; }
 
 @keyframes theme-cloud-drift {
   from { margin-left: -4px; }
@@ -2866,6 +2867,11 @@ a { color: inherit; text-decoration: none; }
   to { margin-left: 4px; opacity: .3; }
 }
 
+@keyframes theme-night-cloud-two {
+  from { margin-right: -3px; opacity: .08; }
+  to { margin-right: 4px; opacity: .2; }
+}
+
 @keyframes theme-star-twinkle {
   from { opacity: .45; background-position: 12px 8px, 29px 21px, 48px 5px; }
   to { opacity: 1; background-position: 17px 3px, 24px 26px, 54px 10px; }
@@ -2873,9 +2879,64 @@ a { color: inherit; text-decoration: none; }
 
 @keyframes theme-sun-spin { to { transform: rotate(360deg); } }
 @keyframes theme-moon-float { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes theme-sun-glow {
+  0%, 100% { box-shadow: 0 2px 13px rgba(255, 248, 215, .75), 0 2px 8px rgba(64, 64, 105, .16); }
+  50% { box-shadow: 0 0 23px 5px rgba(255, 246, 194, .96), 0 2px 12px rgba(64, 64, 105, .2); }
+}
+@keyframes theme-moon-glow {
+  0%, 100% { box-shadow: 0 2px 13px rgba(241, 221, 152, .45), 0 2px 8px rgba(22, 16, 45, .36); }
+  50% { box-shadow: 0 0 20px 4px rgba(214, 199, 255, .72), 0 2px 10px rgba(22, 16, 45, .42); }
+}
 
 .theme-switch-widget.is-night .theme-switch-stars { animation: theme-star-twinkle 2.2s ease-in-out infinite alternate; }
 .theme-switch-sun { animation: theme-sun-spin 16s linear infinite; }
+
+.theme-switch-birds {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 26px;
+  width: 54px;
+  height: 18px;
+  color: rgba(255, 255, 255, .96);
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(71, 73, 123, .3));
+  pointer-events: none;
+}
+.theme-switch-birds svg { display: block; width: 100%; height: 100%; }
+.theme-switch-widget.is-day .theme-switch-birds { animation: theme-birds-fly 3.5s ease-in-out infinite; }
+
+@keyframes theme-birds-fly {
+  0% { opacity: 0; transform: translate(-9px, 7px) scale(.72); }
+  14% { opacity: .95; }
+  78% { opacity: .95; transform: translate(88px, -2px) scale(1); }
+  100% { opacity: 0; transform: translate(103px, -5px) scale(.82); }
+}
+
+.theme-switch-meteor {
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  right: 42px;
+  width: 58px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+  background: linear-gradient(90deg, #fff9d6 0%, #d9d0ff 25%, rgba(206, 152, 250, .05) 100%);
+  box-shadow: 0 0 7px rgba(255, 246, 190, .95), 0 0 14px rgba(213, 200, 255, .66);
+  transform: rotate(42deg);
+  transform-origin: right center;
+  pointer-events: none;
+}
+
+.theme-switch-widget.is-night .theme-switch-meteor { animation: theme-meteor-fall 3.8s cubic-bezier(.3,.03,.7,.7) infinite; }
+
+@keyframes theme-meteor-fall {
+  0%, 12% { opacity: 0; transform: translate(0, -12px) rotate(42deg); }
+  16% { opacity: 1; }
+  42% { opacity: 1; transform: translate(-76px, 56px) rotate(42deg); }
+  49%, 100% { opacity: 0; transform: translate(-88px, 66px) rotate(42deg); }
+}
 .theme-switch-moon { animation: theme-moon-float 2.8s ease-in-out infinite alternate; }
 
 @keyframes theme-orb-bob {
@@ -2886,10 +2947,10 @@ a { color: inherit; text-decoration: none; }
 .theme-switch-orb {
   position: absolute;
   z-index: 3;
-  top: 3px;
-  left: 5px;
-  width: 40px;
-  height: 40px;
+  top: 7px;
+  left: 7px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid rgba(255, 255, 255, .9);
@@ -2901,8 +2962,8 @@ a { color: inherit; text-decoration: none; }
   animation: theme-orb-bob 3.4s ease-in-out infinite alternate;
 }
 
-.theme-switch-widget.is-day .theme-switch-orb { transform: translateX(100px); }
-.theme-switch-widget.is-night .theme-switch-orb { color: #e9d27b; background: radial-gradient(circle at 35% 30%, #fff9da 0%, #f6edcd 66%, #e7d6a1 100%); box-shadow: 0 2px 16px rgba(241, 221, 152, .58), 0 2px 8px rgba(22, 16, 45, .36); }
+.theme-switch-widget.is-day .theme-switch-orb { transform: translateX(130px); animation: theme-orb-bob 3.4s ease-in-out infinite alternate, theme-sun-glow 2s ease-in-out infinite; }
+.theme-switch-widget.is-night .theme-switch-orb { color: #e9d27b; background: radial-gradient(circle at 35% 30%, #fff9da 0%, #f6edcd 66%, #e7d6a1 100%); box-shadow: 0 2px 16px rgba(241, 221, 152, .58), 0 2px 8px rgba(22, 16, 45, .36); animation: theme-orb-bob 3.4s ease-in-out infinite alternate, theme-moon-glow 2.8s ease-in-out infinite; }
 .theme-switch-sun, .theme-switch-moon { width: 25px; height: 25px; }
 
 .theme-switch-hint {
@@ -2930,6 +2991,24 @@ a { color: inherit; text-decoration: none; }
   .theme-switch-widget.is-night .theme-switch-hint { right: 17px; }
   .theme-switch-cloud { transform: scale(.65); transform-origin: bottom left; }
   .theme-switch-widget.is-night .theme-switch-cloud { transform: translateY(4px) scale(.58); }
+  .theme-switch-birds { top: 8px; left: 16px; transform: scale(.72); transform-origin: top left; }
+  .theme-switch-widget.is-day .theme-switch-birds { animation-name: theme-birds-fly-mobile; }
+  .theme-switch-meteor { right: 24px; width: 43px; }
+  .theme-switch-widget.is-night .theme-switch-meteor { animation-name: theme-meteor-fall-mobile; }
+
+  @keyframes theme-birds-fly-mobile {
+    0% { opacity: 0; transform: translate(-5px, 5px) scale(.65); }
+    16% { opacity: .95; }
+    78% { opacity: .95; transform: translate(28px, -1px) scale(.86); }
+    100% { opacity: 0; transform: translate(36px, -3px) scale(.7); }
+  }
+
+  @keyframes theme-meteor-fall-mobile {
+    0%, 12% { opacity: 0; transform: translate(0, -8px) rotate(42deg); }
+    16% { opacity: 1; }
+    42% { opacity: 1; transform: translate(-38px, 36px) rotate(42deg); }
+    49%, 100% { opacity: 0; transform: translate(-44px, 42px) rotate(42deg); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
