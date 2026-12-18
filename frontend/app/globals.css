@@ -428,7 +428,8 @@ a { color: inherit; text-decoration: none; }
   .dashboard-main { border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
   .dashboard-topbar { min-height: 72px; padding: 10px 15px; gap: 8px; }
   .topbar-heading { gap: 3px; }.topbar-eyebrow { font-size: 9px; }.weight-topbar-greeting { font-size: 18px; }.topbar-title { max-width: 145px; font-size: 11px; line-height: 1.6; }
-  .topbar-actions { gap: 7px; }.topbar-search { min-width: 0; width: clamp(112px, 35vw, 180px); height: 39px; gap: 7px; padding: 0 10px; }.topbar-search > span:first-child { font-size: 22px; }.topbar-search input { font-size: 10px; }.search-filter { display: none; }
+  .topbar-actions { gap: 7px; }.topbar-search { min-width: 0; width: clamp(100px, 30vw, 165px); height: 39px; gap: 7px; padding: 0 10px; }.topbar-search > span:first-child { font-size: 22px; }.topbar-search input { font-size: 10px; }.search-filter { display: none; }
+  .weight-page-topbar .weightBackLink { min-height: 39px; gap: 5px; padding: 0 8px; border-radius: 11px; font-size: 9px; }.weight-page-topbar .weightBackLink svg { width: 14px; height: 14px; flex-basis: 14px; }
   .notification-chip { width: 39px; height: 39px; flex-basis: 39px; border-radius: 12px; }.notification-chip svg { width: 23px; height: 23px; }.notification-chip i { top: 7px; right: 8px; }
   .theme-switch { width: 39px; height: 39px; justify-content: center; padding: 0; border-radius: 12px; }.theme-switch-label { display: none; }
   .nutrition-dashboard { padding: 0 14px 20px; }.dashboard-welcome { align-items: flex-start; flex-direction: column; gap: 8px; margin: 3px 0 17px; }.dashboard-welcome h1 { font-size: 23px; }.dashboard-welcome p { font-size: 11px; }.welcome-date { padding: 6px 9px; font-size: 9px; }
@@ -2503,6 +2504,11 @@ a { color: inherit; text-decoration: none; }
 .weight-page-topbar, .weightPage { font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
 .weightPage { width: 100%; max-width: 1240px; min-height: calc(100vh - 190px); margin: 0 auto; padding: 0 22px 24px; color: #202a30; }
 .weightPage button, .weightPage input, .weight-page-topbar button, .weight-page-topbar input { font-family: inherit; }
+.weight-page-topbar .weightBackLink { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; padding: 0 14px; border: 1px solid rgba(67,255,211,.82); border-radius: 14px; color: #273138; background: var(--surface,#fff); box-shadow: 0 0 9px rgba(67,255,211,.28); font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: background .18s ease, box-shadow .18s ease, transform .18s ease; }
+.weight-page-topbar .weightBackLink svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.weight-page-topbar .weightBackLink:hover { border-color: #d5f36f; background: #f6fff9; box-shadow: 0 0 12px rgba(67,255,211,.5); transform: translateY(-1px); }
+[data-theme="dark"] .weight-page-topbar .weightBackLink { color: #eef3ef; background: #202830; }
+[data-theme="dark"] .weight-page-topbar .weightBackLink:hover { background: #27352f; }
 .weightVisuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .weightLoading { display: flex; min-height: 330px; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6f7a77; font-size: 14px; font-weight: 700; }
 .weightLoadingMark { width: 28px; height: 28px; border: 3px solid #dfe9d7; border-top-color: #80b93d; border-radius: 50%; animation: weightSpin .8s linear infinite; }
