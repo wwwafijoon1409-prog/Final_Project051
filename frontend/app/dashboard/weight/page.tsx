@@ -626,8 +626,8 @@ export default function WeightPage() {
             <form onSubmit={handleAddMeasurement} className="weightForm">
               <div className="weightFormGrid" dir="ltr">
                 <div className="weightFormField" dir="rtl">
-                  <span className="weightFieldLabel">تاریخ اندازه‌گیری <b>*</b></span>
                   <div className="calendar-date-picker weightDatePicker">
+                    <span className="weightDateLegend">تاریخ اندازه‌گیری <b>*</b></span>
                     <button
                       type="button"
                       className="jalali-picker-trigger"
