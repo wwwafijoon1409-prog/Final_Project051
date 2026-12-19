@@ -2756,22 +2756,27 @@ a { color: inherit; text-decoration: none; }
 .theme-switch-widget {
   position: relative;
   width: 164px;
+  height: 52px;
   flex: 0 0 164px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   pointer-events: none;
   isolation: isolate;
 }
 
 .theme-switch-caption {
+  position: absolute;
+  top: -12px;
+  left: 50%;
   color: var(--foreground);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 3px;
   line-height: 1;
+  white-space: nowrap;
   text-shadow: 0 1px 6px rgba(254, 242, 246, .65);
+  transform: translateX(-50%);
 }
 
 .theme-switch-widget::after {
@@ -2964,37 +2969,23 @@ a { color: inherit; text-decoration: none; }
 .theme-switch-meteor {
   position: absolute;
   z-index: 3;
-  top: -9px;
-  right: 53px;
-  width: 38px;
-  height: 2px;
-  border-radius: 50%;
+  top: -12px;
+  right: 21px;
+  width: 44px;
+  height: 34px;
   opacity: 0;
-  background: linear-gradient(90deg, #fff9da 0%, rgba(221, 231, 255, .55) 40%, rgba(220, 231, 255, .08) 100%);
-  box-shadow: 0 0 7px rgba(255, 246, 190, .9), 0 0 14px rgba(189, 211, 255, .62);
-  transform: rotate(135deg);
-  transform-origin: left center;
+  filter: drop-shadow(0 0 4px rgba(202, 220, 255, .9));
   pointer-events: none;
 }
-.theme-switch-meteor::after {
-  position: absolute;
-  top: -1.5px;
-  right: -1px;
-  width: 5px;
-  height: 5px;
-  content: "";
-  border-radius: 50%;
-  background: #fffde9;
-  box-shadow: 0 0 7px 2px rgba(255, 245, 187, .9);
-}
+.theme-switch-meteor svg { display: block; width: 100%; height: 100%; overflow: visible; }
 
-.theme-switch-widget.is-night .theme-switch-meteor { animation: theme-meteor-fall 3.8s cubic-bezier(.28,.06,.64,.94) infinite; }
+.theme-switch-widget.is-night .theme-switch-meteor { animation: theme-meteor-fall 5.2s ease-in infinite; }
 
 @keyframes theme-meteor-fall {
-  0%, 12% { opacity: 0; transform: translate(0, -9px) rotate(135deg); }
-  16% { opacity: 1; }
-  42% { opacity: 1; transform: translate(-15px, 49px) rotate(135deg); }
-  49%, 100% { opacity: 0; transform: translate(-20px, 57px) rotate(135deg); }
+  0%, 68% { opacity: 0; transform: translate(0, 0); }
+  71% { opacity: 1; }
+  86% { opacity: 1; transform: translate(-27px, 22px); }
+  90%, 100% { opacity: 0; transform: translate(-34px, 28px); }
 }
 @keyframes theme-orb-bob {
   from { margin-top: 0; }
@@ -3032,8 +3023,8 @@ a { color: inherit; text-decoration: none; }
 .theme-switch-widget.is-night .theme-switch-orb { transform: translateX(112px); animation: theme-orb-bob 3.4s ease-in-out infinite alternate, theme-moon-glow 2.8s ease-in-out infinite; }
 
 @media (max-width: 650px) {
-  .theme-switch-widget { width: 105px; flex-basis: 105px; gap: 4px; }
-  .theme-switch-caption { font-size: 6px; letter-spacing: 2px; }
+  .theme-switch-widget { width: 105px; height: 39px; flex-basis: 105px; }
+  .theme-switch-caption { top: -9px; font-size: 6px; letter-spacing: 2px; }
   .theme-switch-control { width: 105px; height: 36px; }
   .theme-switch-orb { top: 2px; left: 4px; width: 28px; height: 28px; }
   .theme-switch-widget.is-day .theme-switch-orb { transform: translateX(0); }
@@ -3046,7 +3037,7 @@ a { color: inherit; text-decoration: none; }
   .theme-switch-widget.is-night .theme-switch-cloud-two { transform: translateY(2px) scale(.88); }
   .theme-switch-birds { top: 7px; left: 12px; transform: scale(.65); transform-origin: top left; }
   .theme-switch-widget.is-day .theme-switch-birds { animation-name: theme-birds-fly-mobile; }
-  .theme-switch-meteor { top: -7px; right: 18px; width: 38px; }
+  .theme-switch-meteor { top: -10px; right: 10px; width: 36px; height: 28px; }
   .theme-switch-widget.is-night .theme-switch-meteor { animation-name: theme-meteor-fall-mobile; }
 
   @keyframes theme-birds-fly-mobile {
@@ -3057,10 +3048,10 @@ a { color: inherit; text-decoration: none; }
   }
 
   @keyframes theme-meteor-fall-mobile {
-    0%, 12% { opacity: 0; transform: translate(0, -7px) rotate(135deg); }
-    16% { opacity: 1; }
-    42% { opacity: 1; transform: translate(-11px, 30px) rotate(135deg); }
-    49%, 100% { opacity: 0; transform: translate(-14px, 36px) rotate(135deg); }
+    0%, 68% { opacity: 0; transform: translate(0, 0); }
+    71% { opacity: 1; }
+    86% { opacity: 1; transform: translate(-18px, 18px); }
+    90%, 100% { opacity: 0; transform: translate(-22px, 23px); }
   }
 }
 

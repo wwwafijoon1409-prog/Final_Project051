@@ -32,7 +32,20 @@ export default function ThemeToggle() {
             <path d="M37 6c2-2.8 4-2.8 6 0 2-2.8 4-2.8 6 0" />
           </svg>
         </span>
-        <span className="theme-switch-meteor" aria-hidden="true" />
+        <span className="theme-switch-meteor" aria-hidden="true">
+          <svg viewBox="0 0 44 34" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="theme-meteor-trail" x1="41" y1="2" x2="5" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#e6edff" stopOpacity="0" />
+                <stop offset=".62" stopColor="#dce8ff" stopOpacity=".58" />
+                <stop offset="1" stopColor="#fffbe7" />
+              </linearGradient>
+            </defs>
+            <path d="M41 2 5 32" stroke="url(#theme-meteor-trail)" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="5" cy="32" r="4" fill="#fff6c9" opacity=".4" />
+            <circle cx="5" cy="32" r="2" fill="#fffef1" />
+          </svg>
+        </span>
         <span className="theme-switch-cloud theme-switch-cloud-one" aria-hidden="true">
           <svg className="theme-switch-cloud-shape theme-switch-cloud-day" viewBox="0 0 130 38" preserveAspectRatio="none">
             <path d="M0 33c11-6 17-5 25-3-1-9 5-16 14-17 8-1 14 4 16 11 8-9 21-8 25 1 8-5 19-3 22 5 10-3 19-2 28 3Z" />
