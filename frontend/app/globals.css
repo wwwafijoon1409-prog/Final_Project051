@@ -1,5 +1,34 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Emerald Forest home identity. Dashboard colors below are deliberately isolated. */
 :root {
   color-scheme: dark;
@@ -56,6 +85,7 @@ a { color: inherit; text-decoration: none; }
 /* Reference dashboard palette: warm white, charcoal, pistachio, mint and soft aqua. */
 .dashboard-shell {
   color-scheme: light;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
   --background: #f4f5f2;
   --foreground: #252c35;
   --primary: #252c35;
@@ -602,7 +632,7 @@ a { color: inherit; text-decoration: none; }
   .dashboard-main { border: 0; border-radius: 0; overflow: visible; box-shadow: none; }
   .dashboard-topbar { min-height: 72px; padding: 10px 15px; gap: 8px; }
   .topbar-heading { gap: 3px; }.topbar-eyebrow { font-size: 9px; }.weight-topbar-greeting { font-size: 18px; }.topbar-title { max-width: 145px; font-size: 11px; line-height: 1.6; }
-  .topbar-actions { gap: 7px; }.topbar-search { min-width: 0; width: clamp(100px, 30vw, 165px); height: 39px; gap: 0; }.dashboard-shell .topbar-search { padding: 0 4px 0 9px; }.dashboard-shell .topbar-search-icon { width: 34px; height: 23px; flex-basis: 34px; }.dashboard-shell .topbar-search-icon svg { width: 18px; height: 18px; }.dashboard-shell .topbar-search-water { top: -14px; left: -8%; width: 116%; height: 66px; opacity: .68; }.topbar-search input { font-size: 10px; }.search-filter { display: none; }
+  .topbar-actions { gap: 7px; }.topbar-search { min-width: 0; width: clamp(100px, 30vw, 165px); height: 39px; gap: 0; }.dashboard-shell .topbar-search { padding: 0 4px 0 9px; }.dashboard-shell .topbar-search-icon { width: 34px; height: 23px; flex-basis: 34px; }.dashboard-shell .topbar-search-icon svg { width: 18px; height: 18px; }.dashboard-shell .topbar-search-water { top: -20px; left: -8%; width: 116%; height: 80px; opacity: .68; }.topbar-search input { font-size: 10px; }.search-filter { display: none; }
   .weight-page-topbar .weightBackLink { min-height: 39px; gap: 5px; padding: 0 8px; border-radius: 11px; font-size: 9px; }.weight-page-topbar .weightBackLink svg { width: 14px; height: 14px; flex-basis: 14px; }
   .notification-chip { width: 39px; height: 39px; flex-basis: 39px; border-radius: 12px; }.notification-chip svg { width: 23px; height: 23px; }.notification-chip i { top: 7px; right: 8px; }
   .theme-switch { width: 39px; height: 39px; justify-content: center; padding: 0; border-radius: 12px; }.theme-switch-label { display: none; }
@@ -1476,34 +1506,34 @@ a { color: inherit; text-decoration: none; }
 
 /* Persian UI typography for the meal page, tuned to the supplied screenshot. */
 @font-face {
-  font-family: "Vazirmatn Meal";
+  font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn-arabic-400.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Vazirmatn Meal";
+  font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn-arabic-500.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Vazirmatn Meal";
+  font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn-arabic-600.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
-  font-family: "Vazirmatn Meal";
+  font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn-arabic-700.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
 }
-.mealBuilder { font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
+.mealBuilder { font-family: "Vazirmatn", Tahoma, Arial, sans-serif; }
 .mealBuilder button, .mealBuilder input { font-family: inherit; }
 .mealBuilder__heroCopy h1 { font-size: 18px; font-weight: 700; }
 .mealBuilder__heroCopy p { font-size: 11px; font-weight: 400; }
@@ -1686,7 +1716,7 @@ a { color: inherit; text-decoration: none; }
 .mealBuilder__heroMain .mealBuilder__goalPill { margin: 0; }
 
 /* Meal history dashboard matching the attached reference layout. */
-.mealHistory { width: 100%; min-width: 0; padding: 0 22px 26px; color: var(--foreground, #252c36); font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
+.mealHistory { width: 100%; min-width: 0; padding: 0 22px 26px; color: var(--foreground, #252c36); font-family: "Vazirmatn", Tahoma, Arial, sans-serif; }
 .history-summaryGrid { display: grid; grid-template-columns: minmax(340px,1.65fr) minmax(175px,.82fr) minmax(205px,.92fr) minmax(190px,.9fr); gap: 13px; direction: ltr; margin-bottom: 18px; }
 .history-summaryGrid > article, .history-chartCard, .history-filterCard, .history-mealCard, .history-stateCard { border: 1px solid var(--border, #e8ece8); border-radius: 16px; background: var(--surface, #fff); box-shadow: 0 3px 12px rgba(37,44,54,.035); }
 .history-dateCard, .history-statCard, .history-statusCard { min-width: 0; min-height: 126px; padding: 13px 14px; direction: rtl; }
@@ -2228,7 +2258,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
   padding: 0 22px 24px;
   color: #263039;
-  font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
 }
 .goals-hero {
   position: relative;
@@ -2391,7 +2421,7 @@ a { color: inherit; text-decoration: none; }
 .goals-donut { position: relative; }
 .goals-donut > div { position: relative; z-index: 1; }
 .goals-donutLabels { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.goals-donutLabels text { fill: #253039; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+.goals-donutLabels text { fill: #253039; font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
 @media (max-width: 760px) {
   .goals-heroTags .goals-selectedMode { min-height: 25px; padding-inline: 8px; font-size: 9px; }
 }
@@ -2675,7 +2705,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Weight and body-measurement dashboard — reference layout */
-.weight-page-topbar, .weightPage { font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; }
+.weight-page-topbar, .weightPage { font-family: "Vazirmatn", Tahoma, Arial, sans-serif; }
 .weightPage { width: 100%; max-width: 1240px; min-height: calc(100vh - 190px); margin: 0 auto; padding: 0 22px 24px; color: #202a30; }
 .weightPage button, .weightPage input, .weight-page-topbar button, .weight-page-topbar input { font-family: inherit; }
 .weight-page-topbar .weightBackLink { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 0 0 auto; padding: 0 14px; border: 1px solid rgba(67,255,211,.82); border-radius: 14px; color: #273138; background: var(--surface,#fff); box-shadow: 0 0 9px rgba(67,255,211,.28); font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: background .18s ease, box-shadow .18s ease, transform .18s ease; }
@@ -2784,8 +2814,8 @@ a { color: inherit; text-decoration: none; }
 .weightChartLine { fill: none; stroke: url(#weightLineFill); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .weightChartPoint { fill: #a5d43d; stroke: #fff; stroke-width: 2.5; }
 .weightChartPointCore { fill: #80b735; }
-.weightChartValue { fill: #222b30; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; }
-.weightChartDateLabel { fill: #687277; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 700; }
+.weightChartValue { fill: #222b30; font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; }
+.weightChartDateLabel { fill: #687277; font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 700; }
 .weightChartDates { display: flex; flex-direction: row; direction: ltr; justify-content: space-between; gap: 8px; margin: 0 9px; padding-top: 8px; border-top: 1px solid #e0e5e2; color: #626d69; font-size: 11px; font-weight: 600; }
 .weightChartEmpty, .weightHistoryEmpty { min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #6d7875; text-align: center; }
 .weightChartEmpty > span, .weightHistoryEmpty > span { color: #a3c374; font-size: 35px; }
@@ -2801,8 +2831,8 @@ a { color: inherit; text-decoration: none; }
 .bmiArc.is-normal { stroke: #9fd43f; }
 .bmiArc.is-over { stroke: #efbb37; }
 .bmiArc.is-high { stroke: #e95252; }
-.bmiRangeLabel { fill: #1f282e; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; text-anchor: middle; }
-.bmiTickLabel { fill: #606b68; font-family: "Vazirmatn Meal", Tahoma, Arial, sans-serif; font-size: 11px; font-weight: 800; text-anchor: middle; }
+.bmiRangeLabel { fill: #1f282e; font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 14px; font-weight: 900; text-anchor: middle; }
+.bmiTickLabel { fill: #606b68; font-family: "Vazirmatn", Tahoma, Arial, sans-serif; font-size: 11px; font-weight: 800; text-anchor: middle; }
 .bmiNeedle { fill: #27323a; stroke: none; }
 .bmiNeedlePivot { fill: #27323a; }
 .bmiDescription { padding: 10px 13px; border: 1px solid #e2e6e7; border-radius: 10px; color: #495451; background: #f8f9f8; font-size: 12px; font-weight: 600; line-height: 1.65; }
