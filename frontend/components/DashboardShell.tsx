@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -38,6 +38,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [userName, setUserName] = useState("دوست من");
+  const cursorRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const savedUser = localStorage.getItem("smart_diet_user");
@@ -52,6 +53,46 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
     } catch {
       // Ignore malformed cached user data and keep the generic greeting.
     }
+  }, []);
+
+  useEffect(() => {
+    const cursor = cursorRef.current;
+    if (!cursor) return;
+
+    let hideTimer: number | undefined;
+    const hideCursor = () => {
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      cursor.classList.remove("is-visible", "is-pressed");
+    };
+    const moveCursor = (event: PointerEvent) => {
+      if (event.pointerType === "touch") {
+        hideCursor();
+        return;
+      }
+      cursor.style.setProperty("--cursor-x", `${event.clientX}px`);
+      cursor.style.setProperty("--cursor-y", `${event.clientY}px`);
+      cursor.classList.add("is-visible");
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(hideCursor, 700);
+    };
+    const pressCursor = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") cursor.classList.add("is-pressed");
+    };
+    const releaseCursor = () => cursor.classList.remove("is-pressed");
+
+    window.addEventListener("pointermove", moveCursor, { passive: true });
+    window.addEventListener("pointerdown", pressCursor, { passive: true });
+    window.addEventListener("pointerup", releaseCursor, { passive: true });
+    window.addEventListener("blur", hideCursor);
+    document.addEventListener("mouseleave", hideCursor);
+    return () => {
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      window.removeEventListener("pointermove", moveCursor);
+      window.removeEventListener("pointerdown", pressCursor);
+      window.removeEventListener("pointerup", releaseCursor);
+      window.removeEventListener("blur", hideCursor);
+      document.removeEventListener("mouseleave", hideCursor);
+    };
   }, []);
 
   function logout() {
@@ -137,6 +178,11 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         </header>
         <div className="dashboard-page-content">{children}</div>
       </div>
+      <span ref={cursorRef} className="dashboard-ghost-cursor" aria-hidden="true">
+        <svg viewBox="0 0 28 36" focusable="false">
+          <path d="M3 2v28l7.2-7.4 5.1 11.1 5-2.3-5.1-10.9 10.3-.7L3 2Z" />
+        </svg>
+      </span>
     </div>
   );
 }
