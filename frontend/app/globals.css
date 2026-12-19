@@ -3012,7 +3012,7 @@ a { color: inherit; text-decoration: none; }
   filter: blur(2px);
 }
 .theme-switch-widget.is-day .theme-switch-orb { transform: translateX(0); animation: theme-orb-bob 3.4s ease-in-out infinite alternate, theme-sun-glow 2.2s ease-in-out infinite; }
-.theme-switch-widget.is-night .theme-switch-orb { transform: translateX(130px); animation: theme-orb-bob 3.4s ease-in-out infinite alternate, theme-moon-glow 2.8s ease-in-out infinite; }
+.theme-switch-widget.is-night .theme-switch-orb { transform: translateX(128px); animation: theme-orb-bob 3.4s ease-in-out infinite alternate, theme-moon-glow 2.8s ease-in-out infinite; }
 
 @media (max-width: 650px) {
   .theme-switch-widget { width: 105px; flex-basis: 105px; gap: 4px; }
@@ -3046,5 +3046,5 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch-control, .theme-switch-control::before, .theme-switch-orb, .theme-switch-orb-glint, .theme-switch-cloud, .theme-switch-stars, .theme-switch-day-sun, .theme-switch-night-moon, .theme-switch-birds, .theme-switch-meteor { transition: none; animation: none; }
+  .theme-switch-control, .theme-switch-control::before, .theme-switch-widget::after, .theme-switch-orb, .theme-switch-orb-glint, .theme-switch-cloud, .theme-switch-stars, .theme-switch-day-sun, .theme-switch-night-moon, .theme-switch-birds, .theme-switch-meteor { transition: none; animation: none; }
 }
