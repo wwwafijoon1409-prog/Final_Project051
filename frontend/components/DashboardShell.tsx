@@ -115,6 +115,33 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
           </div>
           <div className="topbar-actions">
             <label className="topbar-search">
+              <span className="topbar-search-water" aria-hidden="true">
+                <svg viewBox="0 0 500 110" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="topbar-water-glass" x1="0" y1="0" x2="0" y2="1">
+                      <stop className="water-stop-top" offset="0" />
+                      <stop className="water-stop-mid" offset=".48" />
+                      <stop className="water-stop-bottom" offset="1" />
+                    </linearGradient>
+                    <radialGradient id="topbar-water-drop" cx="32%" cy="25%" r="78%">
+                      <stop className="water-drop-highlight" offset="0" />
+                      <stop className="water-drop-color" offset=".65" />
+                      <stop className="water-drop-shadow" offset="1" />
+                    </radialGradient>
+                  </defs>
+                  <path className="water-splash-body water-splash-top" d="M36 28c35 0 43-21 72-21 26 0 38 19 61 17 27-2 35-22 63-21 27 1 33 20 59 20 26 0 31-18 58-15 23 3 33 20 57 19 25-1 35-13 61-5l-1 8H36Z" />
+                  <path className="water-splash-body water-splash-bottom" d="M36 81c35 0 43 20 72 20 26 0 38-18 61-16 27 2 35 22 63 21 27-1 33-20 59-20 26 0 31 18 58 15 23-3 33-20 57-19 25 1 35 13 61 5l-1-8H36Z" />
+                  <path className="water-splash-glint" d="M78 26c24-2 34-15 53-15 22 0 32 14 54 12s34-15 54-15 30 12 47 13m-212 4c22-1 28-12 47-13" />
+                  <path className="water-splash-glint water-splash-glint-low" d="M112 84c21 1 26 13 46 13 21 0 29-12 49-12m59 0c17-1 25 11 43 11 20 0 25-13 43-14" />
+                  <circle className="water-drop water-drop-one" cx="76" cy="15" r="7" />
+                  <circle className="water-drop water-drop-two" cx="157" cy="8" r="3.5" />
+                  <circle className="water-drop water-drop-three" cx="275" cy="16" r="8" />
+                  <circle className="water-drop water-drop-four" cx="385" cy="19" r="5" />
+                  <circle className="water-drop water-drop-five" cx="102" cy="94" r="5.5" />
+                  <circle className="water-drop water-drop-six" cx="216" cy="103" r="3.5" />
+                  <circle className="water-drop water-drop-seven" cx="366" cy="96" r="7" />
+                </svg>
+              </span>
               <span className="topbar-search-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <circle cx="10.8" cy="10.8" r="6.3" />
