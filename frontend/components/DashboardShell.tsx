@@ -178,11 +178,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         </header>
         <div className="dashboard-page-content">{children}</div>
       </div>
-      <span ref={cursorRef} className="dashboard-ghost-cursor" aria-hidden="true">
-        <svg viewBox="0 0 28 36" focusable="false">
-          <path d="M3 2v28l7.2-7.4 5.1 11.1 5-2.3-5.1-10.9 10.3-.7L3 2Z" />
-        </svg>
-      </span>
+      <span ref={cursorRef} className="dashboard-ghost-cursor" aria-hidden="true" />
     </div>
   );
 }
