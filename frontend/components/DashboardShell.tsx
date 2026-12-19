@@ -115,9 +115,13 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
           </div>
           <div className="topbar-actions">
             <label className="topbar-search">
-              <span aria-hidden="true">⌕</span>
+              <span className="topbar-search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <circle cx="10.8" cy="10.8" r="6.3" />
+                  <path d="m15.5 15.5 4.2 4.2" />
+                </svg>
+              </span>
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جستجو در بخش‌ها" aria-label="جستجو در بخش‌های داشبورد" />
-              <span className="search-filter" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2" fill="currentColor"/><circle cx="14" cy="17" r="2" fill="currentColor"/></svg></span>
             </label>
             {pathname === "/dashboard/weight" && (
               <Link href="/dashboard" className="weightBackLink">
