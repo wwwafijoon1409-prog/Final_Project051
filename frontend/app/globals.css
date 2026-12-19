@@ -1215,7 +1215,7 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] .mealBuilder__macroSummary { background: #20272f; }
 [data-theme="dark"] .mealBuilder__calorieDial > div { background: #2b343c; }
 [data-theme="dark"] .mealBuilder__calorieDial strong, [data-theme="dark"] .mealBuilder__macroBars span { color: #f0f3ef; }
-[data-theme="dark"] .mealBuilder__heroCopy h1, [data-theme="dark"] .mealBuilder__heroCopy p { color: #252c36; }
+[data-theme="dark"] .mealBuilder__heroCopy h1, [data-theme="dark"] .mealBuilder__heroCopy p { color: #fff; }
 @media (max-width: 1050px) {
   .mealBuilder__layout { grid-template-columns: minmax(300px, .82fr) minmax(0, 1.35fr); gap: 12px; }
   .mealBuilder__foodGrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
