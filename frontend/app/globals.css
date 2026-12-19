@@ -217,6 +217,11 @@ a { color: inherit; text-decoration: none; }
 .dashboard-shell .text-white { color: #fff; }
 .dashboard-shell .border-border { border-color: var(--border) !important; }
 .dashboard-shell .rounded-2xl, .dashboard-shell .rounded-3xl { box-shadow: var(--card-shadow); }
+@property --dashboard-neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 .dashboard-shell .dashboard-page-content :is(
   .bg-surface, .theme-card,
   .challenge-card, .activity-card, .recap-card, .meal-list-card, .calendar-card, .budget-card, .water-card, .meal-summary-row,
@@ -225,19 +230,43 @@ a { color: inherit; text-decoration: none; }
   .mealBuilder__panel, .mealBuilder__nutritionPanel, .mealBuilder__foodCard,
   .weightCard, .weightMetricCard, .bmiCard
 ) {
-  outline: 1px solid rgba(67, 255, 211, .24);
-  outline-offset: 0;
-  animation: dashboard-neon-breathe 5s ease-in-out infinite;
+  position: relative;
+  isolation: isolate;
 }
-@keyframes dashboard-neon-breathe {
-  0%, 100% {
-    outline-color: rgba(67, 255, 211, .24);
-    filter: drop-shadow(0 0 2px rgba(67, 255, 211, .13));
-  }
-  50% {
-    outline-color: rgba(213, 243, 111, .82);
-    filter: drop-shadow(0 0 6px rgba(67, 255, 211, .42)) drop-shadow(0 0 12px rgba(213, 243, 111, .2));
-  }
+.dashboard-shell .dashboard-page-content :is(
+  .bg-surface, .theme-card,
+  .challenge-card, .activity-card, .recap-card, .meal-list-card, .calendar-card, .budget-card, .water-card, .meal-summary-row,
+  .exerciseCard, .goal-fieldCard, .goals-sideCard,
+  .history-dateCard, .history-statCard, .history-statusCard, .history-stateCard, .history-mealCard, .history-chartCard, .history-filterCard,
+  .mealBuilder__panel, .mealBuilder__nutritionPanel, .mealBuilder__foodCard,
+  .weightCard, .weightMetricCard, .bmiCard
+)::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--dashboard-neon-angle),
+    transparent 0deg 278deg,
+    rgba(67, 255, 211, .12) 302deg,
+    rgba(67, 255, 211, .62) 326deg,
+    #43ffd3 340deg,
+    #e8ff55 350deg,
+    rgba(67, 255, 211, .72) 358deg,
+    transparent 360deg
+  );
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 5px rgba(67, 255, 211, .72));
+  animation: dashboard-neon-orbit 3.4s linear infinite;
+}
+@keyframes dashboard-neon-orbit {
+  to { --dashboard-neon-angle: 360deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dashboard-shell .dashboard-page-content :is(
@@ -247,10 +276,9 @@ a { color: inherit; text-decoration: none; }
     .history-dateCard, .history-statCard, .history-statusCard, .history-stateCard, .history-mealCard, .history-chartCard, .history-filterCard,
     .mealBuilder__panel, .mealBuilder__nutritionPanel, .mealBuilder__foodCard,
     .weightCard, .weightMetricCard, .bmiCard
-  ) {
+  )::after {
     animation: none;
     filter: none;
-    outline-color: rgba(67, 255, 211, .42);
   }
 }
 .dashboard-shell table tr { border-color: var(--border); }
