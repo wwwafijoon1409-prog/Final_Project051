@@ -217,6 +217,42 @@ a { color: inherit; text-decoration: none; }
 .dashboard-shell .text-white { color: #fff; }
 .dashboard-shell .border-border { border-color: var(--border) !important; }
 .dashboard-shell .rounded-2xl, .dashboard-shell .rounded-3xl { box-shadow: var(--card-shadow); }
+.dashboard-shell .dashboard-page-content :is(
+  .bg-surface, .theme-card,
+  .challenge-card, .activity-card, .recap-card, .meal-list-card, .calendar-card, .budget-card, .water-card, .meal-summary-row,
+  .exerciseCard, .goal-fieldCard, .goals-sideCard,
+  .history-dateCard, .history-statCard, .history-statusCard, .history-stateCard, .history-mealCard, .history-chartCard, .history-filterCard,
+  .mealBuilder__panel, .mealBuilder__nutritionPanel, .mealBuilder__foodCard,
+  .weightCard, .weightMetricCard, .bmiCard
+) {
+  outline: 1px solid rgba(67, 255, 211, .24);
+  outline-offset: 0;
+  animation: dashboard-neon-breathe 5s ease-in-out infinite;
+}
+@keyframes dashboard-neon-breathe {
+  0%, 100% {
+    outline-color: rgba(67, 255, 211, .24);
+    filter: drop-shadow(0 0 2px rgba(67, 255, 211, .13));
+  }
+  50% {
+    outline-color: rgba(213, 243, 111, .82);
+    filter: drop-shadow(0 0 6px rgba(67, 255, 211, .42)) drop-shadow(0 0 12px rgba(213, 243, 111, .2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell .dashboard-page-content :is(
+    .bg-surface, .theme-card,
+    .challenge-card, .activity-card, .recap-card, .meal-list-card, .calendar-card, .budget-card, .water-card, .meal-summary-row,
+    .exerciseCard, .goal-fieldCard, .goals-sideCard,
+    .history-dateCard, .history-statCard, .history-statusCard, .history-stateCard, .history-mealCard, .history-chartCard, .history-filterCard,
+    .mealBuilder__panel, .mealBuilder__nutritionPanel, .mealBuilder__foodCard,
+    .weightCard, .weightMetricCard, .bmiCard
+  ) {
+    animation: none;
+    filter: none;
+    outline-color: rgba(67, 255, 211, .42);
+  }
+}
 .dashboard-shell table tr { border-color: var(--border); }
 .dashboard-shell th { color: var(--muted); }
 .dashboard-shell .bg-blue-500 { background-color: #a6dce3; }
