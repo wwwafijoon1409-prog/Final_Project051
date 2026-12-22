@@ -26,7 +26,7 @@ const ACTIVITY_MET: Record<ActivityType, number> = {
 };
 
 type BodyMeasurement = { weight_kg: number | string; measured_at: string };
-type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "pencil" | "trash" | "check" | "minus" | "plus";
+type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "pencil" | "trash" | "check" | "minus" | "plus" | "arrow-up" | "arrow-down";
 
 type ExerciseLog = {
   id: number;
@@ -199,6 +199,10 @@ function ExerciseIcon({ name }: { name: ExerciseIconName }) {
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M5 12h14" /></svg>;
     case "plus":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M12 5v14M5 12h14" /></svg>;
+    case "arrow-up":
+      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m6 14 6-6 6 6" /></svg>;
+    case "arrow-down":
+      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m6 10 6 6 6-6" /></svg>;
   }
 }
 
@@ -551,12 +555,16 @@ export default function ExercisePage() {
             <div className="exerciseFormPair exerciseFormPairReference">
               <label className="exerciseFieldLabel"><span>مدت تمرین (دقیقه) <span className="exerciseRequired">*</span></span>
                 <span className="exerciseStepper">
-                  <button className="exerciseDurationStepButton" type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
+                  <button className="exerciseDurationStepButton" type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="plus" /></button>
                   <span className="exerciseDurationValue">
+                    <span className="exerciseDurationControls">
+                      <button type="button" aria-label="افزایش مدت تمرین با فلش بالا" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="arrow-up" /></button>
+                      <button type="button" aria-label="کاهش مدت تمرین با فلش پایین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="arrow-down" /></button>
+                    </span>
                     <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
                     <span>دقیقه</span>
                   </span>
-                  <button className="exerciseDurationStepButton" type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="plus" /></button>
+                  <button className="exerciseDurationStepButton" type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
                 </span>
               </label>
               <label className="exerciseFieldLabel">کالری مصرف‌شده (کیلوکالری)
