@@ -45,13 +45,19 @@ type ApiResult = {
 };
 
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
-const dateTimeFormat = new Intl.DateTimeFormat("fa-IR", {
+const jalaliDateTimeFormat = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  weekday: "long",
   year: "numeric",
-  month: "short",
+  month: "long",
   day: "numeric",
   hour: "2-digit",
   minute: "2-digit",
+  hour12: false,
 });
+const jalaliMonthPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", { year: "numeric", month: "numeric" });
+const jalaliMonthTitleFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
+const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
+const jalaliWeekdays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 function getLocalDateTimeInput(value = new Date()) {
   const offset = value.getTimezoneOffset() * 60_000;
@@ -64,6 +70,51 @@ function getLocalDateKey(value: Date) {
 
 function getTodayKey() {
   return getLocalDateKey(new Date());
+}
+
+function getJalaliMonthKey(date: Date) {
+  const parts = jalaliMonthPartsFormatter.formatToParts(date);
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  return `${year}-${month}`;
+}
+
+function getJalaliMonthStart(date: Date) {
+  const start = new Date(date);
+  start.setHours(12, 0, 0, 0);
+  const monthKey = getJalaliMonthKey(start);
+  for (let count = 0; count < 31; count += 1) {
+    const previous = new Date(start);
+    previous.setDate(start.getDate() - 1);
+    if (getJalaliMonthKey(previous) !== monthKey) break;
+    start.setTime(previous.getTime());
+  }
+  return start;
+}
+
+function getJalaliCalendarDays(monthDate: string) {
+  if (!monthDate) return { title: "", offset: 0, days: [] as { value: string; number: string }[] };
+  const start = getJalaliMonthStart(new Date(`${monthDate}T12:00:00`));
+  const monthKey = getJalaliMonthKey(start);
+  const days: { value: string; number: string }[] = [];
+  const cursor = new Date(start);
+  while (getJalaliMonthKey(cursor) === monthKey) {
+    days.push({ value: getLocalDateKey(cursor), number: jalaliDayFormatter.format(cursor) });
+    cursor.setDate(cursor.getDate() + 1);
+  }
+  return { title: jalaliMonthTitleFormatter.format(start), offset: (start.getDay() + 1) % 7, days };
+}
+
+function shiftJalaliMonth(monthDate: string, amount: number) {
+  const current = getJalaliMonthStart(new Date(`${monthDate}T12:00:00`));
+  current.setDate(current.getDate() + (amount < 0 ? -1 : 35));
+  return getLocalDateKey(getJalaliMonthStart(current));
+}
+
+function formatJalaliDateTime(value: string) {
+  if (!value) return "تاریخ و ساعت را انتخاب کنید";
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? "تاریخ و ساعت را انتخاب کنید" : jalaliDateTimeFormat.format(parsed);
 }
 
 function estimateCalories(activityName: ActivityType, durationMinutes: number, weightKg: number) {
@@ -144,6 +195,8 @@ export default function ExercisePage() {
   const [duration, setDuration] = useState("");
   const [weightKg, setWeightKg] = useState(DEFAULT_WEIGHT_KG);
   const [performedAt, setPerformedAt] = useState("");
+  const [calendarMonth, setCalendarMonth] = useState("");
+  const [datePickerOpen, setDatePickerOpen] = useState(false);
   const [todayKey, setTodayKey] = useState("");
   const [notes, setNotes] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -181,7 +234,9 @@ export default function ExercisePage() {
     void fetchLogs(token)
       .catch((loadError: unknown) => setError(loadError instanceof Error ? loadError.message : "دریافت سوابق ورزش انجام نشد."))
       .finally(() => {
-        setPerformedAt(getLocalDateTimeInput());
+        const now = getLocalDateTimeInput();
+        setPerformedAt(now);
+        setCalendarMonth(now.slice(0, 10));
         setTodayKey(getTodayKey());
         setLoading(false);
       });
@@ -204,6 +259,12 @@ export default function ExercisePage() {
     if (!Number.isFinite(minutes) || minutes <= 0) return null;
     return estimateCalories(activityName, minutes, weightKg);
   }, [activityName, duration, weightKg]);
+
+  const selectedDateKey = performedAt ? performedAt.slice(0, 10) : "";
+  const calendarData = useMemo(
+    () => getJalaliCalendarDays(calendarMonth || selectedDateKey || todayKey),
+    [calendarMonth, selectedDateKey, todayKey],
+  );
 
   const weeklyData = useMemo(() => {
     const today = new Date(`${todayKey || "2000-01-01"}T12:00:00`);
@@ -252,11 +313,26 @@ export default function ExercisePage() {
     };
   }, [weeklyData]);
 
+  function updatePerformedDate(dateKey: string) {
+    const time = performedAt.slice(11, 16) || "12:00";
+    setPerformedAt(`${dateKey}T${time}`);
+    setCalendarMonth(dateKey);
+    setDatePickerOpen(false);
+  }
+
+  function updatePerformedTime(time: string) {
+    const dateKey = selectedDateKey || todayKey || getTodayKey();
+    setPerformedAt(`${dateKey}T${time}`);
+  }
+
   function resetForm() {
     setActivityName("تمرین قدرتی");
     setDuration("");
     setNotes("");
-    setPerformedAt(getLocalDateTimeInput());
+    const now = getLocalDateTimeInput();
+    setPerformedAt(now);
+    setCalendarMonth(now.slice(0, 10));
+    setDatePickerOpen(false);
     setEditingId(null);
   }
 
@@ -264,6 +340,10 @@ export default function ExercisePage() {
     event.preventDefault();
     setError("");
     setSuccess("");
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(performedAt)) {
+      setError("لطفاً تاریخ و ساعت تمرین را انتخاب کنید.");
+      return;
+    }
     const token = localStorage.getItem("smart_diet_token");
     if (!token) {
       router.replace("/auth/login");
@@ -310,7 +390,10 @@ export default function ExercisePage() {
     const matchingActivity = activityTypes.find((type) => type.label === log.activity_name)?.label;
     setActivityName(matchingActivity || "تمرین قدرتی");
     setDuration(String(log.duration_minutes));
-    setPerformedAt(getLocalDateTimeInput(new Date(log.performed_at)));
+    const dateTime = getLocalDateTimeInput(new Date(log.performed_at));
+    setPerformedAt(dateTime);
+    setCalendarMonth(dateTime.slice(0, 10));
+    setDatePickerOpen(false);
     setNotes(log.notes || "");
     setEditingId(log.id);
     setError("");
@@ -398,7 +481,7 @@ export default function ExercisePage() {
                     <span className="exerciseLogMark" aria-hidden="true"><ExerciseIcon name={icon} /></span>
                     <div className="exerciseLogInfo exerciseLogInfoReference">
                       <div className="exerciseLogTitleRow"><strong>{log.activity_name}</strong><span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span></div>
-                      <time dateTime={log.performed_at}>{dateTimeFormat.format(new Date(log.performed_at))}</time>
+                      <time dateTime={log.performed_at}>{formatJalaliDateTime(log.performed_at)}</time>
                       {log.notes && <p>{log.notes}</p>}
                       <div className="exerciseLogActions">
                         <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="edit" />ویرایش</button>
@@ -445,7 +528,7 @@ export default function ExercisePage() {
             </div>
 
             <div className="exerciseFormPair exerciseFormPairReference">
-              <label className="exerciseFieldLabel">مدت تمرین (دقیقه) <span className="exerciseRequired">*</span>
+              <label className="exerciseFieldLabel"><span>مدت تمرین (دقیقه) <span className="exerciseRequired">*</span></span>
                 <span className="exerciseStepper">
                   <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
                   <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
@@ -458,12 +541,33 @@ export default function ExercisePage() {
               </label>
             </div>
 
-            <label className="exerciseFieldLabel">تاریخ و ساعت <span className="exerciseRequired">*</span>
-              <span className="exerciseDateTimeField">
-                <input type="datetime-local" value={performedAt} onChange={(event) => setPerformedAt(event.target.value)} required />
-                <span className="exerciseDateTimeIcons" aria-hidden="true"><ExerciseIcon name="calendar" /><ExerciseIcon name="clock" /></span>
-              </span>
-            </label>
+            <div className="exerciseFieldLabel exerciseDateTimeGroup">
+              <span>تاریخ و ساعت <span className="exerciseRequired">*</span></span>
+              <div className="exerciseDateTimeField">
+                <button className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTime(performedAt)}`} onClick={() => {
+                  if (!datePickerOpen) setCalendarMonth(selectedDateKey || todayKey || getTodayKey());
+                  setDatePickerOpen((open) => !open);
+                }}>
+                  <span>{formatJalaliDateTime(performedAt)}</span>
+                  <span className="exerciseDateTimeIcons" aria-hidden="true"><ExerciseIcon name="calendar" /><ExerciseIcon name="clock" /></span>
+                </button>
+                {datePickerOpen && <div className="exerciseJalaliPicker" role="dialog" aria-label="انتخاب تاریخ شمسی و ساعت">
+                  <div className="exerciseJalaliPickerHeading">
+                    <button type="button" aria-label="ماه بعد" onClick={() => setCalendarMonth(shiftJalaliMonth(calendarMonth || selectedDateKey || todayKey, 1))}>‹</button>
+                    <strong>{calendarData.title}</strong>
+                    <button type="button" aria-label="ماه قبل" onClick={() => setCalendarMonth(shiftJalaliMonth(calendarMonth || selectedDateKey || todayKey, -1))}>›</button>
+                  </div>
+                  <div className="exerciseJalaliCalendar" role="grid" aria-label={calendarData.title}>
+                    {jalaliWeekdays.map((day, index) => <span key={`weekday-${index}`} className="exerciseJalaliWeekday" role="columnheader">{day}</span>)}
+                    {Array.from({ length: calendarData.offset }, (_, index) => <span key={`empty-${index}`} aria-hidden="true" />)}
+                    {calendarData.days.map((day) => <button key={day.value} type="button" role="gridcell" aria-selected={selectedDateKey === day.value} className={selectedDateKey === day.value ? "is-selected" : ""} onClick={() => updatePerformedDate(day.value)}>{day.number}</button>)}
+                  </div>
+                  <label className="exerciseJalaliTime">ساعت
+                    <input type="time" value={performedAt.slice(11, 16)} required onChange={(event) => updatePerformedTime(event.target.value)} />
+                  </label>
+                </div>}
+              </div>
+            </div>
 
             <label className="exerciseFieldLabel">یادداشت (اختیاری)
               <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} maxLength={2000} placeholder="تمرین عضلات پا و شکم - حس و حال عالی" />

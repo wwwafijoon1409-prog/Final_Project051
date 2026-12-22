@@ -3502,3 +3502,55 @@ a { color: inherit; text-decoration: none; }
   .exercise-page-topbar .exercise-topbar-greeting { font-size: 16px; }
   .exercise-page-topbar .topbar-title { max-width: 180px; font-size: 9px; }
 }
+
+/* Final form details: single neon outlines and Jalali date/time controls. */
+.exerciseMetric > div > span,
+.exerciseMetric p,
+.exerciseEntryCard .exerciseCardHint,
+.exerciseEntryCard .exerciseStepper > span,
+.exerciseEntryCard input::placeholder,
+.exerciseEntryCard textarea::placeholder { font-weight: 800; }
+.exerciseFormPairReference .exerciseFieldLabel > span:first-child { display: inline-block; }
+.exerciseFormCard .exerciseStepper { direction: ltr; }
+.exerciseDateTimeGroup { min-width: 0; }
+.exerciseDateTimeField { min-width: 0; }
+.exerciseDateTimeTrigger {
+  width: 100%; min-height: 35px; display: flex; direction: ltr; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 10px; border: 1px solid #dfe4e0; border-radius: 8px; color: #313937; background: #fff; text-align: right; font: inherit; font-size: 11px; font-weight: 700;
+}
+.exerciseDateTimeTrigger > span:first-child { direction: rtl; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exerciseDateTimeIcons { position: static; display: inline-flex; flex: 0 0 auto; gap: 7px; transform: none; }
+.exerciseJalaliPicker {
+  position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: min(290px, 100%); padding: 12px;
+  border: 1px solid #dfe4e0; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px rgba(30,45,36,.16); color: #303937;
+}
+.exerciseJalaliPickerHeading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+.exerciseJalaliPickerHeading strong { font-size: 12px; font-weight: 800; }
+.exerciseJalaliPickerHeading button { width: 27px; height: 27px; display: grid; place-items: center; padding: 0; border: 1px solid #4cffcb; border-radius: 7px; color: #3d6337; background: #f5fbf5; font-size: 18px; line-height: 1; }
+.exerciseJalaliCalendar { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 3px; text-align: center; }
+.exerciseJalaliWeekday { padding: 4px 0; color: #6f7973; font-size: 10px; font-weight: 800; }
+.exerciseJalaliCalendar > button { min-width: 0; height: 30px; padding: 0; border: 1px solid #4cffcb; border-radius: 7px; color: #38433d; background: #fff; font-size: 11px; font-weight: 700; }
+.exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
+.exerciseJalaliTime { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: #59645e; font-size: 11px; font-weight: 800; }
+.exerciseJalaliTime input { width: 112px; min-height: 32px; padding: 4px 8px; border: 1px solid #4cffcb; border-radius: 7px; color: #313937; background: #fff; font-size: 12px; font-weight: 700; }
+.exerciseEntryCard button,
+.exerciseEntryCard button:hover,
+.exerciseEntryCard button:focus-visible,
+.exerciseEntryCard button:disabled {
+  outline: none; outline-offset: 0; border-color: #4cffcb; filter: none; transform: none;
+}
+.exerciseEntryCard .exerciseStepper > button,
+.exerciseEntryCard .exerciseCancelEdit { border: 1px solid #4cffcb; }
+.exerciseEntryCard .exerciseSubmitReference { border: 1px solid #4cffcb; flex-direction: row-reverse; }
+.exerciseEntryCard .exerciseSubmitReference svg { flex: 0 0 15px; }
+[data-theme="dark"] .exerciseDateTimeTrigger,
+[data-theme="dark"] .exerciseJalaliPicker,
+[data-theme="dark"] .exerciseJalaliTime input { border-color: #4cffcb; color: #f0f3ef; background: #202830; }
+[data-theme="dark"] .exerciseJalaliPicker { border-color: rgba(235,245,239,.2); }
+[data-theme="dark"] .exerciseJalaliCalendar > button { color: #f0f3ef; background: #252e36; }
+[data-theme="dark"] .exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
+[data-theme="dark"] .exerciseJalaliTime { color: #d4ddd7; }
+@media (max-width: 460px) {
+  .exerciseJalaliPicker { width: min(290px, calc(100vw - 42px)); }
+  .exerciseDateTimeTrigger { font-size: 10px; }
+}
