@@ -387,11 +387,12 @@ export default function ExercisePage() {
         barHeight: (day.minutes / maxMinutes) * 136,
       };
     });
-    return {
-      points,
-      minutes: buildSmoothChartPath(points.map((point) => ({ x: point.x, y: point.minuteY }))),
-      calories: buildSmoothChartPath(points.map((point) => ({ x: point.x, y: point.calorieY }))),
-    };
+    const minuteLine = buildSmoothChartPath(points.map((point) => ({ x: point.x, y: point.minuteY })));
+    const calorieLine = buildSmoothChartPath(points.map((point) => ({ x: point.x, y: point.calorieY })));
+    const firstPoint = points[0];
+    const lastPoint = points[points.length - 1];
+    const minuteArea = points.length > 0 ? `${minuteLine} L${lastPoint.x} 184 L${firstPoint.x} 184 Z` : "";
+    return { points, minutes: minuteLine, calories: calorieLine, minuteArea };
   }, [weeklyData]);
 
   function updatePerformedDate(dateKey: string) {
@@ -593,7 +594,12 @@ export default function ExercisePage() {
           </div>
           <div className="exerciseChartPlot">
             <svg viewBox="0 0 320 205" role="img" aria-label="نمودار روند فعالیت هفت روز گذشته">
+              <defs>
+                <linearGradient id="exercise-duration-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#78b95e" stopOpacity=".2" /><stop offset="100%" stopColor="#78b95e" stopOpacity="0" /></linearGradient>
+                <linearGradient id="exercise-duration-bars" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#a9d78e" /><stop offset="100%" stopColor="#d8eccb" /></linearGradient>
+              </defs>
               {[42, 78, 114, 150, 184].map((y) => <line key={y} x1="9" x2="310" y1={y} y2={y} className="exerciseChartGrid" />)}
+              <path d={chartPaths.minuteArea} className="exerciseChartArea" />
               {chartPaths.points.map((point, index) => <rect key={`bar-${weeklyData[index].key}`} className="exerciseChartBar" x={point.x - 7} y={184 - point.barHeight} width="13" height={point.barHeight} rx="6.5" />)}
               <path d={chartPaths.minutes} className="exerciseChartLine is-duration" />
               <path d={chartPaths.calories} className="exerciseChartLine is-intensity" />

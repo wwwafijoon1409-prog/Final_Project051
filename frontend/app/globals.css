@@ -3288,12 +3288,31 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch-control, .theme-switch-control::before, .theme-switch-widget::after, .theme-switch-orb, .theme-switch-orb-glint, .theme-switch-cloud, .theme-switch-cloud svg, .theme-switch-stars, .theme-switch-day-sun, .theme-switch-night-moon, .theme-switch-night-moon svg, .theme-switch-birds, .theme-switch-meteor { transition: none; animation: none; }
+  .theme-switch-control, .theme-switch-control::before, .theme-switch-widget::after, .theme-switch-orb, .theme-switch-orb-glint, .theme-switch-cloud, .theme-switch-cloud svg, .theme-switch-stars, .theme-switch-day-sun, .theme-switch-night-moon, .theme-switch-night-moon svg, .theme-switch-birds, .theme-switch-meteor, .exerciseHeroReference::before { transition: none; animation: none; }
 }
 /* Exercise page — match the supplied activity-dashboard reference. */
 .exercise-topbar-greeting { color: #202a2d; font-size: 22px; font-weight: 800; line-height: 1.25; }
 .exercisePageReference { max-width: 1240px; padding: 0 22px 24px; color: #242b2d; }
-.exerciseHeroReference { min-height: 116px; display: grid; direction: ltr; grid-template-areas: "ring weekly activity icon"; grid-template-columns: 56px minmax(195px,235px) minmax(0,1fr) 80px; align-items: center; gap: 22px; margin-bottom: 17px; padding: 17px 25px; border: 0; border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); }
+.exerciseHeroReference { min-height: 116px; display: grid; direction: ltr; grid-template-areas: "ring weekly activity icon"; grid-template-columns: 56px minmax(195px,235px) minmax(0,1fr) 80px; align-items: center; gap: 22px; margin-bottom: 17px; padding: 17px 25px; border: 0; border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); position: relative; isolation: isolate; }
+@property --exercise-hero-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes exercise-hero-neon-rotate { to { --exercise-hero-angle: 360deg; } }
+.exerciseHeroReference::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--exercise-hero-angle), rgba(67,255,211,.3) 0deg 292deg, rgba(67,255,211,.58) 310deg, #43ffd3 326deg, #d5f36f 338deg, rgba(67,255,211,.3) 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 4px rgba(67,255,211,.48));
+  animation: exercise-hero-neon-rotate 5s linear infinite;
+  pointer-events: none;
+}
+.exerciseHeroReference > * { position: relative; z-index: 1; }
 .exerciseHeroReference .exerciseHeroIntro { display: contents; }
 .exerciseHeroReference .exerciseHeroIcon { grid-area: icon; order: 0; width: 80px; height: 80px; flex: 0 0 80px; border: 0; border-radius: 0; color: #556447; background: transparent; }
 .exerciseHeroReference .exerciseHeroIcon svg { width: 68px; height: 68px; stroke-width: 1.4; }
@@ -3360,9 +3379,10 @@ a { color: inherit; text-decoration: none; }
 .exerciseChartLegend .is-intensity { background: #ed8845; }
 .exerciseChartPlot { margin-top: 1px; }
 .exerciseChartPlot svg { display: block; width: 100%; height: 220px; overflow: visible; }
-.exerciseChartGrid { stroke: #edf0eb; stroke-width: 1; stroke-dasharray: 3 3; }
-.exerciseChartBar { fill: #b9dca8; opacity: .8; }
-.exerciseChartLine { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.exerciseChartGrid { stroke: #edf0eb; stroke-width: 1; stroke-dasharray: 4 5; }
+.exerciseChartArea { fill: url(#exercise-duration-area); }
+.exerciseChartBar { fill: url(#exercise-duration-bars); opacity: .84; }
+.exerciseChartLine { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .exerciseChartLine.is-duration { stroke: #679b48; }
 .exerciseChartLine.is-intensity { stroke: #e7803d; }
 .exerciseChartDot { fill: #fff; stroke-width: 1.6; }
@@ -3448,9 +3468,6 @@ a { color: inherit; text-decoration: none; }
 .exercise-page-topbar .exercise-topbar-greeting { color: #171b1d; font-size: 21px; font-weight: 800; }
 .exercise-page-topbar .topbar-title { color: #424b4d; font-size: 12px; font-weight: 600; }
 .exercise-page-topbar .topbar-actions { gap: 10px; }
-.exercise-page-topbar .topbar-search { width: 322px; min-width: 322px; height: 41px; gap: 8px; padding: 0 11px; border: 1px solid #dfe4df; border-radius: 9px; box-shadow: none; }
-.exercise-page-topbar .topbar-search-icon { width: 22px; height: 22px; flex: 0 0 22px; border: 0; color: #87928d; }
-.exercise-page-topbar .topbar-search input { font-size: 11px; }
 .exercise-page-topbar .notification-chip,
 .exercise-page-topbar .notification-chip:hover,
 .exercise-page-topbar .notification-chip:focus-visible,
@@ -3486,11 +3503,7 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] .exercise-page-topbar .notification-chip,
 [data-theme="dark"] .exercise-page-topbar .exerciseTopbarIcon { border-color: rgba(235,245,239,.14); color: #eef3ef; background: #252e36; }
 [data-theme="dark"] .exerciseTopbarAvatar { border-color: rgba(235,245,239,.14); background: #252e36; }
-@media (max-width: 900px) {
-  .exercise-page-topbar .topbar-search { width: clamp(180px,32vw,280px); min-width: 0; }
-}
 @media (max-width: 700px) {
-  .exercise-page-topbar .topbar-search { width: 160px; min-width: 0; height: 38px; }
   .exercise-page-topbar .notification-chip,
   .exercise-page-topbar .exerciseTopbarIcon { width: 36px; height: 36px; flex-basis: 36px; }
   .exerciseTopbarAvatar { width: 36px; height: 36px; flex-basis: 36px; }
@@ -3498,7 +3511,6 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 480px) {
   .exercise-page-topbar .topbar-actions { gap: 5px; }
-  .exercise-page-topbar .topbar-search { width: 104px; }
   .exercise-page-topbar .exercise-topbar-greeting { font-size: 16px; }
   .exercise-page-topbar .topbar-title { max-width: 180px; font-size: 9px; }
 }
