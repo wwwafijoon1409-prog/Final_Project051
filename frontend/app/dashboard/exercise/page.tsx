@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
 const API_URL = "/auth-api";
@@ -206,6 +207,9 @@ function ExerciseIcon({ name }: { name: ExerciseIconName }) {
 export default function ExercisePage() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
+  const datePickerTriggerRef = useRef<HTMLButtonElement>(null);
+  const datePickerRef = useRef<HTMLDivElement>(null);
+  const [datePickerPosition, setDatePickerPosition] = useState<{ top: number; left: number; width: number } | null>(null);
   const [logs, setLogs] = useState<ExerciseLog[]>([]);
   const [activityName, setActivityName] = useState<ActivityType>("تمرین قدرتی");
   const [duration, setDuration] = useState("");
@@ -220,6 +224,40 @@ export default function ExercisePage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    if (!datePickerOpen) return;
+    let frame = 0;
+    const positionPicker = () => {
+      const trigger = datePickerTriggerRef.current;
+      const picker = datePickerRef.current;
+      if (!trigger || !picker) return;
+
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(290, window.innerWidth - 24);
+      picker.style.width = `${width}px`;
+      const height = picker.getBoundingClientRect().height;
+      const below = rect.bottom + 6;
+      const top = below + height <= window.innerHeight - 12
+        ? below
+        : Math.max(12, rect.top - height - 6);
+      const left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12));
+      setDatePickerPosition({ top, left, width });
+    };
+    const schedulePosition = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(positionPicker);
+    };
+
+    schedulePosition();
+    window.addEventListener("resize", schedulePosition);
+    window.addEventListener("scroll", schedulePosition, true);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", schedulePosition);
+      window.removeEventListener("scroll", schedulePosition, true);
+    };
+  }, [datePickerOpen, calendarMonth]);
 
   const fetchLogs = useCallback(async (token: string) => {
     const response = await fetch(`${API_URL}/exercise-logs`, {
@@ -539,7 +577,7 @@ export default function ExercisePage() {
         <section className="exerciseCard exerciseFormCard exerciseEntryCard exerciseReferenceCard" aria-labelledby="exercise-form-title">
           <h2 id="exercise-form-title">{editingId ? "ویرایش تمرین" : "ثبت تمرین جدید"}</h2>
           <p className="exerciseCardHint">فعالیت امروزت را وارد کن تا در سوابق ذخیره شود.</p>
-          <form ref={formRef} onSubmit={handleSubmit}>
+          <form id="exercise-entry-form" ref={formRef} onSubmit={handleSubmit}>
             <div className="exerciseFieldGroup">
               <label className="exerciseFieldLabel">نوع فعالیت</label>
               <div className="exerciseActivityOptions" role="group" aria-label="انتخاب نوع فعالیت">
@@ -570,28 +608,46 @@ export default function ExercisePage() {
             <div className="exerciseFieldLabel exerciseDateTimeGroup">
               <span>تاریخ و ساعت <span className="exerciseRequired">*</span></span>
               <div className="exerciseDateTimeField">
-                <button className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTimeField(performedAt)}`} onClick={() => {
-                  if (!datePickerOpen) setCalendarMonth(selectedDateKey || todayKey || getTodayKey());
+                <button ref={datePickerTriggerRef} className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-controls="exercise-jalali-picker" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTimeField(performedAt)}`} onClick={() => {
+                  if (!datePickerOpen) {
+                    setCalendarMonth(selectedDateKey || todayKey || getTodayKey());
+                    setDatePickerPosition(null);
+                  }
                   setDatePickerOpen((open) => !open);
                 }}>
                   <span>{formatJalaliDateTimeField(performedAt)}</span>
                   <span className="exerciseDateTimeIcons" aria-hidden="true"><ExerciseIcon name="calendar" /><ExerciseIcon name="clock" /></span>
                 </button>
-                {datePickerOpen && <div className="exerciseJalaliPicker" role="dialog" aria-label="انتخاب تاریخ شمسی و ساعت">
-                  <div className="exerciseJalaliPickerHeading">
-                    <button type="button" aria-label="ماه بعد" onClick={() => setCalendarMonth(shiftJalaliMonth(calendarMonth || selectedDateKey || todayKey, 1))}>‹</button>
-                    <strong>{calendarData.title}</strong>
-                    <button type="button" aria-label="ماه قبل" onClick={() => setCalendarMonth(shiftJalaliMonth(calendarMonth || selectedDateKey || todayKey, -1))}>›</button>
-                  </div>
-                  <div className="exerciseJalaliCalendar" role="grid" aria-label={calendarData.title}>
-                    {jalaliWeekdays.map((day, index) => <span key={`weekday-${index}`} className="exerciseJalaliWeekday" role="columnheader">{day}</span>)}
-                    {Array.from({ length: calendarData.offset }, (_, index) => <span key={`empty-${index}`} aria-hidden="true" />)}
-                    {calendarData.days.map((day) => <button key={day.value} type="button" role="gridcell" aria-selected={selectedDateKey === day.value} className={selectedDateKey === day.value ? "is-selected" : ""} onClick={() => updatePerformedDate(day.value)}>{day.number}</button>)}
-                  </div>
-                  <label className="exerciseJalaliTime">ساعت
-                    <input type="time" value={performedAt.slice(11, 16)} required onChange={(event) => updatePerformedTime(event.target.value)} />
-                  </label>
-                </div>}
+                {datePickerOpen && typeof document !== "undefined" && createPortal(
+                  <div
+                    ref={datePickerRef}
+                    id="exercise-jalali-picker"
+                    className="exerciseJalaliPicker"
+                    role="dialog"
+                    aria-label="انتخاب تاریخ شمسی و ساعت"
+                    style={{
+                      top: datePickerPosition?.top ?? 0,
+                      left: datePickerPosition?.left ?? 0,
+                      width: datePickerPosition?.width ?? 290,
+                      visibility: datePickerPosition ? "visible" : "hidden",
+                    }}
+                  >
+                    <div className="exerciseJalaliPickerHeading">
+                      <button type="button" aria-label="ماه بعد" onClick={() => setCalendarMonth(shiftJalaliMonth(calendarMonth || selectedDateKey || todayKey, 1))}>‹</button>
+                      <strong>{calendarData.title}</strong>
+                      <button type="button" aria-label="ماه قبل" onClick={() => setCalendarMonth(shiftJalaliMonth(calendarMonth || selectedDateKey || todayKey, -1))}>›</button>
+                    </div>
+                    <div className="exerciseJalaliCalendar" role="grid" aria-label={calendarData.title}>
+                      {jalaliWeekdays.map((day, index) => <span key={`weekday-${index}`} className="exerciseJalaliWeekday" role="columnheader">{day}</span>)}
+                      {Array.from({ length: calendarData.offset }, (_, index) => <span key={`empty-${index}`} aria-hidden="true" />)}
+                      {calendarData.days.map((day) => <button key={day.value} type="button" role="gridcell" aria-selected={selectedDateKey === day.value} className={selectedDateKey === day.value ? "is-selected" : ""} onClick={() => updatePerformedDate(day.value)}>{day.number}</button>)}
+                    </div>
+                    <label className="exerciseJalaliTime" htmlFor="exercise-jalali-time">ساعت
+                      <input id="exercise-jalali-time" form="exercise-entry-form" type="time" value={performedAt.slice(11, 16)} required onChange={(event) => updatePerformedTime(event.target.value)} />
+                    </label>
+                  </div>,
+                  document.querySelector(".dashboard-shell") ?? document.body,
+                )}
               </div>
             </div>
 

@@ -3521,7 +3521,7 @@ a { color: inherit; text-decoration: none; }
 .exerciseDateTimeTrigger > span:first-child { direction: rtl; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .exerciseDateTimeIcons { position: static; display: inline-flex; flex: 0 0 auto; gap: 7px; transform: none; }
 .exerciseJalaliPicker {
-  position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: min(290px, 100%); padding: 12px;
+  position: fixed; z-index: 1000; top: 0; right: auto; width: min(290px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 12px;
   border: 1px solid #dfe4e0; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px rgba(30,45,36,.16); color: #303937;
 }
 .exerciseJalaliPickerHeading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
@@ -3551,7 +3551,6 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] .exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
 [data-theme="dark"] .exerciseJalaliTime { color: #d4ddd7; }
 @media (max-width: 460px) {
-  .exerciseJalaliPicker { width: min(290px, calc(100vw - 42px)); }
   .exerciseDateTimeTrigger { font-size: 10px; }
 }
 
