@@ -140,12 +140,17 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="dashboard-main">
-        <header className={`dashboard-topbar${pathname === "/dashboard/weight" ? " weight-page-topbar" : ""}`}>
+        <header className={`dashboard-topbar${pathname === "/dashboard/weight" ? " weight-page-topbar" : pathname === "/dashboard/exercise" ? " exercise-page-topbar" : ""}`}>
           <div className="topbar-heading">
             {pathname === "/dashboard/weight" ? (
               <>
                 <span className="topbar-eyebrow weight-topbar-greeting">سلام {userName} <span aria-hidden="true">🌱</span></span>
                 <span className="topbar-title">مدیریت وزن، ثبت، پایش و تحلیل تغییرات ترکیب بدن</span>
+              </>
+            ) : pathname === "/dashboard/exercise" ? (
+              <>
+                <span className="topbar-eyebrow exercise-topbar-greeting">سلام {userName} <span aria-hidden="true">🌿</span></span>
+                <span className="topbar-title">فعالیت ورزشی · تمرین‌های روزانه‌ات را ثبت کن و روند فعالیت بدنی‌ات را دنبال کن</span>
               </>
             ) : (
               <>
@@ -162,7 +167,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                   <path d="m15.5 15.5 4.2 4.2" />
                 </svg>
               </span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جستجو در بخش‌ها" aria-label="جستجو در بخش‌های داشبورد" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={pathname === "/dashboard/exercise" ? "جستجو در تمرین‌ها و فعالیت‌ها..." : "جستجو در بخش‌ها"} aria-label={pathname === "/dashboard/exercise" ? "جستجو در تمرین‌ها و فعالیت‌ها" : "جستجو در بخش‌های داشبورد"} />
             </label>
             {pathname === "/dashboard/weight" && (
               <Link href="/dashboard" className="weightBackLink">
@@ -172,8 +177,29 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             )}
             <button type="button" className="notification-chip" aria-label="اعلان‌ها" title="اعلان‌ها">
               <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7.3 22.2c1.4-1.5 2-3.3 2-6.4 0-4.5 2.7-7.8 6.7-7.8s6.7 3.3 6.7 7.8c0 3.1.6 4.9 2 6.4.8.9.2 2.3-1 2.3H8.3c-1.2 0-1.8-1.4-1-2.3Z"/><path d="M13.1 26.2c.4 1.2 1.4 1.9 2.9 1.9s2.5-.7 2.9-1.9"/></svg>
+              {pathname === "/dashboard/exercise" && <span className="exerciseNotificationCount" aria-label="یک اعلان جدید">1</span>}
             </button>
-            <ThemeToggle />
+            {pathname === "/dashboard/exercise" ? (
+              <>
+                <button type="button" className="exerciseTopbarIcon" aria-label="تقویم" title="تقویم">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17"/><path d="M8 13h.01m4-.01h.01m4-.01h.01M8 16.5h.01m4-.01h.01" strokeWidth="2.4"/></svg>
+                </button>
+                <button type="button" className="exerciseTopbarAvatar" aria-label={`پروفایل ${userName}`} title={userName}>
+                  <svg viewBox="0 0 44 44" aria-hidden="true">
+                    <circle cx="22" cy="22" r="21" fill="#f2efe8" />
+                    <path d="M8.5 40c1-8.3 6.2-12.7 13.5-12.7S34.5 31.7 35.5 40" fill="#90bd65" />
+                    <path d="M15 27.5h14v5.2c-3.8 3.2-10.2 3.2-14 0z" fill="#f0b995" />
+                    <path d="M12.8 18.2c0-8.1 3.5-12 9.5-12 6.4 0 9.7 4.2 9.2 12.4-.7-2.4-2.8-4.9-6.9-6.4-2 3.7-6.7 5.7-11.8 6z" fill="#65452f" />
+                    <ellipse cx="22" cy="20.2" rx="7.2" ry="8.7" fill="#f2c5a5" />
+                    <path d="M14.8 18.7c2.4-.1 6.1-1.2 8-4.5 2 2.2 4.5 3.4 8 4.3v-2.1c0-5.8-3.3-8.8-8.1-8.8-5.1 0-8 3.7-7.9 11.1Z" fill="#65452f" />
+                    <circle cx="19.4" cy="20.5" r=".6" fill="#392b27" />
+                    <circle cx="24.8" cy="20.5" r=".6" fill="#392b27" />
+                    <path d="M20 24c1.3 1 2.8 1 4.1 0" fill="none" stroke="#a45d50" strokeWidth=".8" strokeLinecap="round" />
+                    <path d="M15.4 31.3 22 35l6.6-3.7 3.4 2.2-2 6.4H14l-2-6.4z" fill="#a4ce78" />
+                  </svg>
+                </button>
+              </>
+            ) : <ThemeToggle />}
           </div>
         </header>
         <div className="dashboard-page-content">{children}</div>

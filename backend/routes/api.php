@@ -75,6 +75,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // ثبت و مدیریت فعالیت‌های ورزشی
     Route::get('/exercise-logs', [ExerciseLogController::class, 'index']);
     Route::post('/exercise-logs', [ExerciseLogController::class, 'store']);
+    Route::put('/exercise-logs/{id}', [ExerciseLogController::class, 'update']);
     Route::delete('/exercise-logs/{id}', [ExerciseLogController::class, 'destroy']);
 
 });
