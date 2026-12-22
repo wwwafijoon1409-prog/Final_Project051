@@ -74,4 +74,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(BodyMeasurement::class);
     }
+
+    /**
+     * User exercise logs relationship
+     */
+    public function exerciseLogs()
+    {
+        return $this->hasMany(ExerciseLog::class);
+    }
 }
