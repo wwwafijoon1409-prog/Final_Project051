@@ -3728,7 +3728,7 @@ a { color: inherit; text-decoration: none; }
 .exerciseLogType {
   grid-column: 2;
   grid-row: 1;
-  align-self: center;
+  align-self: start;
   justify-self: center;
   direction: rtl;
   flex: 0 0 auto;
@@ -3778,13 +3778,10 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 1px 0 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .15s ease;
+  margin: 0;
+  opacity: 1;
+  pointer-events: auto;
 }
-.exerciseLogItemReference:hover .exerciseLogActions,
-.exerciseLogItemReference:focus-within .exerciseLogActions { opacity: 1; pointer-events: auto; }
 .exerciseLogActions button,
 .exerciseLogActions button:hover,
 .exerciseLogActions button:focus-visible {

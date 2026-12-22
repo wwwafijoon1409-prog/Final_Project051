@@ -497,15 +497,15 @@ export default function ExercisePage() {
                     <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                     <div className="exerciseLogInfo exerciseLogInfoReference">
                       <div className="exerciseLogTitleRow"><strong>{log.activity_name}</strong></div>
+                      <div className="exerciseLogActions">
+                        <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="pencil" />ویرایش</button>
+                        <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
+                      </div>
                       <div className="exerciseLogSummary">
                         {log.notes && <p>{log.notes}</p>}
                         <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
                       </div>
                       <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
-                      <div className="exerciseLogActions">
-                        <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="pencil" />ویرایش</button>
-                        <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
-                      </div>
                     </div>
                   </li>
                 );
