@@ -143,17 +143,42 @@ function buildSmoothChartPath(points: { x: number; y: number }[]) {
   if (points.length === 0) return "";
   if (points.length === 1) return `M${points[0].x} ${points[0].y}`;
 
+  const slopes = points.slice(0, -1).map((point, index) => {
+    const next = points[index + 1];
+    return (next.y - point.y) / (next.x - point.x);
+  });
+  const tangents = Array(points.length).fill(0) as number[];
+  tangents[0] = slopes[0];
+  tangents[tangents.length - 1] = slopes[slopes.length - 1];
+  for (let index = 1; index < points.length - 1; index += 1) {
+    const before = slopes[index - 1];
+    const after = slopes[index];
+    tangents[index] = before * after <= 0 ? 0 : (2 * before * after) / (before + after);
+  }
+
+  for (let index = 0; index < slopes.length; index += 1) {
+    const slope = slopes[index];
+    if (slope === 0) {
+      tangents[index] = 0;
+      tangents[index + 1] = 0;
+      continue;
+    }
+    const alpha = tangents[index] / slope;
+    const beta = tangents[index + 1] / slope;
+    const magnitude = Math.hypot(alpha, beta);
+    if (magnitude > 3) {
+      const scale = 3 / magnitude;
+      tangents[index] = scale * alpha * slope;
+      tangents[index + 1] = scale * beta * slope;
+    }
+  }
+
   let path = `M${points[0].x} ${points[0].y}`;
   for (let index = 0; index < points.length - 1; index += 1) {
-    const previous = points[Math.max(0, index - 1)];
     const current = points[index];
     const next = points[index + 1];
-    const following = points[Math.min(points.length - 1, index + 2)];
-    const firstControlX = current.x + (next.x - previous.x) / 6;
-    const firstControlY = current.y + (next.y - previous.y) / 6;
-    const secondControlX = next.x - (following.x - current.x) / 6;
-    const secondControlY = next.y - (following.y - current.y) / 6;
-    path += ` C${firstControlX} ${firstControlY} ${secondControlX} ${secondControlY} ${next.x} ${next.y}`;
+    const step = next.x - current.x;
+    path += ` C${current.x + step / 3} ${current.y + tangents[index] * step / 3} ${next.x - step / 3} ${next.y - tangents[index + 1] * step / 3} ${next.x} ${next.y}`;
   }
   return path;
 }
@@ -644,7 +669,7 @@ export default function ExercisePage() {
             <div className="exerciseFieldLabel exerciseDateTimeGroup">
               <span>تاریخ و ساعت <span className="exerciseRequired">*</span></span>
               <div className="exerciseDateTimeField">
-                <button ref={datePickerTriggerRef} className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-controls="exercise-jalali-picker" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTimeField(performedAt)}`} onClick={() => {
+                <button id="exercise-date-time-trigger" ref={datePickerTriggerRef} className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-controls="exercise-jalali-picker" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTimeField(performedAt)}`} onClick={() => {
                   if (!datePickerOpen) {
                     setCalendarMonth(selectedDateKey || todayKey || getTodayKey());
                     setDatePickerPosition(null);

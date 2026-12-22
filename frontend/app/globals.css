@@ -3491,6 +3491,12 @@ a { color: inherit; text-decoration: none; }
 .exercise-page-topbar .notification-chip svg,
 .exercise-page-topbar .exerciseTopbarIcon svg { width: 21px; height: 21px; }
 .exercise-page-topbar .notification-chip i { display: none; }
+.notificationControl { position: relative; z-index: 20; }
+.notificationPanel { position: absolute; top: calc(100% + 9px); right: 0; z-index: 60; width: min(250px, calc(100vw - 28px)); padding: 14px 15px; border: 1px solid #dfe7df; border-radius: 13px; color: #303937; background: #fff; box-shadow: 0 12px 30px rgba(30,45,36,.16); text-align: right; }
+.notificationPanel strong { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; }
+.notificationPanel p { margin: 0; color: #717c75; font-size: 11px; font-weight: 600; }
+[data-theme="dark"] .notificationPanel { border-color: rgba(235,245,239,.16); color: #f0f3ef; background: #252e36; }
+[data-theme="dark"] .notificationPanel p { color: #d4ddd7; }
 .exerciseNotificationCount { width: 16px; height: 16px; position: absolute; top: -5px; right: -4px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #e8474c; font-size: 9px; font-weight: 800; line-height: 1; }
 .exerciseTopbarAvatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; padding: 1px; border: 1px solid #e2e6df; border-radius: 50%; background: #f4f2eb; }
 .exerciseTopbarAvatar img { width: 40px; height: 40px; display: block; object-fit: contain; border-radius: 50%; }
