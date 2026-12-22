@@ -26,7 +26,7 @@ const ACTIVITY_MET: Record<ActivityType, number> = {
 };
 
 type BodyMeasurement = { weight_kg: number | string; measured_at: string };
-type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "trash" | "check" | "minus" | "plus";
+type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "trash" | "check" | "minus" | "plus" | "arrow-up" | "arrow-down";
 
 type ExerciseLog = {
   id: number;
@@ -57,7 +57,7 @@ const jalaliDateTimeFormat = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
 const jalaliMonthPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", { year: "numeric", month: "numeric" });
 const jalaliMonthTitleFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
 const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
-const jalaliNumericDateFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "2-digit", month: "2-digit", year: "numeric" });
+const jalaliDateFieldFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "long", year: "numeric" });
 const persianTimeFormatter = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit", hour12: false });
 const jalaliWeekdays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
@@ -123,11 +123,11 @@ function formatJalaliDateTimeField(value: string) {
   if (!value) return "تاریخ و ساعت را انتخاب کنید";
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return "تاریخ و ساعت را انتخاب کنید";
-  const parts = jalaliNumericDateFormatter.formatToParts(parsed);
+  const parts = jalaliDateFieldFormatter.formatToParts(parsed);
   const day = parts.find((part) => part.type === "day")?.value ?? "";
   const month = parts.find((part) => part.type === "month")?.value ?? "";
   const year = parts.find((part) => part.type === "year")?.value ?? "";
-  return `${day}/${month}/${year}، ${persianTimeFormatter.format(parsed)}`;
+  return `${day} ${month} ${year}، ${persianTimeFormatter.format(parsed)}`;
 }
 
 function estimateCalories(activityName: ActivityType, durationMinutes: number, weightKg: number) {
@@ -197,6 +197,10 @@ function ExerciseIcon({ name }: { name: ExerciseIconName }) {
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M5 12h14" /></svg>;
     case "plus":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M12 5v14M5 12h14" /></svg>;
+    case "arrow-up":
+      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m6 14 6-6 6 6" /></svg>;
+    case "arrow-down":
+      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m6 10 6 6 6-6" /></svg>;
   }
 }
 
@@ -543,12 +547,12 @@ export default function ExercisePage() {
             <div className="exerciseFormPair exerciseFormPairReference">
               <label className="exerciseFieldLabel"><span>مدت تمرین (دقیقه) <span className="exerciseRequired">*</span></span>
                 <span className="exerciseStepper">
-                  <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
-                  <span className="exerciseDurationValue">
-                    <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
-                    <span>دقیقه</span>
+                  <span className="exerciseDurationControls">
+                    <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="arrow-up" /></button>
+                    <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="arrow-down" /></button>
                   </span>
-                  <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="plus" /></button>
+                  <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
+                  <span className="exerciseDurationUnit">دقیقه</span>
                 </span>
               </label>
               <label className="exerciseFieldLabel">کالری مصرف‌شده (کیلوکالری)
