@@ -553,14 +553,16 @@ export default function ExercisePage() {
             <div className="exerciseFormPair exerciseFormPairReference">
               <label className="exerciseFieldLabel"><span>مدت تمرین (دقیقه) <span className="exerciseRequired">*</span></span>
                 <span className="exerciseStepper">
-                  <span className="exerciseDurationControls">
-                    <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="arrow-up" /></button>
-                    <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="arrow-down" /></button>
-                  </span>
+                  <button className="exerciseDurationStepButton" type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
                   <span className="exerciseDurationValue">
+                    <span className="exerciseDurationControls">
+                      <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="arrow-up" /></button>
+                      <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="arrow-down" /></button>
+                    </span>
                     <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
                     <span>دقیقه</span>
                   </span>
+                  <button className="exerciseDurationStepButton" type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="plus" /></button>
                 </span>
               </label>
               <label className="exerciseFieldLabel">کالری مصرف‌شده (کیلوکالری)

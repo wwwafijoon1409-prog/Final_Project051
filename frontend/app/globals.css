@@ -3564,19 +3564,31 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   min-height: 34px;
   display: flex;
-  direction: rtl;
+  direction: ltr;
   align-items: center;
-  gap: 3px;
+  gap: 0;
   padding: 0;
   border: 1px solid #dfe4e0;
   border-radius: 8px;
   background: #fff;
   overflow: hidden;
 }
-.exerciseStepper .exerciseDurationControls {
-  width: 22px;
+.exerciseStepper .exerciseDurationValue {
+  min-width: 0;
+  flex: 1 1 auto;
   display: flex;
-  flex: 0 0 22px;
+  direction: rtl;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 5px;
+  border: 0;
+  background: transparent;
+}
+.exerciseStepper .exerciseDurationControls {
+  width: 18px;
+  display: flex;
+  flex: 0 0 18px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -3585,7 +3597,7 @@ a { color: inherit; text-decoration: none; }
 .exerciseEntryCard .exerciseStepper .exerciseDurationControls > button,
 .exerciseEntryCard .exerciseStepper .exerciseDurationControls > button:hover,
 .exerciseEntryCard .exerciseStepper .exerciseDurationControls > button:focus-visible {
-  width: 20px;
+  width: 18px;
   height: 12px;
   display: grid;
   place-items: center;
@@ -3600,18 +3612,21 @@ a { color: inherit; text-decoration: none; }
   transform: none;
 }
 .exerciseDurationControls > button svg { width: 13px; height: 13px; stroke-width: 2.5; }
-.exerciseStepper .exerciseDurationValue {
-  min-width: 0;
-  flex: 1 1 auto;
-  display: flex;
-  direction: rtl;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 2px 5px;
+.exerciseEntryCard .exerciseDurationStepButton {
+  width: 24px;
+  height: 28px;
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 0;
+  border-radius: 0;
+  color: #45504b;
   background: transparent;
 }
+.exerciseEntryCard .exerciseDurationStepButton:first-child { border-right: 1px solid #dfe4e0; }
+.exerciseEntryCard .exerciseDurationStepButton:last-child { border-left: 1px solid #dfe4e0; }
+.exerciseEntryCard .exerciseDurationStepButton svg { width: 14px; height: 14px; }
 .exerciseStepper .exerciseDurationValue > input {
   width: 38px;
   min-width: 38px;
@@ -3632,7 +3647,10 @@ a { color: inherit; text-decoration: none; }
 }
 [data-theme="dark"] .exerciseFormCard .exerciseStepper { border-color: rgba(235,245,239,.15); background: #202830; }
 [data-theme="dark"] .exerciseStepper .exerciseDurationValue > input { color: #f0f3ef; }
-.exerciseDateTimeTrigger { direction: rtl; }
+[data-theme="dark"] .exerciseEntryCard .exerciseDurationStepButton { color: #f0f3ef; background: #202830; }
+[data-theme="dark"] .exerciseEntryCard .exerciseDurationStepButton:first-child { border-right-color: rgba(235,245,239,.15); }
+[data-theme="dark"] .exerciseEntryCard .exerciseDurationStepButton:last-child { border-left-color: rgba(235,245,239,.15); }
+[data-theme="dark"] .exerciseEntryCard .exerciseDurationControls > button { color: #97cd78; }.exerciseDateTimeTrigger { direction: rtl; }
 .exerciseDateTimeIcons svg { stroke-width: 2.8; }
 @media (max-width: 700px) {
   .exerciseHeroReference { grid-template-areas: "activity icon" "ring weekly"; }
@@ -3666,7 +3684,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
   white-space: nowrap;
 }
-.exerciseWeeklyDurationBadge svg { width: 13px; height: 13px; color: #6d7772; }
+.exerciseWeeklyDurationBadge svg { width: 14px; height: 14px; color: #6d7772; stroke-width: 1.7; }
 .exerciseChartLegend > span > svg { width: 12px; height: 14px; flex: 0 0 12px; color: #ed8845; }
 .exerciseChartDays { font-size: 11px; font-weight: 800; }
 [data-theme="dark"] .exerciseWeeklyDurationBadge { border-color: rgba(235,245,239,.15); color: #e1e9e3; background: #202830; }
