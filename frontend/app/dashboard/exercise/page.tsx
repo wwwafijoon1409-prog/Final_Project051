@@ -494,18 +494,18 @@ export default function ExercisePage() {
                 return (
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
                     <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
-                    <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
+                    <div className="exerciseLogTopLine">
+                      <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
+                      <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
+                      <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
+                    </div>
                     <div className="exerciseLogInfo exerciseLogInfoReference">
                       <div className="exerciseLogTitleRow"><strong>{log.activity_name}</strong></div>
                       <div className="exerciseLogActions">
                         <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="pencil" />ویرایش</button>
                         <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
                       </div>
-                      <div className="exerciseLogSummary">
-                        {log.notes && <p>{log.notes}</p>}
-                        <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
-                      </div>
-                      <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
+                      {log.notes && <p className="exerciseLogNote">{log.notes}</p>}
                     </div>
                   </li>
                 );
