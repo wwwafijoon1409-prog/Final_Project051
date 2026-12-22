@@ -9,11 +9,11 @@ const WEEKDAY_NAMES = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شن�
 const DEFAULT_WEIGHT_KG = 70;
 
 const activityTypes = [
-  { label: "پیاده‌روی", icon: "walk" },
-  { label: "تمرین قدرتی", icon: "strength" },
-  { label: "دویدن", icon: "run" },
-  { label: "دوچرخه‌سواری", icon: "bike" },
-  { label: "یوگا", icon: "yoga" },
+  { label: "پیاده‌روی", icon: "/exercise-activity-walk.png" },
+  { label: "تمرین قدرتی", icon: "/exercise-activity-strength.png" },
+  { label: "دویدن", icon: "/exercise-activity-run.png" },
+  { label: "دوچرخه‌سواری", icon: "/exercise-activity-bike.png" },
+  { label: "یوگا", icon: "/exercise-activity-yoga.png" },
 ] as const;
 
 type ActivityType = (typeof activityTypes)[number]["label"];
@@ -438,7 +438,7 @@ export default function ExercisePage() {
               <div className="exerciseActivityOptions" role="group" aria-label="انتخاب نوع فعالیت">
                 {activityTypes.map((type) => (
                   <button key={type.label} className={`exerciseActivityOption${activityName === type.label ? " is-selected" : ""}`} type="button" aria-pressed={activityName === type.label} onClick={() => setActivityName(type.label)}>
-                    <ExerciseIcon name={type.icon} /><span>{type.label}</span>
+                    <Image src={type.icon} alt="" width={26} height={30} /><span>{type.label}</span>
                   </button>
                 ))}
               </div>
