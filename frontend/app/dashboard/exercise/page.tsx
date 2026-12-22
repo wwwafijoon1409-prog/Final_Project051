@@ -57,6 +57,8 @@ const jalaliDateTimeFormat = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
 const jalaliMonthPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", { year: "numeric", month: "numeric" });
 const jalaliMonthTitleFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
 const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
+const jalaliNumericDateFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "2-digit", month: "2-digit", year: "numeric" });
+const persianTimeFormatter = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit", hour12: false });
 const jalaliWeekdays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 function getLocalDateTimeInput(value = new Date()) {
@@ -115,6 +117,17 @@ function formatJalaliDateTime(value: string) {
   if (!value) return "تاریخ و ساعت را انتخاب کنید";
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? "تاریخ و ساعت را انتخاب کنید" : jalaliDateTimeFormat.format(parsed);
+}
+
+function formatJalaliDateTimeField(value: string) {
+  if (!value) return "تاریخ و ساعت را انتخاب کنید";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "تاریخ و ساعت را انتخاب کنید";
+  const parts = jalaliNumericDateFormatter.formatToParts(parsed);
+  const day = parts.find((part) => part.type === "day")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  return `${day}/${month}/${year}، ${persianTimeFormatter.format(parsed)}`;
 }
 
 function estimateCalories(activityName: ActivityType, durationMinutes: number, weightKg: number) {
@@ -546,11 +559,11 @@ export default function ExercisePage() {
             <div className="exerciseFieldLabel exerciseDateTimeGroup">
               <span>تاریخ و ساعت <span className="exerciseRequired">*</span></span>
               <div className="exerciseDateTimeField">
-                <button className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTime(performedAt)}`} onClick={() => {
+                <button className="exerciseDateTimeTrigger" type="button" aria-haspopup="dialog" aria-expanded={datePickerOpen} aria-label={`انتخاب تاریخ و ساعت، ${formatJalaliDateTimeField(performedAt)}`} onClick={() => {
                   if (!datePickerOpen) setCalendarMonth(selectedDateKey || todayKey || getTodayKey());
                   setDatePickerOpen((open) => !open);
                 }}>
-                  <span>{formatJalaliDateTime(performedAt)}</span>
+                  <span>{formatJalaliDateTimeField(performedAt)}</span>
                   <span className="exerciseDateTimeIcons" aria-hidden="true"><ExerciseIcon name="calendar" /><ExerciseIcon name="clock" /></span>
                 </button>
                 {datePickerOpen && <div className="exerciseJalaliPicker" role="dialog" aria-label="انتخاب تاریخ شمسی و ساعت">
