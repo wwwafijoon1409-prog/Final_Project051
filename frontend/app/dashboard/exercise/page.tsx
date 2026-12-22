@@ -493,10 +493,8 @@ export default function ExercisePage() {
                 const icon = log.notes?.includes("تردمیل") ? "treadmill" : getIconForActivity(log.activity_name);
                 return (
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
-                    <div className="exerciseLogIdentity">
-                      <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
-                      <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
-                    </div>
+                    <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
+                    <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                     <div className="exerciseLogTopLine">
                       <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
                       <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
