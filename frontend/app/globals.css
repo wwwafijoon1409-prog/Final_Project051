@@ -3815,3 +3815,8 @@ a { color: inherit; text-decoration: none; }
   .exerciseLogItemReference .exerciseLogMark { width: 32px; height: 32px; }
   .exerciseLogSummary { flex-wrap: wrap; }
 }
+.exerciseLogItemReference .exerciseLogMark { background: transparent; }
+.exerciseLogItemReference .exerciseLogMark img { display: block; width: 34px; height: 34px; object-fit: contain; }
+@media (max-width: 460px) {
+  .exerciseLogItemReference .exerciseLogMark img { width: 32px; height: 32px; }
+}

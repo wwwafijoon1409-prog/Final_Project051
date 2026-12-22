@@ -490,10 +490,10 @@ export default function ExercisePage() {
           ) : (
             <ul className="exerciseLogList exerciseLogListReference">
               {logs.map((log) => {
-                const icon = getIconForActivity(log.activity_name);
+                const icon = log.notes?.includes("تردمیل") ? "treadmill" : getIconForActivity(log.activity_name);
                 return (
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
-                    <span className="exerciseLogMark" aria-hidden="true"><ExerciseIcon name={icon} /></span>
+                    <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
                     <div className="exerciseLogInfo exerciseLogInfoReference">
                       <div className="exerciseLogTitleRow">
                         <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
