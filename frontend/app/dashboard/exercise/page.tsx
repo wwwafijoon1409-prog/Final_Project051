@@ -542,7 +542,7 @@ export default function ExercisePage() {
                 const icon = log.notes?.includes("تردمیل") ? "treadmill" : getIconForActivity(log.activity_name);
                 return (
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
-                    <span className={`exerciseLogMark${icon === "bike" ? " exerciseLogMarkBike" : ""}`} aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
+                    <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
                     <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                     <div className="exerciseLogTopLine">
                       <strong className="exerciseLogActivityName">{log.activity_name}</strong>
