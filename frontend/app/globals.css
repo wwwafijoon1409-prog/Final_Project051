@@ -3290,7 +3290,6 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .theme-switch-control, .theme-switch-control::before, .theme-switch-widget::after, .theme-switch-orb, .theme-switch-orb-glint, .theme-switch-cloud, .theme-switch-cloud svg, .theme-switch-stars, .theme-switch-day-sun, .theme-switch-night-moon, .theme-switch-night-moon svg, .theme-switch-birds, .theme-switch-meteor { transition: none; animation: none; }
 }
-
 /* Exercise page — match the supplied activity-dashboard reference. */
 .exercise-topbar-greeting { color: #202a2d; font-size: 22px; font-weight: 800; line-height: 1.25; }
 .exercisePageReference { max-width: 1240px; padding: 0 22px 24px; color: #242b2d; }
