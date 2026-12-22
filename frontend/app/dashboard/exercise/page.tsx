@@ -216,7 +216,6 @@ export default function ExercisePage() {
   const formRef = useRef<HTMLFormElement>(null);
   const datePickerTriggerRef = useRef<HTMLButtonElement>(null);
   const datePickerRef = useRef<HTMLDivElement>(null);
-  const timePickerInputRef = useRef<HTMLInputElement>(null);
   const [datePickerPosition, setDatePickerPosition] = useState<{ top: number; left: number; width: number } | null>(null);
   const [logs, setLogs] = useState<ExerciseLog[]>([]);
   const [activityName, setActivityName] = useState<ActivityType>("تمرین قدرتی");
@@ -225,6 +224,7 @@ export default function ExercisePage() {
   const [performedAt, setPerformedAt] = useState("");
   const [calendarMonth, setCalendarMonth] = useState("");
   const [datePickerOpen, setDatePickerOpen] = useState(false);
+  const [timeOptionsOpen, setTimeOptionsOpen] = useState(false);
   const [todayKey, setTodayKey] = useState("");
   const [notes, setNotes] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -265,7 +265,7 @@ export default function ExercisePage() {
       window.removeEventListener("resize", schedulePosition);
       window.removeEventListener("scroll", schedulePosition, true);
     };
-  }, [datePickerOpen, calendarMonth]);
+  }, [datePickerOpen, calendarMonth, timeOptionsOpen]);
 
   const fetchLogs = useCallback(async (token: string) => {
     const response = await fetch(`${API_URL}/exercise-logs`, {
@@ -380,6 +380,7 @@ export default function ExercisePage() {
     setPerformedAt(`${dateKey}T${time}`);
     setCalendarMonth(dateKey);
     setDatePickerOpen(false);
+    setTimeOptionsOpen(false);
   }
 
   function updatePerformedTime(time: string) {
@@ -395,6 +396,7 @@ export default function ExercisePage() {
     setPerformedAt(now);
     setCalendarMonth(now.slice(0, 10));
     setDatePickerOpen(false);
+    setTimeOptionsOpen(false);
     setEditingId(null);
   }
 
@@ -456,6 +458,7 @@ export default function ExercisePage() {
     setPerformedAt(dateTime);
     setCalendarMonth(dateTime.slice(0, 10));
     setDatePickerOpen(false);
+    setTimeOptionsOpen(false);
     setNotes(log.notes || "");
     setEditingId(log.id);
     setError("");
@@ -542,11 +545,11 @@ export default function ExercisePage() {
                     <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
                     <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                     <div className="exerciseLogTopLine">
+                      <strong className="exerciseLogActivityName">{log.activity_name}</strong>
                       <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
                       <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
                     </div>
                     <div className="exerciseLogInfo exerciseLogInfoReference">
-                      <div className="exerciseLogTitleRow"><strong>{log.activity_name}</strong></div>
                       <div className="exerciseLogActions">
                         <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="pencil" />ویرایش</button>
                         <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
@@ -620,6 +623,8 @@ export default function ExercisePage() {
                   if (!datePickerOpen) {
                     setCalendarMonth(selectedDateKey || todayKey || getTodayKey());
                     setDatePickerPosition(null);
+                  } else {
+                    setTimeOptionsOpen(false);
                   }
                   setDatePickerOpen((open) => !open);
                 }}>
@@ -651,18 +656,31 @@ export default function ExercisePage() {
                       {calendarData.days.map((day) => <button key={day.value} type="button" role="gridcell" aria-selected={selectedDateKey === day.value} className={selectedDateKey === day.value ? "is-selected" : ""} onClick={() => updatePerformedDate(day.value)}>{day.number}</button>)}
                     </div>
                     <div className="exerciseJalaliTime">
-                      <label htmlFor="exercise-jalali-time">ساعت</label>
-                      <button className="exerciseJalaliTimeButton" type="button" onClick={() => {
-                        const input = timePickerInputRef.current;
-                        if (!input) return;
-                        if (typeof input.showPicker === "function") input.showPicker();
-                        else input.click();
-                      }}>
-                        <span>انتخاب ساعت</span><ExerciseIcon name="clock" />
+                      <span className="exerciseJalaliTimeLabel">ساعت</span>
+                      <button className="exerciseJalaliTimeButton" type="button" aria-controls="exercise-time-options" aria-expanded={timeOptionsOpen} onClick={() => setTimeOptionsOpen((open) => !open)}>
+                        <span>{timeOptionsOpen ? "بستن انتخابگر" : "انتخاب ساعت"}</span><ExerciseIcon name="clock" />
                       </button>
                       <output className="exerciseJalaliTimeValue" dir="ltr">{formatPersianTimeValue(performedAt)}</output>
-                      <input ref={timePickerInputRef} id="exercise-jalali-time" form="exercise-entry-form" className="exerciseJalaliNativeTime" type="time" lang="fa-IR" dir="ltr" step="60" value={performedAt.slice(11, 16)} required aria-label="انتخاب ساعت تمرین" onChange={(event) => updatePerformedTime(event.target.value)} />
                     </div>
+                    {timeOptionsOpen && <div id="exercise-time-options" className="exerciseJalaliTimeOptions" dir="rtl">
+                      <label>ساعت
+                        <select aria-label="ساعت تمرین" value={performedAt.slice(11, 13) || "00"} onChange={(event) => updatePerformedTime(`${event.target.value}:${performedAt.slice(14, 16) || "00"}`)}>
+                          {Array.from({ length: 24 }, (_, hour) => {
+                            const value = String(hour).padStart(2, "0");
+                            return <option key={value} value={value}>{persianTimeDigitsFormatter.format(hour)}</option>;
+                          })}
+                        </select>
+                      </label>
+                      <span aria-hidden="true">:</span>
+                      <label>دقیقه
+                        <select aria-label="دقیقه تمرین" value={performedAt.slice(14, 16) || "00"} onChange={(event) => updatePerformedTime(`${performedAt.slice(11, 13) || "00"}:${event.target.value}`)}>
+                          {Array.from({ length: 60 }, (_, minute) => {
+                            const value = String(minute).padStart(2, "0");
+                            return <option key={value} value={value}>{persianTimeDigitsFormatter.format(minute)}</option>;
+                          })}
+                        </select>
+                      </label>
+                    </div>}
                   </div>,
                   document.querySelector(".dashboard-shell") ?? document.body,
                 )}

@@ -3403,7 +3403,7 @@ a { color: inherit; text-decoration: none; }
 .exerciseNotice { margin-bottom: 12px; }
 [data-theme="dark"] .exercisePageReference { color: #eef3ef; }
 [data-theme="dark"] .exerciseHeroReference { background: linear-gradient(105deg,#263b3a,#354033); }
-[data-theme="dark"] .exerciseHeroReference h1, [data-theme="dark"] .exerciseWeeklyGoalCopy strong, [data-theme="dark"] .exerciseReferenceCard h2, [data-theme="dark"] .exerciseMetric strong, [data-theme="dark"] .exerciseLogTitleRow > strong { color: #f0f3ef; }
+[data-theme="dark"] .exerciseHeroReference h1, [data-theme="dark"] .exerciseWeeklyGoalCopy strong, [data-theme="dark"] .exerciseReferenceCard h2, [data-theme="dark"] .exerciseMetric strong, [data-theme="dark"] .exerciseLogTitleRow > strong, [data-theme="dark"] .exerciseLogActivityName { color: #f0f3ef; }
 [data-theme="dark"] .exerciseHeroReference p, [data-theme="dark"] .exerciseWeeklyGoalCopy span { color: #d4ddd7; }
 [data-theme="dark"] .exerciseGoalRing::before { background: #2b3930; }
 [data-theme="dark"] .exerciseStatsReference .exerciseMetric, [data-theme="dark"] .exerciseReferenceCard { border-color: rgba(235,245,239,.1); background: #252e36; }
@@ -3532,11 +3532,13 @@ a { color: inherit; text-decoration: none; }
 .exerciseJalaliCalendar > button { min-width: 0; height: 30px; padding: 0; border: 1px solid #4cffcb; border-radius: 7px; color: #38433d; background: #fff; font-size: 11px; font-weight: 700; }
 .exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
 .exerciseJalaliTime { position: relative; display: flex; direction: rtl; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 10px; color: #59645e; font-size: 11px; font-weight: 800; }
-.exerciseJalaliTime > label { flex: 0 0 auto; }
+.exerciseJalaliTimeLabel { flex: 0 0 auto; }
 .exerciseJalaliTimeValue { min-width: 43px; color: #313937; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .exerciseJalaliTimeButton { min-height: 32px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid #4cffcb; border-radius: 7px; color: #3d6337; background: #f5fbf5; font: inherit; font-size: 10px; font-weight: 800; white-space: nowrap; }
 .exerciseJalaliTimeButton svg { width: 14px; height: 14px; }
-.exerciseJalaliNativeTime { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.exerciseJalaliTimeOptions { display: flex; direction: rtl; align-items: end; gap: 8px; margin-top: 8px; padding: 8px; border: 1px solid #e2e9e2; border-radius: 8px; background: #f7faf6; }
+.exerciseJalaliTimeOptions > label { display: grid; gap: 4px; color: #59645e; font-size: 9px; font-weight: 800; }
+.exerciseJalaliTimeOptions select { min-width: 58px; min-height: 30px; padding: 3px 7px; border: 1px solid #4cffcb; border-radius: 6px; color: #313937; background: #fff; direction: ltr; text-align: center; font: inherit; font-size: 12px; font-weight: 700; }
 .exerciseEntryCard button,
 .exerciseEntryCard button:hover,
 .exerciseEntryCard button:focus-visible,
@@ -3552,6 +3554,9 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] .exerciseJalaliTimeButton { border-color: #4cffcb; color: #f0f3ef; background: #202830; }
 [data-theme="dark"] .exerciseJalaliTimeValue { color: #f0f3ef; }
 [data-theme="dark"] .exerciseJalaliPicker { border-color: rgba(235,245,239,.2); }
+[data-theme="dark"] .exerciseJalaliTimeOptions { border-color: rgba(235,245,239,.15); background: #252e36; }
+[data-theme="dark"] .exerciseJalaliTimeOptions > label { color: #d4ddd7; }
+[data-theme="dark"] .exerciseJalaliTimeOptions select { color: #f0f3ef; background: #202830; }
 [data-theme="dark"] .exerciseJalaliCalendar > button { color: #f0f3ef; background: #252e36; }
 [data-theme="dark"] .exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
 [data-theme="dark"] .exerciseJalaliTime { color: #d4ddd7; }
@@ -3705,13 +3710,13 @@ a { color: inherit; text-decoration: none; }
   min-width: 0;
   grid-column: 3;
   grid-row: 1;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
   direction: rtl;
-  align-items: flex-start;
-  justify-content: flex-start;
   gap: 2px;
 }
+.exerciseLogActivityName { min-width: 0; overflow: hidden; color: #303938; font-size: 11px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
 .exerciseLogInfoReference {
   min-width: 0;
   grid-column: 2 / -1;
@@ -3785,7 +3790,7 @@ a { color: inherit; text-decoration: none; }
 .exerciseLogNumbers b,
 .exerciseLogNumbers small { color: #6a7470; font-size: 10px; font-weight: 700; }
 .exerciseLogNumbers small::before { content: "·"; margin-left: 4px; }
-.exerciseLogTopLine > time { align-self: flex-start; color: #77817d; font-size: 9px; font-weight: 600; white-space: nowrap; }
+.exerciseLogTopLine > time { justify-self: start; color: #77817d; font-size: 9px; font-weight: 600; white-space: nowrap; }
 .exerciseLogNote { min-width: 0; overflow: hidden; margin: 0; color: #69736f; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .exerciseLogActions {
   position: static;
