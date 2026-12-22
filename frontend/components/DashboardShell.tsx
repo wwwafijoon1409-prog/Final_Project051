@@ -147,11 +147,6 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                 <span className="topbar-eyebrow weight-topbar-greeting">سلام {userName} <span aria-hidden="true">🌱</span></span>
                 <span className="topbar-title">مدیریت وزن، ثبت، پایش و تحلیل تغییرات ترکیب بدن</span>
               </>
-            ) : pathname === "/dashboard/exercise" ? (
-              <>
-                <span className="topbar-eyebrow exercise-topbar-greeting">سلام {userName} <span aria-hidden="true">🌿</span></span>
-                <span className="topbar-title">فعالیت ورزشی · تمرین‌های روزانه‌ات را ثبت کن و روند فعالیت بدنی‌ات را دنبال کن</span>
-              </>
             ) : (
               <>
                 <span className="topbar-eyebrow">Smart Diet · همراه سبک زندگی سالم</span>

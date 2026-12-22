@@ -40,26 +40,6 @@ class ExerciseLogController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, int $id)
-    {
-        $validated = $request->validate([
-            'activity_name' => 'required|string|max:120',
-            'duration_minutes' => 'required|integer|min:1|max:1440',
-            'calories_burned' => 'nullable|integer|min:0|max:5000',
-            'performed_at' => 'required|date',
-            'notes' => 'nullable|string|max:2000',
-        ]);
-
-        $log = $request->user()->exerciseLogs()->findOrFail($id);
-        $log->update($validated);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'فعالیت ورزشی ویرایش شد.',
-            'data' => $log->refresh(),
-        ]);
-    }
-
     public function destroy(Request $request, int $id)
     {
         $log = $request->user()->exerciseLogs()->findOrFail($id);

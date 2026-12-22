@@ -1,21 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 const API_URL = "/auth-api";
-const WEEKDAY_NAMES = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
-
-const activityTypes = [
-  { label: "پیاده‌روی", icon: "walk" },
-  { label: "تمرین قدرتی", icon: "strength" },
-  { label: "دویدن", icon: "run" },
-  { label: "دوچرخه‌سواری", icon: "bike" },
-  { label: "یوگا", icon: "yoga" },
-] as const;
-
-type ActivityType = (typeof activityTypes)[number]["label"];
-type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "trash" | "check" | "minus" | "plus";
 
 type ExerciseLog = {
   id: number;
@@ -26,25 +14,19 @@ type ExerciseLog = {
   notes: string | null;
 };
 
-type ApiResult = {
-  success?: boolean;
-  message?: string;
-  data?: ExerciseLog;
-  errors?: Record<string, string[]>;
-};
-
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
 const dateTimeFormat = new Intl.DateTimeFormat("fa-IR", {
   year: "numeric",
-  month: "short",
+  month: "long",
   day: "numeric",
   hour: "2-digit",
   minute: "2-digit",
 });
 
-function getLocalDateTimeInput(value = new Date()) {
-  const offset = value.getTimezoneOffset() * 60_000;
-  return new Date(value.getTime() - offset).toISOString().slice(0, 16);
+function getLocalDateTimeInput() {
+  const now = new Date();
+  const offset = now.getTimezoneOffset() * 60_000;
+  return new Date(now.getTime() - offset).toISOString().slice(0, 16);
 }
 
 function getLocalDateKey(value: Date) {
@@ -55,68 +37,15 @@ function getTodayKey() {
   return getLocalDateKey(new Date());
 }
 
-function getIconForActivity(activityName: string): ExerciseIconName {
-  if (activityName.includes("دوچرخه")) return "bike";
-  if (activityName.includes("دویدن")) return "run";
-  if (activityName.includes("یوگا")) return "yoga";
-  if (activityName.includes("پیاده")) return "walk";
-  return "strength";
-}
-
-function getActivityKindLabel(activityName: string) {
-  if (activityName.includes("یوگا")) return "انعطاف‌پذیری";
-  if (activityName.includes("پیاده") || activityName.includes("دویدن") || activityName.includes("دوچرخه")) return "هوازی";
-  return "قدرتی";
-}
-
-function ExerciseIcon({ name }: { name: ExerciseIconName }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-
-  switch (name) {
-    case "strength":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M3 9v6m3-9v12m12-12v12m3-9v6M6 12h12" /></svg>;
-    case "walk":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="14.5" cy="4.5" r="2" /><path d="m12 8-3 4 3.5 2.5-1 5M12 8l4 2 2 4m-9-2-3 4m5-1 4 3 2 4" /></svg>;
-    case "run":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="15.5" cy="4" r="2" /><path d="m13 7-3 4 4 2 2-3 3 2m-9-1-4 3m8-1-3 4-1 5m1-5 5 2 2 4" /></svg>;
-    case "bike":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="6" cy="16" r="4" /><circle cx="18" cy="16" r="4" /><path d="m6 16 4-7 4 7H6Zm4-7h4m-1-2h3m-3 2 5 7" /></svg>;
-    case "yoga":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="12" cy="4" r="2" /><path d="M12 7v5m0-3-5 2-3 4m8-6 5 2 3 4m-8-2-4 7m4-7 4 7M5 21h14" /></svg>;
-    case "timer":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6m-3 0v3" /></svg>;
-    case "flame":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M13 2c1 5-4 6-3 10 1-1 2-2 2-3 4 2 6 5 5 9a6 6 0 0 1-12 0c0-4 3-6 3-10 2 1 3 2 3 4 2-3 3-6 2-10Z" /></svg>;
-    case "chart":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M3 3v18h18M7 14l4-4 3 2 6-7" /><path d="M17 5h3v3" /></svg>;
-    case "calendar":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18" /></svg>;
-    case "clock":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
-    case "edit":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z" /><path d="m13.8 6.7 3.5 3.5" /></svg>;
-    case "trash":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M4 7h16m-10-3h4m-7 3 1 13h8l1-13m-6 3v7m3-7v7" /></svg>;
-    case "check":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m5 12 4.5 4.5L19 7" /></svg>;
-    case "minus":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M5 12h14" /></svg>;
-    case "plus":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M12 5v14M5 12h14" /></svg>;
-  }
-}
-
 export default function ExercisePage() {
   const router = useRouter();
-  const formRef = useRef<HTMLFormElement>(null);
   const [logs, setLogs] = useState<ExerciseLog[]>([]);
-  const [activityName, setActivityName] = useState<ActivityType>("تمرین قدرتی");
+  const [activityName, setActivityName] = useState("");
   const [duration, setDuration] = useState("");
   const [calories, setCalories] = useState("");
   const [performedAt, setPerformedAt] = useState("");
   const [todayKey, setTodayKey] = useState("");
   const [notes, setNotes] = useState("");
-  const [editingId, setEditingId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -126,7 +55,7 @@ export default function ExercisePage() {
     const response = await fetch(`${API_URL}/exercise-logs`, {
       headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
     });
-    const result = (await response.json()) as ApiResult & { data?: ExerciseLog[] };
+    const result = await response.json();
     if (response.status === 401) {
       localStorage.removeItem("smart_diet_token");
       localStorage.removeItem("smart_diet_user");
@@ -143,21 +72,20 @@ export default function ExercisePage() {
       router.replace("/auth/login");
       return;
     }
-    // Loading remote data is the effect's synchronization with the API.
+    // Initialize the local form date and load this user's saved exercise logs.
     // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPerformedAt(getLocalDateTimeInput());
+    setTodayKey(getTodayKey());
     void fetchLogs(token)
       .catch((loadError: unknown) => setError(loadError instanceof Error ? loadError.message : "دریافت سوابق ورزش انجام نشد."))
-      .finally(() => {
-        setPerformedAt(getLocalDateTimeInput());
-        setTodayKey(getTodayKey());
-        setLoading(false);
-      });
+      .finally(() => setLoading(false));
   }, [fetchLogs, router]);
 
   const todaySummary = useMemo(() => {
+    const today = todayKey;
     const todayLogs = logs.filter((log) => {
       const parsed = new Date(log.performed_at);
-      return !Number.isNaN(parsed.getTime()) && getLocalDateKey(parsed) === todayKey;
+      return Number.isNaN(parsed.getTime()) ? false : getLocalDateKey(parsed) === today;
     });
     return {
       sessions: todayLogs.length,
@@ -165,62 +93,6 @@ export default function ExercisePage() {
       calories: todayLogs.reduce((sum, log) => sum + Number(log.calories_burned || 0), 0),
     };
   }, [logs, todayKey]);
-
-  const weeklyData = useMemo(() => {
-    const today = new Date(`${todayKey || "2000-01-01"}T12:00:00`);
-    const saturdayOffset = (today.getDay() + 1) % 7;
-    const weekStart = new Date(today);
-    weekStart.setDate(today.getDate() - saturdayOffset);
-    const buckets = Array.from({ length: 7 }, (_, index) => {
-      const date = new Date(weekStart);
-      date.setDate(weekStart.getDate() + index);
-      return { key: getLocalDateKey(date), label: WEEKDAY_NAMES[index], minutes: 0, calories: 0, sessions: 0 };
-    });
-    const byDate = new Map(buckets.map((day) => [day.key, day]));
-    logs.forEach((log) => {
-      const parsed = new Date(log.performed_at);
-      if (Number.isNaN(parsed.getTime())) return;
-      const day = byDate.get(getLocalDateKey(parsed));
-      if (!day) return;
-      day.minutes += Number(log.duration_minutes || 0);
-      day.calories += Number(log.calories_burned || 0);
-      day.sessions += 1;
-    });
-    return buckets;
-  }, [logs, todayKey]);
-
-  const weeklySummary = useMemo(() => ({
-    sessions: weeklyData.reduce((sum, day) => sum + day.sessions, 0),
-    minutes: weeklyData.reduce((sum, day) => sum + day.minutes, 0),
-  }), [weeklyData]);
-
-  const chartPaths = useMemo(() => {
-    const maxMinutes = Math.max(60, ...weeklyData.map((day) => day.minutes));
-    const maxCalories = Math.max(150, ...weeklyData.map((day) => day.calories));
-    const points = weeklyData.map((day, index) => {
-      const x = 29 + index * 43;
-      return {
-        x,
-        minuteY: 180 - (day.minutes / maxMinutes) * 112,
-        calorieY: 180 - (day.calories / maxCalories) * 92,
-        barHeight: (day.minutes / maxMinutes) * 136,
-      };
-    });
-    return {
-      points,
-      minutes: points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.minuteY}`).join(" "),
-      calories: points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.calorieY}`).join(" "),
-    };
-  }, [weeklyData]);
-
-  function resetForm() {
-    setActivityName("تمرین قدرتی");
-    setDuration("");
-    setCalories("");
-    setNotes("");
-    setPerformedAt(getLocalDateTimeInput());
-    setEditingId(null);
-  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -233,9 +105,8 @@ export default function ExercisePage() {
     }
     setSaving(true);
     try {
-      const isEditing = editingId !== null;
-      const response = await fetch(`${API_URL}/exercise-logs${isEditing ? `/${editingId}` : ""}`, {
-        method: isEditing ? "PUT" : "POST",
+      const response = await fetch(`${API_URL}/exercise-logs`, {
+        method: "POST",
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
@@ -249,36 +120,23 @@ export default function ExercisePage() {
           notes: notes.trim() || null,
         }),
       });
-      const result = (await response.json()) as ApiResult;
-      if (!response.ok || !result.success || !result.data) {
+      const result = await response.json();
+      if (!response.ok || !result.success) {
         const validationMessage = result.errors ? Object.values(result.errors).flat()[0] : null;
         throw new Error(validationMessage || result.message || "ثبت فعالیت ورزشی انجام نشد.");
       }
-      if (isEditing) {
-        setLogs((previous) => previous.map((log) => log.id === editingId ? result.data as ExerciseLog : log).sort((a, b) => new Date(b.performed_at).getTime() - new Date(a.performed_at).getTime()));
-      } else {
-        setLogs((previous) => [result.data as ExerciseLog, ...previous]);
-      }
-      resetForm();
-      setSuccess(isEditing ? "فعالیت ورزشی ویرایش شد." : "فعالیت ورزشی با موفقیت ثبت شد.");
+      setLogs((previous) => [result.data as ExerciseLog, ...previous]);
+      setActivityName("");
+      setDuration("");
+      setCalories("");
+      setNotes("");
+      setPerformedAt(getLocalDateTimeInput());
+      setSuccess("فعالیت ورزشی با موفقیت ثبت شد.");
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "ثبت فعالیت ورزشی انجام نشد.");
     } finally {
       setSaving(false);
     }
-  }
-
-  function startEdit(log: ExerciseLog) {
-    const matchingActivity = activityTypes.find((type) => type.label === log.activity_name)?.label;
-    setActivityName(matchingActivity || "تمرین قدرتی");
-    setDuration(String(log.duration_minutes));
-    setCalories(log.calories_burned === null ? "" : String(log.calories_burned));
-    setPerformedAt(getLocalDateTimeInput(new Date(log.performed_at)));
-    setNotes(log.notes || "");
-    setEditingId(log.id);
-    setError("");
-    setSuccess("");
-    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   async function handleDelete(id: number) {
@@ -294,153 +152,79 @@ export default function ExercisePage() {
         method: "DELETE",
         headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
       });
-      const result = (await response.json()) as ApiResult;
+      const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "حذف فعالیت ورزشی انجام نشد.");
       setLogs((previous) => previous.filter((log) => log.id !== id));
-      if (editingId === id) resetForm();
       setSuccess("فعالیت ورزشی حذف شد.");
     } catch (deleteError) {
       setError(deleteError instanceof Error ? deleteError.message : "حذف فعالیت ورزشی انجام نشد.");
     }
   }
 
-  const weeklyProgress = Math.min(100, Math.round((weeklySummary.sessions / 5) * 100));
-
   return (
-    <main className="exercisePage exercisePageReference" dir="rtl">
-      <section className="exerciseHero exerciseHeroReference">
-        <div className="exerciseWeeklyGoal" dir="ltr">
-          <div className="exerciseWeeklyGoalCopy" dir="rtl">
-            <span>هدف هفتگی</span>
-            <strong>{numberFormat.format(Math.min(weeklySummary.sessions, 5))} از ۵ جلسه تمرین</strong>
-          </div>
-          <div className="exerciseGoalRing" style={{ "--goal-progress": `${weeklyProgress}%` } as React.CSSProperties} aria-label={`${numberFormat.format(weeklyProgress)} درصد از هدف هفتگی`}>
-            <span>{numberFormat.format(weeklyProgress)}٪</span>
-          </div>
+    <main className="exercisePage" dir="rtl">
+      <header className="exerciseHero">
+        <div className="exerciseHeroIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6m3-8v10m12-10v10m3-8v6M6 12h12" /></svg></div>
+        <div>
+          <h1>فعالیت ورزشی</h1>
+          <p>تمرین‌های روزانه‌ات را ثبت کن و روند فعالیت بدنی‌ات را دنبال کن.</p>
         </div>
-        <div className="exerciseHeroIntro" dir="ltr">
-          <div className="exerciseHeroIcon" aria-hidden="true"><ExerciseIcon name="strength" /></div>
-          <div className="exerciseHeroText" dir="rtl">
-            <h1>تمرین و فعالیت بدنی روزانه</h1>
-            <p>ثبت منظم فعالیت‌ها به بهبود سوخت‌وساز و دستیابی سریع‌تر به اهداف سلامتی کمک می‌کند.</p>
-          </div>
-        </div>
-      </section>
+      </header>
 
-      <section className="exerciseStats exerciseStatsReference" aria-label="خلاصه فعالیت ورزشی">
-        <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-weekly" aria-hidden="true"><ExerciseIcon name="chart" /></span>
-          <div><span>میانگین هفتگی</span><strong>{numberFormat.format(weeklySummary.minutes)} <small>دقیقه</small></strong><p>{numberFormat.format(weeklySummary.sessions)} جلسه در هفتهٔ اخیر</p></div>
-        </article>
-        <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><ExerciseIcon name="flame" /></span>
-          <div><span>کالری سوزانده‌شده</span><strong>{numberFormat.format(todaySummary.calories)} <small>کیلوکالری</small></strong><p>سوخت‌وساز فعال امروز</p></div>
-        </article>
-        <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-duration" aria-hidden="true"><ExerciseIcon name="timer" /></span>
-          <div><span>مدت تمرین امروز</span><strong>{numberFormat.format(todaySummary.minutes)} <small>دقیقه</small></strong><p>تمرین قدرتی و هوازی</p></div>
-        </article>
-        <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><ExerciseIcon name="strength" /></span>
-          <div><span>جلسه‌های امروز</span><strong>{numberFormat.format(todaySummary.sessions)} <small>جلسه</small></strong><p>ثبت‌شده برای امروز</p></div>
-        </article>
+      <section className="exerciseStats" aria-label="خلاصه فعالیت امروز">
+        <article><span>جلسه‌های امروز</span><strong>{numberFormat.format(todaySummary.sessions)}</strong><small>جلسه</small></article>
+        <article><span>مدت تمرین امروز</span><strong>{numberFormat.format(todaySummary.minutes)}</strong><small>دقیقه</small></article>
+        <article><span>کالری سوزانده‌شده</span><strong>{numberFormat.format(todaySummary.calories)}</strong><small>کیلوکالری</small></article>
       </section>
 
       {(error || success) && <p className={`exerciseNotice${error ? " is-error" : " is-success"}`} role={error ? "alert" : "status"}>{error || success}</p>}
 
-      <div className="exerciseColumns exerciseWorkspace">
-        <section className="exerciseCard exerciseHistoryCard exerciseReferenceCard" aria-labelledby="exercise-history-title">
-          <div className="exerciseHistoryHeading">
-            <div><h2 id="exercise-history-title">سوابق تمرین</h2><p className="exerciseCardHint">آخرین فعالیت‌های ثبت‌شده</p></div>
-            <span>{numberFormat.format(logs.length)} مورد</span>
-          </div>
+      <div className="exerciseColumns">
+        <section className="exerciseCard exerciseFormCard">
+          <h2>ثبت تمرین جدید</h2>
+          <p className="exerciseCardHint">فعالیت امروزت را وارد کن تا در سوابق ذخیره شود.</p>
+          <form onSubmit={handleSubmit}>
+            <label>نوع فعالیت
+              <input value={activityName} onChange={(event) => setActivityName(event.target.value)} placeholder="مثلاً پیاده‌روی یا تمرین قدرتی" maxLength={120} required />
+            </label>
+            <div className="exerciseFormPair">
+              <label>مدت تمرین (دقیقه)
+                <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
+              </label>
+              <label>کالری مصرف‌شده
+                <input type="number" inputMode="numeric" min="0" max="5000" value={calories} onChange={(event) => setCalories(event.target.value)} placeholder="اختیاری" />
+              </label>
+            </div>
+            <label>تاریخ و ساعت
+              <input type="datetime-local" value={performedAt} onChange={(event) => setPerformedAt(event.target.value)} required />
+            </label>
+            <label>یادداشت <span className="exerciseOptional">(اختیاری)</span>
+              <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={3} maxLength={2000} placeholder="حس و حال یا جزئیات تمرین…" />
+            </label>
+            <button className="exerciseSubmit" type="submit" disabled={saving}>{saving ? "در حال ذخیره…" : "ذخیره فعالیت"}</button>
+          </form>
+        </section>
+
+        <section className="exerciseCard exerciseHistoryCard">
+          <div className="exerciseHistoryHeading"><div><h2>سوابق تمرین</h2><p className="exerciseCardHint">آخرین فعالیت‌های ثبت‌شده</p></div><span>{numberFormat.format(logs.length)} مورد</span></div>
           {loading ? <p className="exerciseEmpty">در حال دریافت سوابق…</p> : logs.length === 0 ? (
-            <div className="exerciseEmpty exerciseEmptyReference"><span aria-hidden="true"><ExerciseIcon name="strength" /></span><p>هنوز تمرینی ثبت نکرده‌ای.</p><small>بعد از ثبت اولین فعالیت، سوابق اینجا نمایش داده می‌شود.</small></div>
+            <div className="exerciseEmpty"><span aria-hidden="true">＋</span><p>هنوز تمرینی ثبت نکرده‌ای.</p><small>بعد از ثبت اولین فعالیت، سوابق اینجا نمایش داده می‌شود.</small></div>
           ) : (
-            <ul className="exerciseLogList exerciseLogListReference">
-              {logs.map((log) => {
-                const icon = getIconForActivity(log.activity_name);
-                return (
-                  <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
-                    <span className="exerciseLogMark" aria-hidden="true"><ExerciseIcon name={icon} /></span>
-                    <div className="exerciseLogInfo exerciseLogInfoReference">
-                      <div className="exerciseLogTitleRow"><strong>{log.activity_name}</strong><span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span></div>
-                      <time dateTime={log.performed_at}>{dateTimeFormat.format(new Date(log.performed_at))}</time>
-                      {log.notes && <p>{log.notes}</p>}
-                      <div className="exerciseLogActions">
-                        <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="edit" />ویرایش</button>
-                        <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
-                      </div>
-                    </div>
-                    <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
-                  </li>
-                );
-              })}
+            <ul className="exerciseLogList">
+              {logs.map((log) => (
+                <li key={log.id} className="exerciseLogItem">
+                  <span className="exerciseLogMark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6m3-8v10m12-10v10m3-8v6M6 12h12" /></svg></span>
+                  <div className="exerciseLogInfo">
+                    <strong>{log.activity_name}</strong>
+                    <time dateTime={log.performed_at}>{dateTimeFormat.format(new Date(log.performed_at))}</time>
+                    {log.notes && <p>{log.notes}</p>}
+                  </div>
+                  <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
+                  <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`} title="حذف فعالیت">×</button>
+                </li>
+              ))}
             </ul>
           )}
-        </section>
-
-        <section className="exerciseCard exerciseChartCard exerciseReferenceCard" aria-labelledby="exercise-chart-title">
-          <div className="exerciseChartHeading"><div><h2 id="exercise-chart-title">روند فعالیت هفتگی</h2><p className="exerciseCardHint">مدت و نوع فعالیت‌های ثبت‌شده</p></div></div>
-          <div className="exerciseChartLegend"><span><i className="is-duration" />مدت تمرین امروز</span><span><i className="is-intensity" />تمرین قدرتی و هوازی</span></div>
-          <div className="exerciseChartPlot">
-            <svg viewBox="0 0 320 205" role="img" aria-label="نمودار روند فعالیت هفت روز گذشته">
-              {[42, 78, 114, 150, 184].map((y) => <line key={y} x1="9" x2="310" y1={y} y2={y} className="exerciseChartGrid" />)}
-              {chartPaths.points.map((point, index) => <rect key={`bar-${weeklyData[index].key}`} className="exerciseChartBar" x={point.x - 7} y={184 - point.barHeight} width="13" height={point.barHeight} rx="5" />)}
-              <path d={chartPaths.minutes} className="exerciseChartLine is-duration" />
-              <path d={chartPaths.calories} className="exerciseChartLine is-intensity" />
-              {chartPaths.points.map((point, index) => <circle key={`minute-${weeklyData[index].key}`} className="exerciseChartDot is-duration" cx={point.x} cy={point.minuteY} r="3.5" />)}
-              {chartPaths.points.map((point, index) => <circle key={`calorie-${weeklyData[index].key}`} className="exerciseChartDot is-intensity" cx={point.x} cy={point.calorieY} r="3.5" />)}
-            </svg>
-            <div className="exerciseChartDays">{weeklyData.map((day) => <span key={day.key}>{day.label}</span>)}</div>
-          </div>
-        </section>
-
-        <section className="exerciseCard exerciseFormCard exerciseEntryCard exerciseReferenceCard" aria-labelledby="exercise-form-title">
-          <h2 id="exercise-form-title">{editingId ? "ویرایش تمرین" : "ثبت تمرین جدید"}</h2>
-          <p className="exerciseCardHint">فعالیت امروز را وارد کن تا در سوابق ذخیره شود.</p>
-          <form ref={formRef} onSubmit={handleSubmit}>
-            <div className="exerciseFieldGroup">
-              <label className="exerciseFieldLabel">نوع فعالیت</label>
-              <div className="exerciseActivityOptions" role="group" aria-label="انتخاب نوع فعالیت">
-                {activityTypes.map((type) => (
-                  <button key={type.label} className={`exerciseActivityOption${activityName === type.label ? " is-selected" : ""}`} type="button" aria-pressed={activityName === type.label} onClick={() => setActivityName(type.label)}>
-                    <ExerciseIcon name={type.icon} /><span>{type.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="exerciseFormPair exerciseFormPairReference">
-              <label className="exerciseFieldLabel">مدت تمرین (دقیقه) <span className="exerciseRequired">*</span>
-                <span className="exerciseStepper">
-                  <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
-                  <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
-                  <span>دقیقه</span>
-                  <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="plus" /></button>
-                </span>
-              </label>
-              <label className="exerciseFieldLabel">کالری مصرف‌شده (کیلوکالری)
-                <input type="number" inputMode="numeric" min="0" max="5000" value={calories} onChange={(event) => setCalories(event.target.value)} placeholder="۳۲۰" />
-              </label>
-            </div>
-
-            <label className="exerciseFieldLabel">تاریخ و ساعت <span className="exerciseRequired">*</span>
-              <span className="exerciseDateTimeField">
-                <input type="datetime-local" value={performedAt} onChange={(event) => setPerformedAt(event.target.value)} required />
-                <span className="exerciseDateTimeIcons" aria-hidden="true"><ExerciseIcon name="calendar" /><ExerciseIcon name="clock" /></span>
-              </span>
-            </label>
-
-            <label className="exerciseFieldLabel">یادداشت (اختیاری)
-              <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} maxLength={2000} placeholder="تمرین عضلات پا و شکم - حس و حال عالی" />
-            </label>
-
-            <div className="exerciseFormActions">
-              {editingId !== null && <button className="exerciseCancelEdit" type="button" onClick={resetForm}>لغو ویرایش</button>}
-              <button className="exerciseSubmit exerciseSubmitReference" type="submit" disabled={saving}>{saving ? "در حال ذخیره…" : editingId ? "ذخیره تغییرات" : "ذخیره فعالیت ورزشی"}<ExerciseIcon name="check" /></button>
-            </div>
-          </form>
         </section>
       </div>
     </main>
