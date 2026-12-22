@@ -3374,10 +3374,14 @@ a { color: inherit; text-decoration: none; }
 .exerciseFormCard label.exerciseFieldLabel { display: grid; gap: 5px; color: #303937; font-size: 11px; font-weight: 800; }
 .exerciseRequired { color: #c74754; }
 .exerciseActivityOptions { display: flex; flex-wrap: nowrap; gap: 4px; }
-.exerciseActivityOption { min-width: 0; flex: 1 1 0; display: inline-flex; direction: rtl; align-items: center; justify-content: center; gap: 3px; padding: 5px 4px; border: 1px solid #e2e7e2; border-radius: 7px; color: #48514e; background: #fff; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.exerciseActivityOption { min-width: 0; flex: 1 1 0; display: inline-flex; direction: ltr; align-items: center; justify-content: center; gap: 3px; padding: 5px 4px; border: 1px solid #e2e7e2; border-radius: 7px; color: #48514e; background: #fff; font-size: 9px; font-weight: 700; white-space: nowrap; }
+.exerciseActivityOption > span { direction: rtl; }
 .exerciseActivityOption svg { width: 13px; height: 13px; flex: 0 0 13px; }
 .exerciseActivityOption img { width: 16px; height: 18px; flex: 0 0 16px; display: block; object-fit: contain; }
-.exerciseActivityOption.is-selected { border-color: #8fb96d; color: #477a33; background: #f1f8e9; box-shadow: 0 0 0 1px rgba(143,185,109,.12); }
+.exerciseActivityOption.is-selected { border-color: #8fb96d; color: #477a33; background: #f1f8e9; box-shadow: none; }
+.dashboard-shell .exerciseActivityOption,
+.dashboard-shell .exerciseActivityOption:hover,
+.dashboard-shell .exerciseActivityOption:focus-visible { outline: none; outline-offset: 0; filter: none; transform: none; }
 .exerciseFormPairReference { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); gap: 9px; }
 .exerciseFormPairReference .exerciseFieldLabel { min-width: 0; }
 .exerciseFormCard input, .exerciseFormCard textarea { padding: 8px 10px; border-color: #dfe4e0; border-radius: 8px; color: #313937; background: #fff; font-size: 11px; font-weight: 600; }
