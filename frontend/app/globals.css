@@ -3671,3 +3671,147 @@ a { color: inherit; text-decoration: none; }
 .exerciseChartDays { font-size: 11px; font-weight: 800; }
 [data-theme="dark"] .exerciseWeeklyDurationBadge { border-color: rgba(235,245,239,.15); color: #e1e9e3; background: #202830; }
 [data-theme="dark"] .exerciseWeeklyDurationBadge svg { color: #d4ddd7; }
+
+/* Exercise history rows arranged like the supplied reference card. */
+.exerciseHistoryHeading { justify-content: flex-start; }
+.exerciseLogListReference { gap: 0; }
+.exerciseLogItemReference {
+  direction: ltr;
+  grid-template-columns: 34px minmax(0,1fr);
+  align-items: start;
+  gap: 0 10px;
+  padding: 9px 2px;
+  border: 0;
+  border-bottom: 1px solid #edf0ed;
+  border-radius: 0;
+  background: transparent;
+}
+.exerciseLogItemReference:last-child { border-bottom: 0; }
+.exerciseLogItemReference .exerciseLogMark {
+  width: 34px;
+  height: 34px;
+  grid-column: 1;
+  grid-row: 1;
+  border-radius: 9px;
+  color: #4c5962;
+  background: #f0f2f4;
+}
+.exerciseLogItemReference .exerciseLogMark svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.exerciseLogInfoReference {
+  min-width: 0;
+  grid-column: 2;
+  direction: rtl;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: start;
+  gap: 4px;
+}
+.exerciseLogTitleRow {
+  position: relative;
+  min-width: 0;
+  min-height: 23px;
+  display: flex;
+  direction: rtl;
+  align-items: center;
+  gap: 7px;
+}
+.exerciseLogTitleRow > strong {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: #303938;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exerciseLogType {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 8px;
+  color: #66706b;
+  background: #f0f2f4;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.exerciseLogSummary {
+  min-width: 0;
+  display: flex;
+  direction: rtl;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.exerciseLogSummary > p {
+  min-width: 0;
+  overflow: hidden;
+  color: #69736f;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exerciseLogNumbers {
+  flex: 0 0 auto;
+  display: flex;
+  direction: rtl;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  text-align: right;
+}
+.exerciseLogNumbers b,
+.exerciseLogNumbers small { color: #6a7470; font-size: 10px; font-weight: 700; }
+.exerciseLogNumbers small::before { content: "·"; margin-left: 4px; }
+.exerciseLogSummary > .exerciseLogNumbers:only-child { margin-right: auto; }
+.exerciseLogInfoReference > time { justify-self: end; color: #77817d; font-size: 9px; font-weight: 600; }
+.exerciseLogActions {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+.exerciseLogItemReference:hover .exerciseLogActions,
+.exerciseLogItemReference:focus-within .exerciseLogActions { opacity: 1; pointer-events: auto; }
+.exerciseLogItemReference:hover .exerciseLogType,
+.exerciseLogItemReference:focus-within .exerciseLogType { opacity: 0; }
+.exerciseLogActions button,
+.exerciseLogActions button:hover,
+.exerciseLogActions button:focus-visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: none;
+}
+.exerciseLogActions .exerciseEdit { color: #65706b; }
+.exerciseLogActions .exerciseDelete { color: #b65d57; }
+.exerciseLogActions svg { width: 14px; height: 14px; }
+[data-theme="dark"] .exerciseLogType { color: #d4ddd7; background: #313a40; }
+[data-theme="dark"] .exerciseLogItemReference .exerciseLogMark { color: #d4ddd7; background: #313a40; }
+[data-theme="dark"] .exerciseLogSummary > p,
+[data-theme="dark"] .exerciseLogInfoReference > time,
+[data-theme="dark"] .exerciseLogNumbers b,
+[data-theme="dark"] .exerciseLogNumbers small { color: #d4ddd7; }
+@media (max-width: 460px) {
+  .exerciseLogItemReference { grid-template-columns: 32px minmax(0,1fr); gap: 0 8px; }
+  .exerciseLogItemReference .exerciseLogMark { width: 32px; height: 32px; }
+  .exerciseLogSummary { flex-wrap: wrap; }
+}

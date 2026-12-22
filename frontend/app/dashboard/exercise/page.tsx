@@ -45,15 +45,6 @@ type ApiResult = {
 };
 
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 });
-const jalaliDateTimeFormat = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-  weekday: "long",
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: false,
-});
 const jalaliMonthPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", { year: "numeric", month: "numeric" });
 const jalaliMonthTitleFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
 const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
@@ -113,10 +104,20 @@ function shiftJalaliMonth(monthDate: string, amount: number) {
   return getLocalDateKey(getJalaliMonthStart(current));
 }
 
-function formatJalaliDateTime(value: string) {
-  if (!value) return "تاریخ و ساعت را انتخاب کنید";
+function formatExerciseHistoryDate(value: string) {
   const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? "تاریخ و ساعت را انتخاب کنید" : jalaliDateTimeFormat.format(parsed);
+  if (Number.isNaN(parsed.getTime())) return "";
+  const today = new Date();
+  const todayKey = getLocalDateKey(today);
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const dateKey = getLocalDateKey(parsed);
+  if (dateKey === todayKey) return `امروز · ${persianTimeFormatter.format(parsed)}`;
+  if (dateKey === getLocalDateKey(yesterday)) return `دیروز · ${persianTimeFormatter.format(parsed)}`;
+  const parts = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "short" }).formatToParts(parsed);
+  const day = parts.find((part) => part.type === "day")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  return `${day} ${month}`;
 }
 
 function formatJalaliDateTimeField(value: string) {
@@ -483,7 +484,6 @@ export default function ExercisePage() {
         <section className="exerciseCard exerciseHistoryCard exerciseReferenceCard" aria-labelledby="exercise-history-title">
           <div className="exerciseHistoryHeading">
             <div><h2 id="exercise-history-title">سوابق تمرین</h2><p className="exerciseCardHint">آخرین فعالیت‌های ثبت‌شده</p></div>
-            <span>{numberFormat.format(logs.length)} مورد</span>
           </div>
           {loading ? <p className="exerciseEmpty">در حال دریافت سوابق…</p> : logs.length === 0 ? (
             <div className="exerciseEmpty exerciseEmptyReference"><span aria-hidden="true"><ExerciseIcon name="strength" /></span><p>هنوز تمرینی ثبت نکرده‌ای.</p><small>بعد از ثبت اولین فعالیت، سوابق اینجا نمایش داده می‌شود.</small></div>
@@ -495,15 +495,20 @@ export default function ExercisePage() {
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
                     <span className="exerciseLogMark" aria-hidden="true"><ExerciseIcon name={icon} /></span>
                     <div className="exerciseLogInfo exerciseLogInfoReference">
-                      <div className="exerciseLogTitleRow"><strong>{log.activity_name}</strong><span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span></div>
-                      <time dateTime={log.performed_at}>{formatJalaliDateTime(log.performed_at)}</time>
-                      {log.notes && <p>{log.notes}</p>}
-                      <div className="exerciseLogActions">
-                        <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="edit" />ویرایش</button>
-                        <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
+                      <div className="exerciseLogTitleRow">
+                        <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
+                        <strong>{log.activity_name}</strong>
+                        <div className="exerciseLogActions">
+                          <button type="button" className="exerciseEdit" onClick={() => startEdit(log)} aria-label={`ویرایش ${log.activity_name}`}><ExerciseIcon name="pencil" />ویرایش</button>
+                          <button type="button" className="exerciseDelete" onClick={() => void handleDelete(log.id)} aria-label={`حذف ${log.activity_name}`}><ExerciseIcon name="trash" />حذف</button>
+                        </div>
                       </div>
+                      <div className="exerciseLogSummary">
+                        {log.notes && <p>{log.notes}</p>}
+                        <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
+                      </div>
+                      <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
                     </div>
-                    <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
                   </li>
                 );
               })}
