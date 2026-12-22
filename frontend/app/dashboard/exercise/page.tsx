@@ -494,8 +494,8 @@ export default function ExercisePage() {
                 return (
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
                     <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
+                    <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                     <div className="exerciseLogTopLine">
-                      <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                       <div className="exerciseLogNumbers"><b>{numberFormat.format(log.duration_minutes)} دقیقه</b>{log.calories_burned !== null && <small>{numberFormat.format(log.calories_burned)} کیلوکالری</small>}</div>
                       <time dateTime={log.performed_at}>{formatExerciseHistoryDate(log.performed_at)}</time>
                     </div>
