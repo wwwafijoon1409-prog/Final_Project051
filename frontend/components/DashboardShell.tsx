@@ -185,19 +185,9 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
                   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17"/><path d="M8 13h.01m4-.01h.01m4-.01h.01M8 16.5h.01m4-.01h.01" strokeWidth="2.4"/></svg>
                 </button>
                 <button type="button" className="exerciseTopbarAvatar" aria-label={`پروفایل ${userName}`} title={userName}>
-                  <svg viewBox="0 0 44 44" aria-hidden="true">
-                    <circle cx="22" cy="22" r="21" fill="#f2efe8" />
-                    <path d="M8.5 40c1-8.3 6.2-12.7 13.5-12.7S34.5 31.7 35.5 40" fill="#90bd65" />
-                    <path d="M15 27.5h14v5.2c-3.8 3.2-10.2 3.2-14 0z" fill="#f0b995" />
-                    <path d="M12.8 18.2c0-8.1 3.5-12 9.5-12 6.4 0 9.7 4.2 9.2 12.4-.7-2.4-2.8-4.9-6.9-6.4-2 3.7-6.7 5.7-11.8 6z" fill="#65452f" />
-                    <ellipse cx="22" cy="20.2" rx="7.2" ry="8.7" fill="#f2c5a5" />
-                    <path d="M14.8 18.7c2.4-.1 6.1-1.2 8-4.5 2 2.2 4.5 3.4 8 4.3v-2.1c0-5.8-3.3-8.8-8.1-8.8-5.1 0-8 3.7-7.9 11.1Z" fill="#65452f" />
-                    <circle cx="19.4" cy="20.5" r=".6" fill="#392b27" />
-                    <circle cx="24.8" cy="20.5" r=".6" fill="#392b27" />
-                    <path d="M20 24c1.3 1 2.8 1 4.1 0" fill="none" stroke="#a45d50" strokeWidth=".8" strokeLinecap="round" />
-                    <path d="M15.4 31.3 22 35l6.6-3.7 3.4 2.2-2 6.4H14l-2-6.4z" fill="#a4ce78" />
-                  </svg>
+                  <Image src="/exercise-avatar-reference.png" alt="" width={78} height={78} priority />
                 </button>
+                <ThemeToggle />
               </>
             ) : <ThemeToggle />}
           </div>

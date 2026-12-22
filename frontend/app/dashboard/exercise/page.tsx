@@ -362,19 +362,19 @@ export default function ExercisePage() {
 
       <section className="exerciseStats exerciseStatsReference" aria-label="خلاصه فعالیت ورزشی">
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-weekly" aria-hidden="true"><ExerciseIcon name="chart" /></span>
+          <span className="exerciseMetricIcon is-weekly" aria-hidden="true"><Image src="/exercise-metric-weekly.png" alt="" width={60} height={60} /></span>
           <div><span>میانگین هفتگی</span><strong>{numberFormat.format(weeklySummary.minutes)} <small>دقیقه</small></strong><p>{numberFormat.format(weeklySummary.sessions)} جلسه در هفتهٔ اخیر</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><ExerciseIcon name="flame" /></span>
+          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><Image src="/exercise-metric-calories.png" alt="" width={60} height={60} /></span>
           <div><span>کالری سوزانده‌شده</span><strong>{numberFormat.format(todaySummary.calories)} <small>کیلوکالری</small></strong><p>سوخت‌وساز فعال امروز</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-duration" aria-hidden="true"><ExerciseIcon name="timer" /></span>
+          <span className="exerciseMetricIcon is-duration" aria-hidden="true"><Image src="/exercise-metric-duration.png" alt="" width={60} height={60} /></span>
           <div><span>مدت تمرین امروز</span><strong>{numberFormat.format(todaySummary.minutes)} <small>دقیقه</small></strong><p>تمرین قدرتی و هوازی</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><ExerciseIcon name="strength" /></span>
+          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><Image src="/exercise-metric-sessions.png" alt="" width={60} height={60} /></span>
           <div><span>جلسه‌های امروز</span><strong>{numberFormat.format(todaySummary.sessions)} <small>جلسه</small></strong><p>ثبت‌شده برای امروز</p></div>
         </article>
       </section>
