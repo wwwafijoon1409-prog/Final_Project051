@@ -3554,3 +3554,39 @@ a { color: inherit; text-decoration: none; }
   .exerciseJalaliPicker { width: min(290px, calc(100vw - 42px)); }
   .exerciseDateTimeTrigger { font-size: 10px; }
 }
+
+/* Final alignment tweaks requested against the exercise reference. */
+.exerciseHeroReference {
+  grid-template-areas: "icon activity weekly ring";
+  grid-template-columns: 80px minmax(0,1fr) minmax(195px,235px) 56px;
+}
+.exerciseFormCard .exerciseStepper {
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) 24px;
+  justify-content: stretch;
+}
+.exerciseStepper .exerciseDurationValue {
+  min-width: 0;
+  display: flex;
+  direction: rtl;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.exerciseStepper .exerciseDurationValue > input {
+  width: 38px;
+  min-width: 38px;
+  flex: 0 0 38px;
+  padding: 5px 0;
+}
+.exerciseStepper .exerciseDurationValue > span {
+  color: #7a837e;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.exerciseDateTimeTrigger { direction: rtl; }
+.exerciseDateTimeIcons svg { stroke-width: 2.8; }
+@media (max-width: 700px) {
+  .exerciseHeroReference { grid-template-areas: "activity icon" "weekly ring"; }
+}

@@ -514,7 +514,7 @@ export default function ExercisePage() {
 
         <section className="exerciseCard exerciseFormCard exerciseEntryCard exerciseReferenceCard" aria-labelledby="exercise-form-title">
           <h2 id="exercise-form-title">{editingId ? "ویرایش تمرین" : "ثبت تمرین جدید"}</h2>
-          <p className="exerciseCardHint">فعالیت امروز را وارد کن تا در سوابق ذخیره شود.</p>
+          <p className="exerciseCardHint">فعالیت امروزت را وارد کن تا در سوابق ذخیره شود.</p>
           <form ref={formRef} onSubmit={handleSubmit}>
             <div className="exerciseFieldGroup">
               <label className="exerciseFieldLabel">نوع فعالیت</label>
@@ -531,8 +531,10 @@ export default function ExercisePage() {
               <label className="exerciseFieldLabel"><span>مدت تمرین (دقیقه) <span className="exerciseRequired">*</span></span>
                 <span className="exerciseStepper">
                   <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
-                  <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
-                  <span>دقیقه</span>
+                  <span className="exerciseDurationValue">
+                    <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
+                    <span>دقیقه</span>
+                  </span>
                   <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="plus" /></button>
                 </span>
               </label>
@@ -570,7 +572,7 @@ export default function ExercisePage() {
             </div>
 
             <label className="exerciseFieldLabel">یادداشت (اختیاری)
-              <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} maxLength={2000} placeholder="تمرین عضلات پا و شکم - حس و حال عالی" />
+              <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} maxLength={2000} spellCheck={false} placeholder="تمرین عضلات پا و شکم - حس و حال عالی" />
             </label>
 
             <div className="exerciseFormActions">
