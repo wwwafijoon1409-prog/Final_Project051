@@ -50,7 +50,8 @@ const jalaliMonthPartsFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu
 const jalaliMonthTitleFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { month: "long", year: "numeric" });
 const jalaliDayFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric" });
 const jalaliDateFieldFormatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "long", year: "numeric" });
-const persianTimeFormatter = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit", hour12: false });
+const persianTimeFormatter = new Intl.DateTimeFormat("fa-IR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const persianTimeDigitsFormatter = new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2, maximumFractionDigits: 0, useGrouping: false });
 const jalaliWeekdays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
 function getLocalDateTimeInput(value = new Date()) {
@@ -132,6 +133,12 @@ function formatJalaliDateTimeField(value: string) {
   return `${day} ${month} ${year}، ${persianTimeFormatter.format(parsed)}`;
 }
 
+function formatPersianTimeValue(value: string) {
+  const match = value.match(/T(\d{2}):(\d{2})/);
+  if (!match) return "۰۰:۰۰";
+  return `${persianTimeDigitsFormatter.format(Number(match[1]))}:${persianTimeDigitsFormatter.format(Number(match[2]))}`;
+}
+
 function estimateCalories(activityName: ActivityType, durationMinutes: number, weightKg: number) {
   return Math.round((ACTIVITY_MET[activityName] * 3.5 * weightKg * durationMinutes) / 200);
 }
@@ -209,6 +216,7 @@ export default function ExercisePage() {
   const formRef = useRef<HTMLFormElement>(null);
   const datePickerTriggerRef = useRef<HTMLButtonElement>(null);
   const datePickerRef = useRef<HTMLDivElement>(null);
+  const timePickerInputRef = useRef<HTMLInputElement>(null);
   const [datePickerPosition, setDatePickerPosition] = useState<{ top: number; left: number; width: number } | null>(null);
   const [logs, setLogs] = useState<ExerciseLog[]>([]);
   const [activityName, setActivityName] = useState<ActivityType>("تمرین قدرتی");
@@ -642,9 +650,19 @@ export default function ExercisePage() {
                       {Array.from({ length: calendarData.offset }, (_, index) => <span key={`empty-${index}`} aria-hidden="true" />)}
                       {calendarData.days.map((day) => <button key={day.value} type="button" role="gridcell" aria-selected={selectedDateKey === day.value} className={selectedDateKey === day.value ? "is-selected" : ""} onClick={() => updatePerformedDate(day.value)}>{day.number}</button>)}
                     </div>
-                    <label className="exerciseJalaliTime" htmlFor="exercise-jalali-time">ساعت
-                      <input id="exercise-jalali-time" form="exercise-entry-form" type="time" value={performedAt.slice(11, 16)} required onChange={(event) => updatePerformedTime(event.target.value)} />
-                    </label>
+                    <div className="exerciseJalaliTime">
+                      <label htmlFor="exercise-jalali-time">ساعت</label>
+                      <button className="exerciseJalaliTimeButton" type="button" onClick={() => {
+                        const input = timePickerInputRef.current;
+                        if (!input) return;
+                        if (typeof input.showPicker === "function") input.showPicker();
+                        else input.click();
+                      }}>
+                        <span>انتخاب ساعت</span><ExerciseIcon name="clock" />
+                      </button>
+                      <output className="exerciseJalaliTimeValue" dir="ltr">{formatPersianTimeValue(performedAt)}</output>
+                      <input ref={timePickerInputRef} id="exercise-jalali-time" form="exercise-entry-form" className="exerciseJalaliNativeTime" type="time" lang="fa-IR" dir="ltr" step="60" value={performedAt.slice(11, 16)} required aria-label="انتخاب ساعت تمرین" onChange={(event) => updatePerformedTime(event.target.value)} />
+                    </div>
                   </div>,
                   document.querySelector(".dashboard-shell") ?? document.body,
                 )}

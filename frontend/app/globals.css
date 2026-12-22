@@ -3531,8 +3531,12 @@ a { color: inherit; text-decoration: none; }
 .exerciseJalaliWeekday { padding: 4px 0; color: #6f7973; font-size: 10px; font-weight: 800; }
 .exerciseJalaliCalendar > button { min-width: 0; height: 30px; padding: 0; border: 1px solid #4cffcb; border-radius: 7px; color: #38433d; background: #fff; font-size: 11px; font-weight: 700; }
 .exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
-.exerciseJalaliTime { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: #59645e; font-size: 11px; font-weight: 800; }
-.exerciseJalaliTime input { width: 112px; min-height: 32px; padding: 4px 8px; border: 1px solid #4cffcb; border-radius: 7px; color: #313937; background: #fff; font-size: 12px; font-weight: 700; }
+.exerciseJalaliTime { position: relative; display: flex; direction: rtl; align-items: center; justify-content: flex-start; gap: 8px; margin-top: 10px; color: #59645e; font-size: 11px; font-weight: 800; }
+.exerciseJalaliTime > label { flex: 0 0 auto; }
+.exerciseJalaliTimeValue { min-width: 43px; color: #313937; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.exerciseJalaliTimeButton { min-height: 32px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid #4cffcb; border-radius: 7px; color: #3d6337; background: #f5fbf5; font: inherit; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.exerciseJalaliTimeButton svg { width: 14px; height: 14px; }
+.exerciseJalaliNativeTime { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .exerciseEntryCard button,
 .exerciseEntryCard button:hover,
 .exerciseEntryCard button:focus-visible,
@@ -3545,7 +3549,8 @@ a { color: inherit; text-decoration: none; }
 .exerciseEntryCard .exerciseSubmitReference svg { flex: 0 0 15px; }
 [data-theme="dark"] .exerciseDateTimeTrigger,
 [data-theme="dark"] .exerciseJalaliPicker,
-[data-theme="dark"] .exerciseJalaliTime input { border-color: #4cffcb; color: #f0f3ef; background: #202830; }
+[data-theme="dark"] .exerciseJalaliTimeButton { border-color: #4cffcb; color: #f0f3ef; background: #202830; }
+[data-theme="dark"] .exerciseJalaliTimeValue { color: #f0f3ef; }
 [data-theme="dark"] .exerciseJalaliPicker { border-color: rgba(235,245,239,.2); }
 [data-theme="dark"] .exerciseJalaliCalendar > button { color: #f0f3ef; background: #252e36; }
 [data-theme="dark"] .exerciseJalaliCalendar > button.is-selected { color: #fff; background: #579b32; }
