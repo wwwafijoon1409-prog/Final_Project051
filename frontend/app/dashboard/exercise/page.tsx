@@ -139,6 +139,25 @@ function formatPersianTimeValue(value: string) {
   return `${persianTimeDigitsFormatter.format(Number(match[1]))}:${persianTimeDigitsFormatter.format(Number(match[2]))}`;
 }
 
+function buildSmoothChartPath(points: { x: number; y: number }[]) {
+  if (points.length === 0) return "";
+  if (points.length === 1) return `M${points[0].x} ${points[0].y}`;
+
+  let path = `M${points[0].x} ${points[0].y}`;
+  for (let index = 0; index < points.length - 1; index += 1) {
+    const previous = points[Math.max(0, index - 1)];
+    const current = points[index];
+    const next = points[index + 1];
+    const following = points[Math.min(points.length - 1, index + 2)];
+    const firstControlX = current.x + (next.x - previous.x) / 6;
+    const firstControlY = current.y + (next.y - previous.y) / 6;
+    const secondControlX = next.x - (following.x - current.x) / 6;
+    const secondControlY = next.y - (following.y - current.y) / 6;
+    path += ` C${firstControlX} ${firstControlY} ${secondControlX} ${secondControlY} ${next.x} ${next.y}`;
+  }
+  return path;
+}
+
 function estimateCalories(activityName: ActivityType, durationMinutes: number, weightKg: number) {
   return Math.round((ACTIVITY_MET[activityName] * 3.5 * weightKg * durationMinutes) / 200);
 }
@@ -370,8 +389,8 @@ export default function ExercisePage() {
     });
     return {
       points,
-      minutes: points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.minuteY}`).join(" "),
-      calories: points.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.calorieY}`).join(" "),
+      minutes: buildSmoothChartPath(points.map((point) => ({ x: point.x, y: point.minuteY }))),
+      calories: buildSmoothChartPath(points.map((point) => ({ x: point.x, y: point.calorieY }))),
     };
   }, [weeklyData]);
 
@@ -542,7 +561,7 @@ export default function ExercisePage() {
                 const icon = log.notes?.includes("تردمیل") ? "treadmill" : getIconForActivity(log.activity_name);
                 return (
                   <li key={log.id} className="exerciseLogItem exerciseLogItemReference">
-                    <span className="exerciseLogMark" aria-hidden="true"><Image src={`/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
+                    <span className="exerciseLogMark" aria-hidden="true"><Image className={icon === "bike" ? "exerciseHistoryBikeImage" : ""} src={icon === "bike" ? "/exercise-history-bike.svg" : `/exercise-history-${icon}.png`} alt="" width={34} height={34} /></span>
                     <span className="exerciseLogType">{getActivityKindLabel(log.activity_name)}</span>
                     <div className="exerciseLogTopLine">
                       <strong className="exerciseLogActivityName">{log.activity_name}</strong>
@@ -575,7 +594,7 @@ export default function ExercisePage() {
           <div className="exerciseChartPlot">
             <svg viewBox="0 0 320 205" role="img" aria-label="نمودار روند فعالیت هفت روز گذشته">
               {[42, 78, 114, 150, 184].map((y) => <line key={y} x1="9" x2="310" y1={y} y2={y} className="exerciseChartGrid" />)}
-              {chartPaths.points.map((point, index) => <rect key={`bar-${weeklyData[index].key}`} className="exerciseChartBar" x={point.x - 7} y={184 - point.barHeight} width="13" height={point.barHeight} rx="5" />)}
+              {chartPaths.points.map((point, index) => <rect key={`bar-${weeklyData[index].key}`} className="exerciseChartBar" x={point.x - 7} y={184 - point.barHeight} width="13" height={point.barHeight} rx="6.5" />)}
               <path d={chartPaths.minutes} className="exerciseChartLine is-duration" />
               <path d={chartPaths.calories} className="exerciseChartLine is-intensity" />
               {chartPaths.points.map((point, index) => <circle key={`minute-${weeklyData[index].key}`} className="exerciseChartDot is-duration" cx={point.x} cy={point.minuteY} r="3.5" />)}
