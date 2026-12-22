@@ -3561,43 +3561,18 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: 56px minmax(195px,235px) minmax(0,1fr) 80px;
 }
 .exerciseFormCard .exerciseStepper {
-  display: flex;
-  direction: rtl;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 5px;
+  width: 100%;
   min-height: 34px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.exerciseStepper .exerciseDurationControls {
-  width: 18px;
   display: flex;
-  flex: 0 0 18px;
-  flex-direction: column;
+  direction: ltr;
   align-items: center;
-  justify-content: center;
-  gap: 1px;
-}
-.exerciseEntryCard .exerciseStepper .exerciseDurationControls > button,
-.exerciseEntryCard .exerciseStepper .exerciseDurationControls > button:hover,
-.exerciseEntryCard .exerciseStepper .exerciseDurationControls > button:focus-visible {
-  width: 18px;
-  height: 12px;
-  display: grid;
-  place-items: center;
+  gap: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline: none;
-  color: #4f8d37;
-  background: transparent;
-  box-shadow: none;
-  filter: none;
-  transform: none;
+  border: 1px solid #dfe4e0;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
 }
-.exerciseDurationControls > button svg { width: 13px; height: 13px; stroke-width: 2.5; }
 .exerciseStepper .exerciseDurationValue {
   min-width: 0;
   flex: 1 1 auto;
@@ -3607,9 +3582,8 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   gap: 3px;
   padding: 2px 5px;
-  border: 1px solid #dfe4e0;
-  border-radius: 8px;
-  background: #fff;
+  border: 0;
+  background: transparent;
 }
 .exerciseStepper .exerciseDurationValue > input {
   width: 38px;
@@ -3629,8 +3603,26 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
   white-space: nowrap;
 }
-[data-theme="dark"] .exerciseStepper .exerciseDurationValue { border-color: rgba(235,245,239,.15); background: #202830; }
+.exerciseEntryCard .exerciseStepper > button {
+  width: 28px;
+  height: 30px;
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #45504b;
+  background: transparent;
+}
+.exerciseEntryCard .exerciseStepper > button:first-child { border-right: 1px solid #dfe4e0; }
+.exerciseEntryCard .exerciseStepper > button:last-child { border-left: 1px solid #dfe4e0; }
+.exerciseEntryCard .exerciseStepper > button svg { width: 14px; height: 14px; }
+[data-theme="dark"] .exerciseFormCard .exerciseStepper { border-color: rgba(235,245,239,.15); background: #202830; }
 [data-theme="dark"] .exerciseStepper .exerciseDurationValue > input { color: #f0f3ef; }
+[data-theme="dark"] .exerciseEntryCard .exerciseStepper > button { color: #f0f3ef; background: #202830; }
+[data-theme="dark"] .exerciseEntryCard .exerciseStepper > button:first-child { border-right-color: rgba(235,245,239,.15); }
+[data-theme="dark"] .exerciseEntryCard .exerciseStepper > button:last-child { border-left-color: rgba(235,245,239,.15); }
 .exerciseDateTimeTrigger { direction: rtl; }
 .exerciseDateTimeIcons svg { stroke-width: 2.8; }
 @media (max-width: 700px) {
@@ -3643,5 +3635,30 @@ a { color: inherit; text-decoration: none; }
   text-align: right;
 }
 .exerciseFormCard textarea { resize: none; }
+.exerciseChartHeading {
+  display: flex;
+  direction: rtl;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.exerciseWeeklyDurationBadge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  direction: ltr;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid #dfe4e0;
+  border-radius: 9px;
+  color: #4d5752;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.exerciseWeeklyDurationBadge svg { width: 13px; height: 13px; color: #6d7772; }
 .exerciseChartLegend > span > svg { width: 12px; height: 14px; flex: 0 0 12px; color: #ed8845; }
 .exerciseChartDays { font-size: 11px; font-weight: 800; }
+[data-theme="dark"] .exerciseWeeklyDurationBadge { border-color: rgba(235,245,239,.15); color: #e1e9e3; background: #202830; }
+[data-theme="dark"] .exerciseWeeklyDurationBadge svg { color: #d4ddd7; }
