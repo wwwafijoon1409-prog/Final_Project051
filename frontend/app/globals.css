@@ -3293,19 +3293,19 @@ a { color: inherit; text-decoration: none; }
 /* Exercise page — match the supplied activity-dashboard reference. */
 .exercise-topbar-greeting { color: #202a2d; font-size: 22px; font-weight: 800; line-height: 1.25; }
 .exercisePageReference { max-width: 1240px; padding: 0 22px 24px; color: #242b2d; }
-.exerciseHeroReference { min-height: 116px; display: grid; direction: ltr; grid-template-columns: 80px minmax(195px,235px) minmax(0,1fr) 56px; align-items: center; gap: 22px; margin-bottom: 17px; padding: 17px 25px; border: 0; border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); }
+.exerciseHeroReference { min-height: 116px; display: grid; direction: ltr; grid-template-areas: "ring weekly activity icon"; grid-template-columns: 56px minmax(195px,235px) minmax(0,1fr) 80px; align-items: center; gap: 22px; margin-bottom: 17px; padding: 17px 25px; border: 0; border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); }
 .exerciseHeroReference .exerciseHeroIntro { display: contents; }
-.exerciseHeroReference .exerciseHeroIcon { order: 0; width: 80px; height: 80px; flex: 0 0 80px; border: 0; border-radius: 0; color: #556447; background: transparent; }
+.exerciseHeroReference .exerciseHeroIcon { grid-area: icon; order: 0; width: 80px; height: 80px; flex: 0 0 80px; border: 0; border-radius: 0; color: #556447; background: transparent; }
 .exerciseHeroReference .exerciseHeroIcon svg { width: 68px; height: 68px; stroke-width: 1.4; }
 .exerciseHeroReference .exerciseHeroIcon img { display: block; width: 80px; height: 80px; object-fit: contain; }
-.exerciseHeroText { min-width: 0; }
+.exerciseHeroText { grid-area: activity; min-width: 0; }
 .exerciseHeroReference h1 { color: #222a27; font-size: 20px; }
 .exerciseHeroReference p { margin-top: 6px; color: #5f6b62; font-size: 12px; font-weight: 600; }
 .exerciseWeeklyGoal { display: flex; align-items: center; gap: 15px; flex: 0 0 auto; }
-.exerciseWeeklyGoalCopy { display: grid; gap: 4px; text-align: right; }
+.exerciseWeeklyGoalCopy { grid-area: weekly; display: grid; gap: 4px; text-align: right; }
 .exerciseWeeklyGoalCopy span { color: #66745c; font-size: 12px; font-weight: 700; }
 .exerciseWeeklyGoalCopy strong { color: #283222; font-size: 16px; font-weight: 900; }
-.exerciseGoalRing { --goal-progress: 0%; width: 56px; height: 56px; display: grid; place-items: center; flex: 0 0 56px; border-radius: 50%; background: conic-gradient(#5b9b35 var(--goal-progress),rgba(75,128,53,.14) 0); position: relative; }
+.exerciseGoalRing { grid-area: ring; --goal-progress: 0%; width: 56px; height: 56px; display: grid; place-items: center; flex: 0 0 56px; border-radius: 50%; background: conic-gradient(#5b9b35 var(--goal-progress),rgba(75,128,53,.14) 0); position: relative; }
 .exerciseGoalRing::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #e6f1d4; }
 .exerciseGoalRing span { position: relative; color: #467f2d; font-size: 12px; font-weight: 900; }
 .exerciseStatsReference { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 0 0 17px; }
@@ -3411,7 +3411,7 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 700px) {
   .exercisePageReference { padding: 0 14px 22px; }
-  .exerciseHeroReference { min-height: 0; display: grid; grid-template-columns: 48px minmax(0,1fr) 46px; grid-template-areas: "icon activity activity" "weekly weekly ring"; align-items: center; gap: 10px; padding: 14px; }
+  .exerciseHeroReference { min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) 48px; grid-template-areas: "activity icon" "ring weekly"; align-items: center; gap: 10px; padding: 14px; }
   .exerciseHeroReference .exerciseHeroIcon { grid-area: icon; width: 48px; height: 48px; flex-basis: 48px; }
   .exerciseHeroText { grid-area: activity; }
   .exerciseWeeklyGoalCopy { grid-area: weekly; }

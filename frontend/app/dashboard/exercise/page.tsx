@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 const API_URL = "/auth-api";
 const WEEKDAY_NAMES = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+const DEFAULT_WEIGHT_KG = 70;
 
 const activityTypes = [
   { label: "پیاده‌روی", icon: "walk" },
@@ -16,6 +17,15 @@ const activityTypes = [
 ] as const;
 
 type ActivityType = (typeof activityTypes)[number]["label"];
+const ACTIVITY_MET: Record<ActivityType, number> = {
+  "پیاده‌روی": 3.5,
+  "تمرین قدرتی": 5.8,
+  "دویدن": 8.3,
+  "دوچرخه‌سواری": 7.5,
+  "یوگا": 3,
+};
+
+type BodyMeasurement = { weight_kg: number | string; measured_at: string };
 type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "trash" | "check" | "minus" | "plus";
 
 type ExerciseLog = {
@@ -54,6 +64,25 @@ function getLocalDateKey(value: Date) {
 
 function getTodayKey() {
   return getLocalDateKey(new Date());
+}
+
+function estimateCalories(activityName: ActivityType, durationMinutes: number, weightKg: number) {
+  return Math.round((ACTIVITY_MET[activityName] * 3.5 * weightKg * durationMinutes) / 200);
+}
+
+async function fetchLatestWeight(token: string): Promise<number | null> {
+  try {
+    const response = await fetch(`${API_URL}/body-measurements`, {
+      headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+    });
+    const result = (await response.json()) as { success?: boolean; data?: BodyMeasurement[] };
+    if (!response.ok || !result.success || !Array.isArray(result.data)) return null;
+    const latest = [...result.data].sort((a, b) => Date.parse(b.measured_at) - Date.parse(a.measured_at))[0];
+    const weight = Number(latest?.weight_kg);
+    return Number.isFinite(weight) && weight > 0 ? weight : null;
+  } catch {
+    return null;
+  }
 }
 
 function getIconForActivity(activityName: string): ExerciseIconName {
@@ -113,7 +142,7 @@ export default function ExercisePage() {
   const [logs, setLogs] = useState<ExerciseLog[]>([]);
   const [activityName, setActivityName] = useState<ActivityType>("تمرین قدرتی");
   const [duration, setDuration] = useState("");
-  const [calories, setCalories] = useState("");
+  const [weightKg, setWeightKg] = useState(DEFAULT_WEIGHT_KG);
   const [performedAt, setPerformedAt] = useState("");
   const [todayKey, setTodayKey] = useState("");
   const [notes, setNotes] = useState("");
@@ -144,6 +173,9 @@ export default function ExercisePage() {
       router.replace("/auth/login");
       return;
     }
+    void fetchLatestWeight(token).then((latestWeight) => {
+      if (latestWeight !== null) setWeightKg(latestWeight);
+    });
     // Loading remote data is the effect's synchronization with the API.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchLogs(token)
@@ -166,6 +198,12 @@ export default function ExercisePage() {
       calories: todayLogs.reduce((sum, log) => sum + Number(log.calories_burned || 0), 0),
     };
   }, [logs, todayKey]);
+
+  const estimatedCalories = useMemo(() => {
+    const minutes = Number(duration);
+    if (!Number.isFinite(minutes) || minutes <= 0) return null;
+    return estimateCalories(activityName, minutes, weightKg);
+  }, [activityName, duration, weightKg]);
 
   const weeklyData = useMemo(() => {
     const today = new Date(`${todayKey || "2000-01-01"}T12:00:00`);
@@ -217,7 +255,6 @@ export default function ExercisePage() {
   function resetForm() {
     setActivityName("تمرین قدرتی");
     setDuration("");
-    setCalories("");
     setNotes("");
     setPerformedAt(getLocalDateTimeInput());
     setEditingId(null);
@@ -245,7 +282,7 @@ export default function ExercisePage() {
         body: JSON.stringify({
           activity_name: activityName.trim(),
           duration_minutes: Number(duration),
-          calories_burned: calories === "" ? null : Number(calories),
+          calories_burned: estimateCalories(activityName, Number(duration), weightKg),
           performed_at: performedAt,
           notes: notes.trim() || null,
         }),
@@ -273,7 +310,6 @@ export default function ExercisePage() {
     const matchingActivity = activityTypes.find((type) => type.label === log.activity_name)?.label;
     setActivityName(matchingActivity || "تمرین قدرتی");
     setDuration(String(log.duration_minutes));
-    setCalories(log.calories_burned === null ? "" : String(log.calories_burned));
     setPerformedAt(getLocalDateTimeInput(new Date(log.performed_at)));
     setNotes(log.notes || "");
     setEditingId(log.id);
@@ -418,7 +454,7 @@ export default function ExercisePage() {
                 </span>
               </label>
               <label className="exerciseFieldLabel">کالری مصرف‌شده (کیلوکالری)
-                <input type="number" inputMode="numeric" min="0" max="5000" value={calories} onChange={(event) => setCalories(event.target.value)} placeholder="۳۲۰" />
+                <input type="text" value={estimatedCalories === null ? "" : numberFormat.format(estimatedCalories)} placeholder="پس از انتخاب ورزش و زمان" readOnly title="محاسبه خودکار بر اساس نوع فعالیت، مدت تمرین و آخرین وزن ثبت‌شده" aria-live="polite" />
               </label>
             </div>
 
