@@ -310,21 +310,17 @@ export default function ExercisePage() {
   return (
     <main className="exercisePage exercisePageReference" dir="rtl">
       <section className="exerciseHero exerciseHeroReference">
-        <div className="exerciseWeeklyGoal" dir="ltr">
-          <div className="exerciseWeeklyGoalCopy" dir="rtl">
-            <span>هدف هفتگی</span>
-            <strong>{numberFormat.format(Math.min(weeklySummary.sessions, 5))} از ۵ جلسه تمرین</strong>
-          </div>
-          <div className="exerciseGoalRing" style={{ "--goal-progress": `${weeklyProgress}%` } as React.CSSProperties} aria-label={`${numberFormat.format(weeklyProgress)} درصد از هدف هفتگی`}>
-            <span>{numberFormat.format(weeklyProgress)}٪</span>
-          </div>
+        <div className="exerciseHeroIcon" aria-hidden="true"><Image src="/exercise-dumbbell-reference.png" alt="" width={190} height={190} priority /></div>
+        <div className="exerciseWeeklyGoalCopy" dir="rtl">
+          <span>هدف هفتگی</span>
+          <strong>{numberFormat.format(Math.min(weeklySummary.sessions, 5))} از ۵ جلسه تمرین</strong>
         </div>
-        <div className="exerciseHeroIntro" dir="ltr">
-          <div className="exerciseHeroIcon" aria-hidden="true"><Image src="/exercise-dumbbell-reference.png" alt="" width={190} height={190} priority /></div>
-          <div className="exerciseHeroText" dir="rtl">
-            <h1>تمرین و فعالیت بدنی روزانه</h1>
-            <p>ثبت منظم فعالیت‌ها به بهبود سوخت‌وساز و دستیابی سریع‌تر به اهداف سلامتی کمک می‌کند.</p>
-          </div>
+        <div className="exerciseHeroText" dir="rtl">
+          <h1>تمرین و فعالیت بدنی روزانه</h1>
+          <p>ثبت منظم فعالیت‌ها به بهبود سوخت‌وساز و دستیابی سریع‌تر به اهداف سلامتی کمک می‌کند.</p>
+        </div>
+        <div className="exerciseGoalRing" style={{ "--goal-progress": `${weeklyProgress}%` } as React.CSSProperties} aria-label={`${numberFormat.format(weeklyProgress)} درصد از هدف هفتگی`}>
+          <span>{numberFormat.format(weeklyProgress)}٪</span>
         </div>
       </section>
 

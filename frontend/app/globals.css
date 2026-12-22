@@ -3293,8 +3293,8 @@ a { color: inherit; text-decoration: none; }
 /* Exercise page — match the supplied activity-dashboard reference. */
 .exercise-topbar-greeting { color: #202a2d; font-size: 22px; font-weight: 800; line-height: 1.25; }
 .exercisePageReference { max-width: 1240px; padding: 0 22px 24px; color: #242b2d; }
-.exerciseHeroReference { min-height: 116px; flex-direction: row-reverse; justify-content: space-between; gap: 22px; margin-bottom: 17px; padding: 17px 25px; border: 0; border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); }
-.exerciseHeroReference .exerciseHeroIntro { display: flex; align-items: center; gap: 22px; flex: 1 1 auto; }
+.exerciseHeroReference { min-height: 116px; display: grid; direction: ltr; grid-template-columns: 80px minmax(195px,235px) minmax(0,1fr) 56px; align-items: center; gap: 22px; margin-bottom: 17px; padding: 17px 25px; border: 0; border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); }
+.exerciseHeroReference .exerciseHeroIntro { display: contents; }
 .exerciseHeroReference .exerciseHeroIcon { order: 0; width: 80px; height: 80px; flex: 0 0 80px; border: 0; border-radius: 0; color: #556447; background: transparent; }
 .exerciseHeroReference .exerciseHeroIcon svg { width: 68px; height: 68px; stroke-width: 1.4; }
 .exerciseHeroReference .exerciseHeroIcon img { display: block; width: 80px; height: 80px; object-fit: contain; }
@@ -3411,10 +3411,11 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 700px) {
   .exercisePageReference { padding: 0 14px 22px; }
-  .exerciseHeroReference { min-height: 0; flex-direction: column-reverse; align-items: stretch; gap: 12px; padding: 14px; }
-  .exerciseWeeklyGoal { justify-content: flex-start; }
-  .exerciseGoalRing { width: 46px; height: 46px; flex-basis: 46px; }
-  .exerciseHeroReference .exerciseHeroIcon { width: 48px; height: 48px; flex-basis: 48px; }
+  .exerciseHeroReference { min-height: 0; display: grid; grid-template-columns: 48px minmax(0,1fr) 46px; grid-template-areas: "icon activity activity" "weekly weekly ring"; align-items: center; gap: 10px; padding: 14px; }
+  .exerciseHeroReference .exerciseHeroIcon { grid-area: icon; width: 48px; height: 48px; flex-basis: 48px; }
+  .exerciseHeroText { grid-area: activity; }
+  .exerciseWeeklyGoalCopy { grid-area: weekly; }
+  .exerciseGoalRing { grid-area: ring; width: 46px; height: 46px; flex-basis: 46px; }
   .exerciseHeroReference .exerciseHeroIcon svg { width: 44px; height: 44px; }
   .exerciseHeroReference .exerciseHeroIcon img { width: 48px; height: 48px; }
   .exerciseHeroReference h1 { font-size: 17px; }
