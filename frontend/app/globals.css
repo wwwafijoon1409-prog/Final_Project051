@@ -3562,12 +3562,42 @@ a { color: inherit; text-decoration: none; }
 }
 .exerciseFormCard .exerciseStepper {
   display: flex;
-  direction: ltr;
+  direction: rtl;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 5px;
   min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
+.exerciseStepper .exerciseDurationControls {
+  width: 18px;
+  display: flex;
+  flex: 0 0 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.exerciseEntryCard .exerciseStepper .exerciseDurationControls > button,
+.exerciseEntryCard .exerciseStepper .exerciseDurationControls > button:hover,
+.exerciseEntryCard .exerciseStepper .exerciseDurationControls > button:focus-visible {
+  width: 18px;
+  height: 12px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: #4f8d37;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+.exerciseDurationControls > button svg { width: 13px; height: 13px; stroke-width: 2.5; }
 .exerciseStepper .exerciseDurationValue {
   min-width: 0;
   flex: 1 1 auto;
@@ -3576,6 +3606,10 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: center;
   gap: 3px;
+  padding: 2px 5px;
+  border: 1px solid #dfe4e0;
+  border-radius: 8px;
+  background: #fff;
 }
 .exerciseStepper .exerciseDurationValue > input {
   width: 38px;
@@ -3595,19 +3629,8 @@ a { color: inherit; text-decoration: none; }
   font-weight: 800;
   white-space: nowrap;
 }
-.exerciseEntryCard .exerciseStepper > button {
-  width: 22px;
-  height: 24px;
-  flex: 0 0 22px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid #4cffcb;
-  border-radius: 5px;
-  color: #45504b;
-  background: #fff;
-}
-.exerciseEntryCard .exerciseStepper > button svg { width: 14px; height: 14px; }
+[data-theme="dark"] .exerciseStepper .exerciseDurationValue { border-color: rgba(235,245,239,.15); background: #202830; }
+[data-theme="dark"] .exerciseStepper .exerciseDurationValue > input { color: #f0f3ef; }
 .exerciseDateTimeTrigger { direction: rtl; }
 .exerciseDateTimeIcons svg { stroke-width: 2.8; }
 @media (max-width: 700px) {
@@ -3620,3 +3643,6 @@ a { color: inherit; text-decoration: none; }
   text-align: right;
 }
 .exerciseFormCard textarea { resize: none; }
+.exerciseChartLegend > span:first-child { justify-self: end; }
+.exerciseChartLegend > span > svg { width: 12px; height: 12px; flex: 0 0 12px; color: #ed8845; stroke-width: 2.2; }
+.exerciseChartDays { font-weight: 800; }
