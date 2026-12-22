@@ -180,7 +180,7 @@ function ExerciseIcon({ name }: { name: ExerciseIconName }) {
     case "timer":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6m-3 0v3" /></svg>;
     case "flame":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M13 2c1 5-4 6-3 10 1-1 2-2 2-3 4 2 6 5 5 9a6 6 0 0 1-12 0c0-4 3-6 3-10 2 1 3 2 3 4 2-3 3-6 2-10Z" /></svg>;
+      return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13 2c1 5-4 6-3 10 1-1 2-2 2-3 4 2 6 5 5 9a6 6 0 0 1-12 0c0-4 3-6 3-10 2 1 3 2 3 4 2-3 3-6 2-10Z" /></svg>;
     case "chart":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M3 3v18h18M7 14l4-4 3 2 6-7" /><path d="M17 5h3v3" /></svg>;
     case "calendar":
