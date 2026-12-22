@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const API_URL = "/auth-api";
@@ -319,7 +320,7 @@ export default function ExercisePage() {
           </div>
         </div>
         <div className="exerciseHeroIntro" dir="ltr">
-          <div className="exerciseHeroIcon" aria-hidden="true"><ExerciseIcon name="strength" /></div>
+          <div className="exerciseHeroIcon" aria-hidden="true"><Image src="/exercise-dumbbell-reference.png" alt="" width={190} height={190} priority /></div>
           <div className="exerciseHeroText" dir="rtl">
             <h1>تمرین و فعالیت بدنی روزانه</h1>
             <p>ثبت منظم فعالیت‌ها به بهبود سوخت‌وساز و دستیابی سریع‌تر به اهداف سلامتی کمک می‌کند.</p>
