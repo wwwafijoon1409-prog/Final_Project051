@@ -26,7 +26,7 @@ const ACTIVITY_MET: Record<ActivityType, number> = {
 };
 
 type BodyMeasurement = { weight_kg: number | string; measured_at: string };
-type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "trash" | "check" | "minus" | "plus" | "arrow-up" | "arrow-down";
+type ExerciseIconName = "strength" | "walk" | "run" | "bike" | "yoga" | "timer" | "flame" | "chart" | "calendar" | "clock" | "edit" | "pencil" | "trash" | "check" | "minus" | "plus";
 
 type ExerciseLog = {
   id: number;
@@ -189,6 +189,8 @@ function ExerciseIcon({ name }: { name: ExerciseIconName }) {
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
     case "edit":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z" /><path d="m13.8 6.7 3.5 3.5" /></svg>;
+    case "pencil":
+      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m4 17 11.8-11.8 3 3L7 20H4v-3Z" /><path d="M3 22h18" /></svg>;
     case "trash":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M4 7h16m-10-3h4m-7 3 1 13h8l1-13m-6 3v7m3-7v7" /></svg>;
     case "check":
@@ -197,10 +199,6 @@ function ExerciseIcon({ name }: { name: ExerciseIconName }) {
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M5 12h14" /></svg>;
     case "plus":
       return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="M12 5v14M5 12h14" /></svg>;
-    case "arrow-up":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m6 14 6-6 6 6" /></svg>;
-    case "arrow-down":
-      return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><path d="m6 10 6 6 6-6" /></svg>;
   }
 }
 
@@ -514,14 +512,14 @@ export default function ExercisePage() {
         </section>
 
         <section className="exerciseCard exerciseChartCard exerciseReferenceCard" aria-labelledby="exercise-chart-title">
-          <div className="exerciseChartHeading">
-            <div><h2 id="exercise-chart-title">روند فعالیت هفتگی</h2><p className="exerciseCardHint">مدت و نوع فعالیت‌های ثبت‌شده</p></div>
+          <div className="exerciseChartHeading"><div><h2 id="exercise-chart-title">روند فعالیت هفتگی</h2><p className="exerciseCardHint">مدت و نوع فعالیت‌های ثبت‌شده</p></div></div>
+          <div className="exerciseChartMeta">
             <span className="exerciseWeeklyDurationBadge" aria-label={`${numberFormat.format(weeklySummary.minutes)} دقیقه در این هفته`}>
-              <ExerciseIcon name="edit" />
-              <span dir="rtl">دقیقه {numberFormat.format(weeklySummary.minutes)}</span>
+              <ExerciseIcon name="pencil" />
+              <span dir="rtl">{numberFormat.format(weeklySummary.minutes)} دقیقه</span>
             </span>
+            <div className="exerciseChartLegend"><span><i className="is-duration" />مدت تمرین امروز</span><span><ExerciseIcon name="flame" />تمرین قدرتی و هوازی</span></div>
           </div>
-          <div className="exerciseChartLegend"><span><i className="is-duration" />مدت تمرین امروز</span><span><ExerciseIcon name="flame" />تمرین قدرتی و هوازی</span></div>
           <div className="exerciseChartPlot">
             <svg viewBox="0 0 320 205" role="img" aria-label="نمودار روند فعالیت هفت روز گذشته">
               {[42, 78, 114, 150, 184].map((y) => <line key={y} x1="9" x2="310" y1={y} y2={y} className="exerciseChartGrid" />)}
@@ -555,10 +553,6 @@ export default function ExercisePage() {
                 <span className="exerciseStepper">
                   <button className="exerciseDurationStepButton" type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="minus" /></button>
                   <span className="exerciseDurationValue">
-                    <span className="exerciseDurationControls">
-                      <button type="button" aria-label="افزایش مدت تمرین" onClick={() => setDuration((value) => String(Math.min(1440, Number(value || 0) + 5)))}><ExerciseIcon name="arrow-up" /></button>
-                      <button type="button" aria-label="کاهش مدت تمرین" onClick={() => setDuration((value) => String(Math.max(1, Number(value || 0) - 5)))}><ExerciseIcon name="arrow-down" /></button>
-                    </span>
                     <input type="number" inputMode="numeric" min="1" max="1440" value={duration} onChange={(event) => setDuration(event.target.value)} placeholder="۴۵" required />
                     <span>دقیقه</span>
                   </span>
