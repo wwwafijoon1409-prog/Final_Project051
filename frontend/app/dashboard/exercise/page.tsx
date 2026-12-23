@@ -567,7 +567,7 @@ export default function ExercisePage() {
           <div><span>مدت تمرین امروز</span><strong>{numberFormat.format(todaySummary.minutes)} <small>دقیقه</small></strong><p>تمرین قدرتی و هوازی</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-45 12 12)" fill="currentColor"><rect x="9.5" y="4" width="5" height="16" rx="1.4"/><rect x="6" y="5" width="3" height="14" rx="1"/><rect x="15" y="5" width="3" height="14" rx="1"/><rect x="3.5" y="7.5" width="2.2" height="9" rx=".8"/><rect x="18.3" y="7.5" width="2.2" height="9" rx=".8"/></g></svg></span>
+          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><Image src="/exercise-metric-dumbbell.png" alt="" width={27} height={27} /></span>
           <div><span>جلسه‌های امروز</span><strong>{numberFormat.format(todaySummary.sessions)} <small>جلسه</small></strong><p>ثبت‌شده برای امروز</p></div>
         </article>
       </section>
