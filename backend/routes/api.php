@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\DailySummaryController;
 use App\Http\Controllers\Api\DailyGoalController;
 use App\Http\Controllers\Api\BodyMeasurementController;
 use App\Http\Controllers\Api\ExerciseLogController;
+use App\Http\Controllers\Api\FoodImageAnalysisController;
 
 
 // ========================================
@@ -48,6 +49,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']);
 
+
+    // تحلیل تصویر بشقاب غذا
+    Route::post('/food-image-analysis', [FoodImageAnalysisController::class, 'store']);
 
     // مدیریت وعده‌های غذایی
     Route::get('/meals', [MealLogController::class, 'index']);

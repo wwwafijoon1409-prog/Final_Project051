@@ -3891,3 +3891,89 @@ a { color: inherit; text-decoration: none; }
   .exerciseLogItemReference .exerciseLogMark img { width: 32px; height: 32px; }
   .exerciseLogItemReference .exerciseHistoryBikeImage { width: 28px; height: 28px; }
 }
+
+/* Food plate analysis page */
+.plateAnalysisPage { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 22px 26px; color: #263039; }
+.plateAnalysisHero { min-height: 118px; display: flex; align-items: center; gap: 18px; margin-bottom: 17px; padding: 18px 24px; border: 1px solid rgba(67,255,211,.45); border-radius: 17px; background: linear-gradient(105deg,#d2eee3 0%,#eaf4c9 100%); }
+.plateAnalysisHeroIcon { width: 62px; height: 62px; flex: 0 0 62px; display: grid; place-items: center; border-radius: 16px; color: #4d8a47; background: rgba(255,255,255,.65); }
+.plateAnalysisHeroIcon svg { width: 43px; height: 43px; }
+.plateAnalysisEyebrow { display: block; margin-bottom: 4px; color: #508343; font-size: 11px; font-weight: 800; }
+.plateAnalysisHero h1 { margin: 0; color: #222b28; font-size: 21px; font-weight: 900; }
+.plateAnalysisHero p { margin: 6px 0 0; color: #5f6b62; font-size: 12px; font-weight: 600; }
+.plateAnalysisLayout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; gap: 16px; }
+.plateAnalysisCard { min-width: 0; min-height: 390px; padding: 18px; border: 1px solid #e3e8e3; border-radius: 16px; background: #fff; box-shadow: 0 3px 12px rgba(37,44,54,.035); }
+.plateAnalysisCardHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+.plateAnalysisCardHeading h2 { margin: 0; color: #252f2b; font-size: 16px; font-weight: 850; }
+.plateAnalysisCardHeading p { margin: 5px 0 0; color: #7c8781; font-size: 11px; font-weight: 600; }
+.plateAnalysisBadge { flex: 0 0 auto; padding: 5px 8px; border-radius: 99px; color: #5e7e50; background: #f0f6e9; font-size: 9px; font-weight: 800; }
+.plateUploadZone { min-height: 238px; display: grid; place-items: center; overflow: hidden; border: 1px dashed #a9c79a; border-radius: 13px; background: #fbfdf9; transition: border-color .15s ease, background .15s ease; }
+.plateUploadZone.is-dragging { border-color: #4f9b43; background: #f0f8e9; }
+.plateUploadPrompt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; color: #546158; text-align: center; }
+.plateUploadGlyph { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 3px; border-radius: 12px; color: #558f48; background: #edf6e8; }
+.plateUploadGlyph svg { width: 23px; height: 23px; }
+.plateUploadPrompt strong { color: #354139; font-size: 12px; font-weight: 800; }
+.plateUploadPrompt > span:not(.plateUploadGlyph) { font-size: 10px; }
+.plateUploadPrompt small { color: #8b958e; font-size: 9px; }
+.plateUploadPrompt button, .platePreviewActions button { min-height: 31px; padding: 0 13px; border: 1px solid #c9dfbd; border-radius: 8px; color: #4a7b3b; background: #f6fbf2; font: inherit; font-size: 10px; font-weight: 800; }
+.plateUploadPrompt button { margin-top: 4px; }
+.plateUploadZone.has-preview { display: block; border-style: solid; border-color: #e4e9e3; background: #f8faf7; }
+.plateUploadPreview { display: block; width: 100%; max-height: 270px; object-fit: contain; background: #f5f7f4; }
+.platePreviewActions { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; color: #737e76; font-size: 10px; }
+.platePreviewActions > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plateFileInput { display: none; }
+.plateAnalyzeButton { width: 100%; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; border: 0; border-radius: 9px; color: #fff; background: linear-gradient(100deg,#579b32,#448c2d); font: inherit; font-size: 11px; font-weight: 850; box-shadow: 0 3px 8px rgba(77,142,55,.16); }
+.plateAnalyzeButton:disabled { cursor: not-allowed; opacity: .55; }
+.plateSpinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: plate-spin .7s linear infinite; }
+@keyframes plate-spin { to { transform: rotate(360deg); } }
+.plateAnalysisPrivacy { margin: 10px 2px 0; color: #8a948d; font-size: 9px; line-height: 1.8; }
+.plateAnalysisNotice { margin: 0 0 12px; padding: 10px 13px; border: 1px solid #e6c3bd; border-radius: 10px; color: #914f48; background: #fff4f2; font-size: 11px; font-weight: 700; }
+.plateEmptyResult { min-height: 285px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; color: #78847c; text-align: center; }
+.plateEmptyResult > span { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%; color: #628851; background: #f0f6e8; font-size: 25px; }
+.plateEmptyResult strong { color: #47534b; font-size: 12px; font-weight: 800; }
+.plateEmptyResult p { max-width: 280px; margin: 0; font-size: 10px; line-height: 1.8; }
+.plateResultFoodName { display: grid; gap: 4px; margin-bottom: 12px; padding: 11px 12px; border-radius: 10px; background: #f5f8f1; }
+.plateResultFoodName span { color: #818b83; font-size: 10px; font-weight: 700; }
+.plateResultFoodName strong { color: #3d5637; font-size: 14px; font-weight: 850; }
+.plateNutritionGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.plateNutritionGrid article { min-height: 83px; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 9px; border: 1px solid #ebeee9; border-radius: 10px; background: #fcfdfb; }
+.plateNutritionGrid article span { color: #79847c; font-size: 9px; font-weight: 700; }
+.plateNutritionGrid article strong { color: #528a42; font-size: 17px; font-weight: 900; }
+.plateNutritionGrid article small { color: #929b94; font-size: 8px; }
+.plateResultDescription { margin: 11px 2px 0; color: #68746b; font-size: 10px; line-height: 1.9; }
+[data-theme="dark"] .plateAnalysisPage { color: #eef3ef; }
+[data-theme="dark"] .plateAnalysisHero { border-color: rgba(67,255,211,.28); background: linear-gradient(105deg,#263b3a,#354033); }
+[data-theme="dark"] .plateAnalysisHeroIcon { color: #a8d18d; background: rgba(255,255,255,.08); }
+[data-theme="dark"] .plateAnalysisEyebrow { color: #b9d89a; }
+[data-theme="dark"] .plateAnalysisHero h1, [data-theme="dark"] .plateAnalysisCardHeading h2 { color: #f0f3ef; }
+[data-theme="dark"] .plateAnalysisHero p, [data-theme="dark"] .plateAnalysisCardHeading p { color: #d4ddd7; }
+[data-theme="dark"] .plateAnalysisCard { border-color: rgba(235,245,239,.1); background: #252e36; }
+[data-theme="dark"] .plateAnalysisBadge { color: #c1d9a7; background: #354532; }
+[data-theme="dark"] .plateUploadZone { border-color: #657c5b; background: #202830; }
+[data-theme="dark"] .plateUploadZone.is-dragging { border-color: #84c56e; background: #293a30; }
+[data-theme="dark"] .plateUploadGlyph, [data-theme="dark"] .plateEmptyResult > span { color: #b5d799; background: #354532; }
+[data-theme="dark"] .plateUploadPrompt, [data-theme="dark"] .platePreviewActions { color: #c7d0ca; }
+[data-theme="dark"] .plateUploadPrompt strong, [data-theme="dark"] .plateEmptyResult strong { color: #eff3ef; }
+[data-theme="dark"] .plateUploadPrompt small, [data-theme="dark"] .plateAnalysisPrivacy, [data-theme="dark"] .plateAnalysisCardHeading p { color: #aeb9b1; }
+[data-theme="dark"] .plateUploadPrompt button, [data-theme="dark"] .platePreviewActions button { border-color: rgba(235,245,239,.14); color: #d5f0c6; background: #303a42; }
+[data-theme="dark"] .plateUploadZone.has-preview, [data-theme="dark"] .plateUploadPreview { border-color: rgba(235,245,239,.12); background: #202830; }
+[data-theme="dark"] .plateResultFoodName { background: #202830; }
+[data-theme="dark"] .plateResultFoodName span { color: #afb9b1; }
+[data-theme="dark"] .plateResultFoodName strong, [data-theme="dark"] .plateNutritionGrid article strong { color: #b6d89c; }
+[data-theme="dark"] .plateNutritionGrid article { border-color: rgba(235,245,239,.1); background: #202830; }
+[data-theme="dark"] .plateNutritionGrid article span, [data-theme="dark"] .plateResultDescription, [data-theme="dark"] .plateNutritionGrid article small, [data-theme="dark"] .plateEmptyResult { color: #c4cec7; }
+@media (max-width: 800px) {
+  .plateAnalysisLayout { grid-template-columns: 1fr; }
+  .plateAnalysisCard { min-height: auto; }
+  .plateEmptyResult { min-height: 200px; }
+}
+@media (max-width: 520px) {
+  .plateAnalysisPage { padding: 0 14px 22px; }
+  .plateAnalysisHero { min-height: 0; align-items: flex-start; gap: 12px; padding: 14px; }
+  .plateAnalysisHeroIcon { width: 46px; height: 46px; flex-basis: 46px; border-radius: 12px; }
+  .plateAnalysisHeroIcon svg { width: 32px; height: 32px; }
+  .plateAnalysisHero h1 { font-size: 17px; }
+  .plateAnalysisHero p { font-size: 10px; line-height: 1.8; }
+  .plateAnalysisCard { padding: 13px; }
+  .plateAnalysisCardHeading { flex-direction: column; }
+  .plateNutritionGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

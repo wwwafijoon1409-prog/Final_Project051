@@ -13,6 +13,7 @@ const links = [
   { href: "/dashboard/meals/history", label: "تاریخچه وعده‌ها", icon: "activity" },
   { href: "/dashboard/goals", label: "اهداف تغذیه", icon: "dumbbell" },
   { href: "/dashboard/exercise", label: "ورزش", icon: "exercise" },
+  { href: "/dashboard/plate-analysis", label: "تحلیل بشقاب غذا", icon: "plate" },
   { href: "/dashboard/weight", label: "وزن و اندازه‌گیری", icon: "messages" },
   { href: "/dashboard/reports", label: "گزارش‌ها", icon: "activity" },
   { href: "/dashboard/profile", label: "پروفایل من", icon: "hexagon" },
@@ -21,6 +22,9 @@ const links = [
 type SidebarIconName = (typeof links)[number]["icon"];
 
 function SidebarIcon({ name }: { name: SidebarIconName }) {
+  if (name === "plate") {
+    return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M3 5v5m2-5v5m-4-2h4m-2 2v9M21 5c-1.5 1.4-2 3.2-2 5.5h2V5Zm-1 5.5v8.5"/></svg>;
+  }
   if (name !== "home") {
     const iconPath = name === "dumbbell" ? "/sidebar-icons/goals-target-icon-centered.png" : name === "exercise" ? "/sidebar-icons/dumbbell.png" : `/sidebar-icons/${name}.png`;
     return <Image src={iconPath} alt="" width={40} height={40} className="sidebar-reference-icon" />;
