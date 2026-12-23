@@ -559,7 +559,7 @@ export default function ExercisePage() {
           <div><span>میانگین هفتگی</span><strong>{numberFormat.format(weeklySummary.minutes)} <small>دقیقه</small></strong><p>{numberFormat.format(weeklySummary.sessions)} جلسه در هفتهٔ اخیر</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 2.8c.8 2.4.6 3.9-.5 5.2-.4-1.4-1.2-2.6-2.5-3.7.2 2.7-1.1 4.3-2.2 5.7C7.2 11.4 6.5 12.7 6.5 15a5.5 5.5 0 0 0 11 0c0-4.8-2.4-8-4-12.2Z"/><path d="M12.3 12.4c-.3 1.4-1.8 2-1.8 3.7a1.5 1.5 0 0 0 3 0c0-1.3-.5-2.4-1.2-3.7Z"/></svg></span>
+          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.9 2.8-.1 4.4-1.3 5.7-.6-.9-.9-1.8-.9-2.7C7.1 7.8 5 10.7 5 13.7a7 7 0 0 0 14 0c0-4.3-2.5-7.8-7-11.2Z"/><path fill="#fff0e9" d="M12 12.2c-1.2 1.1-2 2.1-2 3.4a2 2 0 0 0 4 0c0-1.2-.8-2.4-2-3.4Z"/></svg></span>
           <div><span>کالری سوزانده‌شده</span><strong>{numberFormat.format(todaySummary.calories)} <small>کیلوکالری</small></strong><p>سوخت‌وساز فعال امروز</p></div>
         </article>
         <article className="exerciseMetric">
@@ -567,7 +567,7 @@ export default function ExercisePage() {
           <div><span>مدت تمرین امروز</span><strong>{numberFormat.format(todaySummary.minutes)} <small>دقیقه</small></strong><p>تمرین قدرتی و هوازی</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M8 5v14M5 8v8M16 5v14M19 8v8M8 12h8"/></svg></span>
+          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="rotate(-45 12 12)" fill="currentColor"><rect x="9.5" y="4" width="5" height="16" rx="1.4"/><rect x="6" y="5" width="3" height="14" rx="1"/><rect x="15" y="5" width="3" height="14" rx="1"/><rect x="3.5" y="7.5" width="2.2" height="9" rx=".8"/><rect x="18.3" y="7.5" width="2.2" height="9" rx=".8"/></g></svg></span>
           <div><span>جلسه‌های امروز</span><strong>{numberFormat.format(todaySummary.sessions)} <small>جلسه</small></strong><p>ثبت‌شده برای امروز</p></div>
         </article>
       </section>
