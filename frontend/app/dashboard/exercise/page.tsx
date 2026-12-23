@@ -311,6 +311,21 @@ export default function ExercisePage() {
     };
   }, [datePickerOpen, calendarMonth, timeOptionsOpen]);
 
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("openCalendar") !== "1") return;
+    const frame = window.requestAnimationFrame(() => {
+      const trigger = datePickerTriggerRef.current;
+      if (trigger) {
+        trigger.scrollIntoView({ behavior: "smooth", block: "center" });
+        trigger.click();
+      }
+      url.searchParams.delete("openCalendar");
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const fetchLogs = useCallback(async (token: string) => {
     const response = await fetch(`${API_URL}/exercise-logs`, {
       headers: { Accept: "application/json", Authorization: `Bearer ${token}` },

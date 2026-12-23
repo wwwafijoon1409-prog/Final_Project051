@@ -3469,13 +3469,13 @@ a { color: inherit; text-decoration: none; }
 .exercise-page-topbar .topbar-heading { gap: 5px; }
 .exercise-page-topbar .exercise-topbar-greeting { color: #171b1d; font-size: 21px; font-weight: 800; }
 .exercise-page-topbar .topbar-title { color: #424b4d; font-size: 12px; font-weight: 600; }
-.exercise-page-topbar .topbar-actions { gap: 10px; }
-.exercise-page-topbar .notification-chip,
-.exercise-page-topbar .notification-chip:hover,
-.exercise-page-topbar .notification-chip:focus-visible,
-.exercise-page-topbar .exerciseTopbarIcon,
-.exercise-page-topbar .exerciseTopbarIcon:hover,
-.exercise-page-topbar .exerciseTopbarIcon:focus-visible {
+.dashboard-topbar .topbar-actions { gap: 10px; }
+.dashboard-shell .dashboard-topbar .notification-chip,
+.dashboard-shell .dashboard-topbar .notification-chip:hover,
+.dashboard-shell .dashboard-topbar .notification-chip:focus-visible,
+.dashboard-shell .dashboard-topbar .exerciseTopbarIcon,
+.dashboard-shell .dashboard-topbar .exerciseTopbarIcon:hover,
+.dashboard-shell .dashboard-topbar .exerciseTopbarIcon:focus-visible {
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
@@ -3490,8 +3490,8 @@ a { color: inherit; text-decoration: none; }
   background: #fff;
   box-shadow: none;
 }
-.exercise-page-topbar .notification-chip svg,
-.exercise-page-topbar .exerciseTopbarIcon svg { width: 21px; height: 21px; }
+.dashboard-topbar .notification-chip svg,
+.dashboard-topbar .exerciseTopbarIcon svg { width: 21px; height: 21px; }
 .exercise-page-topbar .notification-chip i { display: none; }
 .notificationControl { position: relative; z-index: 20; }
 .notificationPanel { position: absolute; top: calc(100% + 9px); right: 0; z-index: 60; width: min(250px, calc(100vw - 28px)); padding: 14px 15px; border: 1px solid #dfe7df; border-radius: 13px; color: #303937; background: #fff; box-shadow: 0 12px 30px rgba(30,45,36,.16); text-align: right; }
@@ -3502,23 +3502,23 @@ a { color: inherit; text-decoration: none; }
 .exerciseNotificationCount { width: 16px; height: 16px; position: absolute; top: -5px; right: -4px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #e8474c; font-size: 9px; font-weight: 800; line-height: 1; }
 .exerciseTopbarAvatar { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; padding: 1px; border: 1px solid #e2e6df; border-radius: 50%; background: #f4f2eb; }
 .exerciseTopbarAvatar img { width: 40px; height: 40px; display: block; object-fit: contain; border-radius: 50%; }
-.exercise-page-topbar .exerciseTopbarAvatar:hover,
-.exercise-page-topbar .exerciseTopbarAvatar:focus-visible { outline: 2px solid #d7e5c8; outline-offset: 2px; }
+.dashboard-topbar .exerciseTopbarAvatar:hover,
+.dashboard-topbar .exerciseTopbarAvatar:focus-visible { outline: 2px solid #d7e5c8; outline-offset: 2px; }
 .exerciseDateTimeField > input { padding-right: 10px; padding-left: 58px; }
 .exerciseDateTimeIcons { right: auto; left: 10px; }
 [data-theme="dark"] .exercise-page-topbar .exercise-topbar-greeting,
 [data-theme="dark"] .exercise-page-topbar .topbar-title { color: #eef3ef; }
-[data-theme="dark"] .exercise-page-topbar .notification-chip,
-[data-theme="dark"] .exercise-page-topbar .exerciseTopbarIcon { border-color: rgba(235,245,239,.14); color: #eef3ef; background: #252e36; }
+[data-theme="dark"] .dashboard-shell .dashboard-topbar .notification-chip,
+[data-theme="dark"] .dashboard-shell .dashboard-topbar .exerciseTopbarIcon { border-color: rgba(235,245,239,.14); color: #eef3ef; background: #252e36; }
 [data-theme="dark"] .exerciseTopbarAvatar { border-color: rgba(235,245,239,.14); background: #252e36; }
 @media (max-width: 700px) {
-  .exercise-page-topbar .notification-chip,
-  .exercise-page-topbar .exerciseTopbarIcon { width: 36px; height: 36px; flex-basis: 36px; }
+  .dashboard-shell .dashboard-topbar .notification-chip,
+  .dashboard-shell .dashboard-topbar .exerciseTopbarIcon { width: 36px; height: 36px; flex-basis: 36px; }
   .exerciseTopbarAvatar { width: 36px; height: 36px; flex-basis: 36px; }
   .exerciseTopbarAvatar img { width: 34px; height: 34px; }
 }
 @media (max-width: 480px) {
-  .exercise-page-topbar .topbar-actions { gap: 5px; }
+  .dashboard-topbar .topbar-actions { gap: 5px; }
   .exercise-page-topbar .exercise-topbar-greeting { font-size: 16px; }
   .exercise-page-topbar .topbar-title { max-width: 180px; font-size: 9px; }
 }
