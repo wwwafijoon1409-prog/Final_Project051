@@ -555,19 +555,19 @@ export default function ExercisePage() {
 
       <section className="exerciseStats exerciseStatsReference" aria-label="خلاصه فعالیت ورزشی">
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-weekly" aria-hidden="true"><Image src="/exercise-metric-weekly.png" alt="" width={60} height={60} /></span>
+          <span className="exerciseMetricIcon is-weekly" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5v15h16"/><path d="m7 15 4-5 3 3 6-7"/></svg></span>
           <div><span>میانگین هفتگی</span><strong>{numberFormat.format(weeklySummary.minutes)} <small>دقیقه</small></strong><p>{numberFormat.format(weeklySummary.sessions)} جلسه در هفتهٔ اخیر</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><Image src="/exercise-metric-calories.png" alt="" width={60} height={60} /></span>
+          <span className="exerciseMetricIcon is-calories" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 2.8c.8 2.4.6 3.9-.5 5.2-.4-1.4-1.2-2.6-2.5-3.7.2 2.7-1.1 4.3-2.2 5.7C7.2 11.4 6.5 12.7 6.5 15a5.5 5.5 0 0 0 11 0c0-4.8-2.4-8-4-12.2Z"/><path d="M12.3 12.4c-.3 1.4-1.8 2-1.8 3.7a1.5 1.5 0 0 0 3 0c0-1.3-.5-2.4-1.2-3.7Z"/></svg></span>
           <div><span>کالری سوزانده‌شده</span><strong>{numberFormat.format(todaySummary.calories)} <small>کیلوکالری</small></strong><p>سوخت‌وساز فعال امروز</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-duration" aria-hidden="true"><Image src="/exercise-metric-duration.png" alt="" width={60} height={60} /></span>
+          <span className="exerciseMetricIcon is-duration" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="14" r="7.5"/><path d="M12 10v4l2.6 1.5M9.5 3h5M12 3v3M17.5 6l1.3 1.3"/></svg></span>
           <div><span>مدت تمرین امروز</span><strong>{numberFormat.format(todaySummary.minutes)} <small>دقیقه</small></strong><p>تمرین قدرتی و هوازی</p></div>
         </article>
         <article className="exerciseMetric">
-          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><Image src="/exercise-metric-sessions.png" alt="" width={60} height={60} /></span>
+          <span className="exerciseMetricIcon is-sessions" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M8 5v14M5 8v8M16 5v14M19 8v8M8 12h8"/></svg></span>
           <div><span>جلسه‌های امروز</span><strong>{numberFormat.format(todaySummary.sessions)} <small>جلسه</small></strong><p>ثبت‌شده برای امروز</p></div>
         </article>
       </section>
