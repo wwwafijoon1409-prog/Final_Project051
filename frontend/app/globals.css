@@ -3495,6 +3495,32 @@ a { color: inherit; text-decoration: none; }
 .exercise-page-topbar .notification-chip i { display: none; }
 .notificationControl { position: relative; z-index: 20; }
 .notificationPanel { position: absolute; top: calc(100% + 9px); right: 0; z-index: 60; width: min(250px, calc(100vw - 28px)); padding: 14px 15px; border: 1px solid #dfe7df; border-radius: 13px; color: #303937; background: #fff; box-shadow: 0 12px 30px rgba(30,45,36,.16); text-align: right; }
+.topbarCalendarControl { position: relative; z-index: 30; }
+.topbarCalendarPanel { position: absolute; top: calc(100% + 9px); right: 0; z-index: 70; width: min(270px, calc(100vw - 24px)); padding: 13px; border: 1px solid #dfe7df; border-radius: 14px; color: #303937; background: #fff; box-shadow: 0 12px 30px rgba(30,45,36,.16); text-align: right; }
+.topbarCalendarHeading { display: grid; grid-template-columns: 30px minmax(0,1fr) 30px; align-items: center; gap: 6px; margin-bottom: 10px; text-align: center; }
+.topbarCalendarHeading strong { font-size: 13px; font-weight: 800; }
+.topbarCalendarHeading button { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid #e4e9e4; border-radius: 8px; color: #34413b; background: #f7f9f6; font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.topbarCalendarGrid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px; text-align: center; }
+.topbarCalendarWeekday { padding: 4px 0; color: #87918b; font-size: 10px; font-weight: 700; }
+.topbarCalendarGrid > button { width: 30px; height: 30px; justify-self: center; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 8px; color: #37423c; background: transparent; font: inherit; font-size: 11px; cursor: pointer; }
+.topbarCalendarGrid > button:hover { background: #eef5e9; }
+.topbarCalendarGrid > button.is-today { border-color: #73a85b; }
+.topbarCalendarGrid > button.is-selected,
+.topbarCalendarGrid > button.is-selected:hover { border-color: #579b32; color: #fff; background: #579b32; }
+.topbarCalendarSelected { display: grid; gap: 3px; margin-top: 11px; padding-top: 9px; border-top: 1px solid #edf0ed; }
+.topbarCalendarSelected span { color: #849087; font-size: 10px; font-weight: 600; }
+.topbarCalendarSelected strong { color: #34413b; font-size: 11px; font-weight: 800; }
+[data-theme="dark"] .topbarCalendarPanel { border-color: rgba(235,245,239,.16); color: #eef3ef; background: #252e36; }
+[data-theme="dark"] .topbarCalendarHeading button { border-color: rgba(235,245,239,.14); color: #eef3ef; background: #202830; }
+[data-theme="dark"] .topbarCalendarWeekday { color: #aab6ae; }
+[data-theme="dark"] .topbarCalendarGrid > button { color: #eef3ef; }
+[data-theme="dark"] .topbarCalendarGrid > button:hover { background: #354238; }
+[data-theme="dark"] .topbarCalendarGrid > button.is-today { border-color: #91c879; }
+[data-theme="dark"] .topbarCalendarGrid > button.is-selected,
+[data-theme="dark"] .topbarCalendarGrid > button.is-selected:hover { border-color: #579b32; color: #fff; background: #579b32; }
+[data-theme="dark"] .topbarCalendarSelected { border-top-color: rgba(235,245,239,.12); }
+[data-theme="dark"] .topbarCalendarSelected span { color: #aab6ae; }
+[data-theme="dark"] .topbarCalendarSelected strong { color: #eef3ef; }
 .notificationPanel strong { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; }
 .notificationPanel p { margin: 0; color: #717c75; font-size: 11px; font-weight: 600; }
 [data-theme="dark"] .notificationPanel { border-color: rgba(235,245,239,.16); color: #f0f3ef; background: #252e36; }

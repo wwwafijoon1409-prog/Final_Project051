@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import ThemeToggle from "./ThemeToggle";
+import TopbarCalendar from "./TopbarCalendar";
 
 const links = [
   { href: "/dashboard", label: "نمای کلی", icon: "home", exact: true },
@@ -193,17 +194,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
               </button>
               {notificationsOpen && <div id="dashboard-notification-panel" className="notificationPanel" role="status"><strong>اعلان‌ها</strong><p>اعلان تازه‌ای برای نمایش ندارید.</p></div>}
             </div>
-            <button type="button" className="exerciseTopbarIcon" aria-label="تقویم" title="تقویم" onClick={() => {
-              if (pathname !== "/dashboard/exercise") {
-                router.push("/dashboard/exercise?openCalendar=1");
-                return;
-              }
-              const dateTrigger = document.getElementById("exercise-date-time-trigger") as HTMLButtonElement | null;
-              dateTrigger?.scrollIntoView({ behavior: "smooth", block: "center" });
-              dateTrigger?.click();
-            }}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17"/><path d="M8 13h.01m4-.01h.01m4-.01h.01M8 16.5h.01m4-.01h.01" strokeWidth="2.4"/></svg>
-            </button>
+            <TopbarCalendar />
             <Link href="/dashboard/profile" className="exerciseTopbarAvatar" aria-label={`پروفایل ${userName}`} title={userName}>
               <Image src="/exercise-avatar-reference.png" alt="" width={78} height={78} priority />
             </Link>
