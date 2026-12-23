@@ -14,8 +14,8 @@ const links = [
   { href: "/dashboard/goals", label: "اهداف تغذیه", icon: "dumbbell" },
   { href: "/dashboard/exercise", label: "ورزش", icon: "exercise" },
   { href: "/dashboard/plate-analysis", label: "تحلیل بشقاب غذا", icon: "plate" },
-  { href: "/dashboard/weight", label: "وزن و اندازه‌گیری", icon: "messages" },
-  { href: "/dashboard/reports", label: "گزارش‌ها", icon: "activity" },
+  { href: "/dashboard/weight", label: "وزن و اندازه‌گیری", icon: "activity" },
+  { href: "/dashboard/reports", label: "گزارش‌ها", icon: "messages" },
   { href: "/dashboard/profile", label: "پروفایل من", icon: "hexagon" },
 ];
 
