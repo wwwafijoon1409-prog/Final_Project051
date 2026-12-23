@@ -157,7 +157,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <div className={`dashboard-main${pathname === "/dashboard/exercise" ? " exercise-dashboard-main" : ""}`}>
+      <div className="dashboard-main">
         <header className={`dashboard-topbar${pathname === "/dashboard/weight" ? " weight-page-topbar" : pathname === "/dashboard/exercise" ? " exercise-page-topbar" : ""}`}>
           <div className="topbar-heading">
             {pathname === "/dashboard/weight" ? (
