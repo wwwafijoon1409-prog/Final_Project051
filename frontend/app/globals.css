@@ -3329,9 +3329,9 @@ a { color: inherit; text-decoration: none; }
 .exerciseGoalRing span { position: relative; color: #467f2d; font-size: 12px; font-weight: 900; }
 .exerciseStatsReference { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 0 0 17px; }
 .exerciseStatsReference .exerciseMetric { min-height: 91px; display: grid; direction: ltr; grid-template-columns: 28px minmax(0,1fr); align-content: center; align-items: start; gap: 0 10px; padding: 12px 13px; border: 1px solid #e4e8e4; border-radius: 14px; background: #fff; box-shadow: 0 2px 4px rgba(30,45,36,.035); }
-.exerciseMetricIcon { width: 28px; height: 28px; display: grid; place-items: center; align-self: center; overflow: hidden; border-radius: 7px; }
+.exerciseMetricIcon { width: 28px; height: 28px; display: grid; place-items: center; overflow: hidden; border-radius: 7px; }
 .exerciseMetricIcon svg { width: 18px; height: 18px; }
-.exerciseMetricIcon img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.exerciseMetricIcon img { display: block; width: 28px; height: 28px; object-fit: contain; object-position: center; }
 .exerciseStatsReference .exerciseMetric > div { direction: rtl; text-align: right; }
 .exerciseMetricIcon.is-weekly { color: #438f79; background: #e8f5f1; }
 .exerciseMetricIcon.is-calories { color: #e77847; background: #fff0e9; }
